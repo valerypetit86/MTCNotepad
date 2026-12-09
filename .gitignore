@@ -1,0 +1,9 @@
+build/
+dist/
+__pycache__/
+*.pyc
+*.ini
+*.tmp
+icon.ico
+icon.png
+version_info.txt

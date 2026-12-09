@@ -1,0 +1,142 @@
+import os
+import sys
+
+# Processus fils de compilation (compile_worker.py) : pas d'interface, et surtout pas d'import de Qt
+if __name__ == "__main__" and "--compile-job" in sys.argv:
+    _i = sys.argv.index("--compile-job")
+    import compile_worker
+    compile_worker.child_main(sys.argv[_i + 1])
+
+# Avertissements Qt sans conséquence (police bitmap « Fixedsys » de Windows énumérée par DirectWrite)
+os.environ.setdefault("QT_LOGGING_RULES", "qt.qpa.fonts.warning=false")
+from PyQt6.QtWidgets import QApplication
+from PyQt6.QtGui import QPalette, QColor, QIcon
+from PyQt6.QtCore import Qt, QTimer
+from ui_main import MTCNotepad, get_settings
+from translations import set_language
+from version import APP_NAME, __version__, resource_path, user_dir
+
+
+def apply_light_theme(app):
+    """Force le mode clair, quel que soit le thème de Windows."""
+    app.setStyle("Fusion")
+
+    # Qt >= 6.8 : force le schéma de couleurs clair (ignoré si indisponible)
+    try:
+        app.styleHints().setColorScheme(Qt.ColorScheme.Light)
+    except AttributeError:
+        pass
+
+    palette = QPalette()
+    palette.setColor(QPalette.ColorRole.Window, QColor("#f0f0f0"))
+    palette.setColor(QPalette.ColorRole.WindowText, QColor("#202020"))
+    palette.setColor(QPalette.ColorRole.Base, QColor("#ffffff"))
+    palette.setColor(QPalette.ColorRole.AlternateBase, QColor("#f5f5f5"))
+    palette.setColor(QPalette.ColorRole.Text, QColor("#202020"))
+    palette.setColor(QPalette.ColorRole.Button, QColor("#f0f0f0"))
+    palette.setColor(QPalette.ColorRole.ButtonText, QColor("#202020"))
+    palette.setColor(QPalette.ColorRole.BrightText, QColor("#ff0000"))
+    palette.setColor(QPalette.ColorRole.ToolTipBase, QColor("#ffffe1"))
+    palette.setColor(QPalette.ColorRole.ToolTipText, QColor("#202020"))
+    palette.setColor(QPalette.ColorRole.PlaceholderText, QColor("#808080"))
+    palette.setColor(QPalette.ColorRole.Highlight, QColor("#0078d7"))
+    palette.setColor(QPalette.ColorRole.HighlightedText, QColor("#ffffff"))
+    palette.setColor(QPalette.ColorRole.Link, QColor("#0066cc"))
+    palette.setColor(QPalette.ColorGroup.Disabled, QPalette.ColorRole.Text, QColor("#a0a0a0"))
+    palette.setColor(QPalette.ColorGroup.Disabled, QPalette.ColorRole.ButtonText, QColor("#a0a0a0"))
+    palette.setColor(QPalette.ColorGroup.Disabled, QPalette.ColorRole.WindowText, QColor("#a0a0a0"))
+    app.setPalette(palette)
+
+
+def install_grips(app):
+    """Poignées visibles (petits points) sur les séparateurs que la souris peut saisir : panneaux (espace de travail,
+    plan, occurrences…) et volets fractionnés. L'image est dessinée au lancement dans le dossier utilisateur."""
+    try:
+        from PyQt6.QtGui import QPixmap, QPainter
+        path = os.path.join(user_dir(), "grip.png")
+        pm = QPixmap(9, 9)
+        pm.fill(QColor(0, 0, 0, 0))
+        p = QPainter(pm)
+        for x in (1, 4, 7):
+            for y in (1, 4, 7):
+                p.fillRect(x, y, 2, 2, QColor("#7A7A7A"))
+        p.end()
+        pm.save(path, "PNG")
+        url = path.replace("\\", "/")
+        app.setStyleSheet(app.styleSheet() + f"""
+QSplitter::handle {{ background: #E3E3E3; image: url({url}); }}
+QSplitter::handle:horizontal {{ width: 7px; }}
+QSplitter::handle:vertical {{ height: 7px; }}
+QSplitter::handle:hover {{ background: #C5D5EA; }}
+QMainWindow::separator {{ background: #E3E3E3; image: url({url}); width: 7px; height: 7px; }}
+QMainWindow::separator:hover {{ background: #C5D5EA; }}
+""")
+    except Exception:
+        pass
+
+
+if __name__ == "__main__":
+    # Identifiant Windows propre à l'application (icône correcte dans la barre des tâches)
+    try:
+        import ctypes
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("SKF.MTCNotepad")
+    except Exception:
+        pass
+
+    app = QApplication(sys.argv)
+
+    def _excepthook(exc_type, exc, tb):
+        """Affiche l'erreur (et l'écrit dans mtc_notepad_erreur.log) au lieu de fermer l'application."""
+        import traceback
+        text = "".join(traceback.format_exception(exc_type, exc, tb))
+        try:
+            with open(os.path.join(user_dir(), "mtc_notepad_erreur.log"),
+                      "a", encoding="utf-8") as f:
+                f.write(text + "\n")
+        except Exception:
+            pass
+        try:
+            from PyQt6.QtWidgets import QMessageBox
+            QMessageBox.critical(None, APP_NAME, text)
+        except Exception:
+            pass
+    sys.excepthook = _excepthook
+
+    # Plantage « natif » (émulateur, Qt) : Python ne peut pas l'intercepter ; faulthandler écrit au moins
+    # la pile de chaque thread dans mtc_notepad_plantage.log (dossier utilisateur) avant la fermeture.
+    try:
+        import faulthandler
+        import datetime
+        _crash_path = os.path.join(user_dir(), "mtc_notepad_plantage.log")
+        _mode = "w" if os.path.exists(_crash_path) and os.path.getsize(_crash_path) > 200_000 else "a"
+        _crash_log = open(_crash_path, _mode, encoding="utf-8")
+        _crash_log.write(f"\n=== {datetime.datetime.now():%Y-%m-%d %H:%M:%S} — {APP_NAME} {__version__} ===\n")
+        _crash_log.flush()
+        faulthandler.enable(_crash_log, all_threads=True)
+    except Exception:
+        pass
+    app.setApplicationName(APP_NAME)
+    app.setApplicationVersion(__version__)
+    apply_light_theme(app)
+    install_grips(app)
+
+    # Langue de l'interface (choisie dans Édition > Paramètres, lue dans mtc_notepad.ini)
+    set_language(str(get_settings().value("language", "fr")))
+
+    icon_path = resource_path("icon.png")
+    if os.path.exists(icon_path):
+        app.setWindowIcon(QIcon(icon_path))
+
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    secondary = "--new-window" in sys.argv[1:]
+
+    window = MTCNotepad()
+    if secondary:
+        window.secondary = True          # sauvegarde de récupération propre, pas de proposition de restauration
+        window.move(window.x() + 40, window.y() + 40)     # décalée pour qu'on la distingue de la première
+    window.show()
+
+    # Fichier passé en argument (« Ouvrir avec » / association de fichiers / nouvelle fenêtre)
+    if args and os.path.isfile(args[0]):
+        QTimer.singleShot(0, lambda: window.load_file(args[0]))
+    sys.exit(app.exec())

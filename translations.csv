@@ -1,0 +1,1154 @@
+﻿key;fr;en;sv
+lang.name;Français;English;Svenska
+menu.file;Fichier;File;Arkiv
+menu.edit;Édition;Edit;Redigera
+menu.view;Affichage;View;Visa
+menu.about;À propos;About;Om
+act.open;Ouvrir...;Open...;Öppna...
+act.save;Enregistrer;Save;Spara
+act.quit;Quitter;Quit;Avsluta
+act.search;Rechercher des occurrences...;Find occurrences...;Sök förekomster...
+act.copy;Copier;Copy;Kopiera
+act.insert_decl;Insérer le repère DECLARATIONS;Insert the DECLARATIONS marker;Infoga DECLARATIONS-markören
+act.settings;Paramètres...;Settings...;Inställningar...
+act.edit_mode;Activer le mode Édition;Enable Edit mode;Aktivera redigeringsläge
+tip.edit_mode;Mode Édition (Ctrl+E);Edit mode (Ctrl+E);Redigeringsläge (Ctrl+E)
+act.split;Afficher le fractionnement (Split);Show split view;Visa delad vy
+act.original;Comparer avec l'original;Compare with original;Jämför med originalet
+act.sync;Synchroniser le défilement;Synchronize scrolling;Synkronisera rullning
+act.whitespace;Afficher les espaces et tabulations;Show spaces and tabs;Visa mellanslag och tabbar
+act.font;Police...;Font...;Typsnitt...
+act.zoom_in;Agrandir le texte;Increase text size;Öka textstorleken
+act.zoom_out;Réduire le texte;Decrease text size;Minska textstorleken
+act.zoom_reset;Police par défaut;Default font;Standardtypsnitt
+act.about;À propos de {app};About {app};Om {app}
+act.changelog;Historique des versions...;Version history...;Versionshistorik...
+act.check_update;Rechercher une mise à jour...;Check for updates...;Sök efter uppdatering...
+toolbar.title;Outils;Tools;Verktyg
+tab.history;Historique;History;Historik
+tab.decl;Déclarations;Declarations;Deklarationer
+tab.program;Programme;Program;Program
+tab.orig_history;Historique (original);History (original);Historik (original)
+tab.orig_decl;Déclarations (original);Declarations (original);Deklarationer (original)
+tab.orig_program;Programme (original);Program (original);Program (original)
+dock.occurrences;Recherche d'occurrences;Occurrence search;Sök förekomster
+search.placeholder;Variable ou mot-clé...;Variable or keyword...;Variabel eller nyckelord...
+search.button;Rechercher;Search;Sök
+search.case;Respecter la casse;Match case;Skilj på versaler/gemener
+search.word;Mot entier;Whole word;Endast hela ord
+search.title;Recherche;Search;Sökning
+search.empty;Veuillez saisir un terme à rechercher.;Please enter a term to search for.;Ange en sökterm.
+search.count;{count} ligne(s) trouvée(s);{count} line(s) found;{count} rad(er) hittades
+search.none;Aucune occurrence trouvée pour : '{query}';No occurrence found for: '{query}';Inga förekomster hittades för: '{query}'
+status.cursor; Ligne : {line} / {total} ; Line: {line} / {total} ; Rad: {line} / {total} 
+status.font; Police : {family} {size} ; Font: {family} {size} ; Typsnitt: {family} {size} 
+status.encoding; Encodage : {enc} ; Encoding: {enc} ; Teckenkodning: {enc} 
+status.mode_view; 🔒 Mode : Visualisation ; 🔒 Mode: View ; 🔒 Läge: Visning 
+status.mode_edit; ⚠️ Mode : Édition ; ⚠️ Mode: Edit ; ⚠️ Läge: Redigering 
+title.modified; (modifié); (modified); (ändrad)
+btn.ok;OK;OK;OK
+btn.cancel;Annuler;Cancel;Avbryt
+btn.yes;Oui;Yes;Ja
+btn.no;Non;No;Nej
+btn.save;Enregistrer;Save;Spara
+btn.discard;Ne pas enregistrer;Don't save;Spara inte
+btn.close;Fermer;Close;Stäng
+common.warning;Attention;Warning;Varning
+common.error;Erreur;Error;Fel
+common.success;Succès;Success;Klart
+font.dialog_title;Choisir la police de l'éditeur;Choose the editor font;Välj redigerarens typsnitt
+marker.present;{marker} : déjà présent;{marker}: already present;{marker}: finns redan
+marker.need_edit;{marker} : ouvrez un fichier et activez le mode Édition;{marker}: open a file and enable Edit mode;{marker}: öppna en fil och aktivera redigeringsläge
+marker.tip;{marker} : {how};{marker}: {how};{marker}: {how}
+marker.how_decl;insérer à la ligne du curseur (onglet Historique);insert at the cursor line (History tab);infoga på markörens rad (fliken Historik)
+common.insert_impossible;Insertion impossible;Cannot insert;Kan inte infoga
+decl.present_title;Repère DECLARATIONS;DECLARATIONS marker;DECLARATIONS-markör
+decl.present;Le repère DECLARATIONS est déjà présent.;The DECLARATIONS marker is already present.;DECLARATIONS-markören finns redan.
+decl.wrong_tab;Le repère DECLARATIONS doit se placer avant le second « // ».\n\nPlacez le curseur dans l'onglet « Historique », sur la ligne où commencent les déclarations, puis cliquez à nouveau.;The DECLARATIONS marker must be placed before the second “//”.\n\nPut the cursor in the “History” tab, on the line where the declarations begin, then click again.;DECLARATIONS-markören måste placeras före den andra ”//”.\n\nPlacera markören i fliken ”Historik” på raden där deklarationerna börjar och klicka sedan igen.
+dlg.unsaved_title;Modifications non enregistrées;Unsaved changes;Osparade ändringar
+dlg.unsaved_text;Des modifications n'ont pas été enregistrées.\nVoulez-vous les enregistrer ?;Some changes have not been saved.\nDo you want to save them?;Vissa ändringar har inte sparats.\nVill du spara dem?
+file.open_title;Ouvrir un programme MTC;Open an MTC program;Öppna ett MTC-program
+file.filter;"Fichiers MTC (*.mtc *.txt);;Tous les fichiers (*.*)";"MTC files (*.mtc *.txt);;All files (*.*)";"MTC-filer (*.mtc *.txt);;Alla filer (*.*)"
+reopen.none;Aucun fichier ouvert.;No file is open.;Ingen fil är öppen.
+load.ok;Fichier chargé avec succès :\n{path};File loaded successfully:\n{path};Filen har lästs in:\n{path}
+load.enc_note;\n\nEncodage : {enc} (il sera conservé à l'enregistrement).;\n\nEncoding: {enc} (it will be preserved when saving).;\n\nTeckenkodning: {enc} (den behålls när filen sparas).
+load.status;Fichier chargé : {path} ({enc});File loaded: {path} ({enc});Fil inläst: {path} ({enc})
+save.no_file;Aucun fichier d'origine ouvert à enregistrer.;No file is open to save.;Ingen öppen fil att spara.
+save.title;Enregistrement et Archivage;Save and Archive;Spara och arkivera
+save.ask;Voulez-vous archiver l'ancienne version sur le disque ?;Do you want to archive the old version on disk?;Vill du arkivera den gamla versionen på disken?
+save.ask_info;Ancienne version copiée sous : {archive}\nLe fichier en cours conservera son nom d'origine : {file};Old version copied as: {archive}\nThe current file keeps its original name: {file};Gammal version kopieras som: {archive}\nDen aktuella filen behåller sitt ursprungliga namn: {file}
+save.done_archive;Ancienne version archivée sous :\n{archive}\n\nFichier actuel enregistré sous :\n{file};Old version archived as:\n{archive}\n\nCurrent file saved as:\n{file};Gammal version arkiverad som:\n{archive}\n\nAktuell fil sparad som:\n{file}
+save.done_plain;Fichier enregistré sans archivage sous :\n{file};File saved without archiving as:\n{file};Filen sparades utan arkivering som:\n{file}
+save.error_title;Erreur d'enregistrement;Save error;Fel vid sparning
+about.version;"Version {version} &nbsp;(build du {build})";"Version {version} &nbsp;(build of {build})";"Version {version} &nbsp;(bygge från {build})"
+about.desc;Lecture et édition de programmes MTC.;Reading and editing MTC programs.;Läsning och redigering av MTC-program.
+about.logo_hint;<small>Pour afficher votre logo ici, placez un fichier <i>logo.png</i> à côté de l'application.</small>;<small>To show your logo here, place a <i>logo.png</i> file next to the application.</small>;<small>Om du vill visa din logotyp här, lägg en fil <i>logo.png</i> bredvid programmet.</small>
+changelog.title;Historique des versions;Version history;Versionshistorik
+changelog.missing;Le fichier CHANGELOG.md est introuvable.;The CHANGELOG.md file was not found.;Filen CHANGELOG.md hittades inte.
+upd.title;Mise à jour;Update;Uppdatering
+upd.none_configured;Aucune source de mise à jour n'est configurée.\nRenseignez-la dans Édition > Paramètres... (onglet « Mises à jour »).;No update source is configured.\nSet it in Edit > Settings... (“Updates” tab).;Ingen uppdateringskälla är konfigurerad.\nAnge den i Redigera > Inställningar... (fliken ”Uppdateringar”).
+upd.running;Une vérification est déjà en cours.;A check is already in progress.;En kontroll pågår redan.
+upd.available_title;Mise à jour disponible;Update available;Uppdatering tillgänglig
+upd.available;Une nouvelle version est disponible : {latest}\nVersion installée : {current};A new version is available: {latest}\nInstalled version: {current};En ny version finns tillgänglig: {latest}\nInstallerad version: {current}
+upd.notes;\n\nNouveautés : {notes};\n\nWhat's new: {notes};\n\nNyheter: {notes}
+upd.open;Ouvrir l'emplacement;Open location;Öppna platsen
+upd.later;Plus tard;Later;Senare
+upd.uptodate;Vous utilisez la dernière version ({version}).;You are using the latest version ({version}).;Du använder den senaste versionen ({version}).
+upd.failed;La vérification a échoué :\n{message};The check failed:\n{message};Kontrollen misslyckades:\n{message}
+upd.unknown_error;erreur inconnue;unknown error;okänt fel
+upd.not_found;Emplacement introuvable :\n{url};Location not found:\n{url};Platsen hittades inte:\n{url}
+upd.no_version_line;Le fichier latest.txt ne contient pas de ligne « version= ».;The latest.txt file does not contain a “version=” line.;Filen latest.txt innehåller ingen rad ”version=”.
+set.title;Paramètres;Settings;Inställningar
+set.tab_display;Affichage;Display;Visning
+set.tab_files;Fichiers;Files;Filer
+set.tab_update;Mises à jour;Updates;Uppdateringar
+set.group_lang;Langue;Language;Språk
+set.lang;Langue :;Language:;Språk:
+set.lang_note;<small>Le changement de langue s'applique au prochain démarrage.</small>;<small>The language change applies the next time the application starts.</small>;<small>Språkbytet börjar gälla nästa gång programmet startas.</small>
+lang.restart;Redémarrez l'application pour appliquer la nouvelle langue.;Restart the application to apply the new language.;Starta om programmet för att använda det nya språket.
+set.group_font;Police;Font;Typsnitt
+set.font;Police :;Font:;Typsnitt:
+set.size;Taille :;Size:;Storlek:
+set.preview;Aperçu :;Preview:;Förhandsvisning:
+set.group_editor;Éditeur;Editor;Redigerare
+set.chk_ws;Afficher les espaces et tabulations (points et flèches orange);Show spaces and tabs (orange dots and arrows);Visa mellanslag och tabbar (orange punkter och pilar)
+set.chk_wrap;Retour à la ligne automatique;Automatic word wrap;Automatisk radbrytning
+set.chk_minimap;Afficher la minimap (aperçu à droite);Show the minimap (overview on the right);Visa minikartan (översikt till höger)
+set.chk_caret;Surligner la ligne courante (rose pâle);Highlight the current line (pale pink);Markera aktuell rad (ljusrosa)
+set.chk_sync;Synchroniser le défilement avec l'original (comparaison);Synchronize scrolling with the original (comparison);Synkronisera rullning med originalet (jämförelse)
+set.group_save;Enregistrement;Saving;Sparande
+set.archive;Archivage :;Archiving:;Arkivering:
+archive.ask;Demander à chaque enregistrement;Ask at each save;Fråga vid varje sparande
+archive.always;Toujours archiver l'ancienne version;Always archive the old version;Arkivera alltid den gamla versionen
+archive.never;Ne jamais archiver;Never archive;Arkivera aldrig
+set.group_msg;Messages;Messages;Meddelanden
+set.chk_load_msg;Fenêtre de confirmation après l'ouverture d'un fichier;Confirmation window after opening a file;Bekräftelsefönster efter att en fil öppnats
+set.chk_save_msg;Fenêtre de confirmation après l'enregistrement;Confirmation window after saving;Bekräftelsefönster efter sparande
+set.msg_note;<small>Si décochée, le message s'affiche dans la barre d'état.</small>;<small>If unchecked, the message is shown in the status bar.</small>;<small>Om rutan inte är markerad visas meddelandet i statusfältet.</small>
+set.group_source;Source de mise à jour;Update source;Uppdateringskälla
+set.source_help;Emplacement du fichier latest.txt\n(dossier ou fichier réseau, ou adresse https://) :;Location of the latest.txt file\n(folder or network file, or https:// address):;Plats för filen latest.txt\n(mapp eller nätverksfil, eller https://-adress):
+set.browse;Parcourir...;Browse...;Bläddra...
+set.group_check;Vérification;Check;Kontroll
+set.chk_startup;Vérifier les mises à jour au démarrage;Check for updates at startup;Sök efter uppdateringar vid start
+set.check_now;Rechercher maintenant;Check now;Sök nu
+set.installed;<small>Version installée : {version}</small>;<small>Installed version: {version}</small>;<small>Installerad version: {version}</small>
+set.pick_folder;Dossier contenant latest.txt;Folder containing latest.txt;Mapp som innehåller latest.txt
+set.defaults;Valeurs par défaut;Restore defaults;Återställ standard
+err.read;Impossible de lire le fichier : {err};Unable to read the file: {err};Det går inte att läsa filen: {err}
+err.enc_forced_invalid;Le fichier ne peut pas être lu en {enc} (octet invalide à la position {pos}).;The file cannot be read as {enc} (invalid byte at position {pos}).;Filen kan inte läsas som {enc} (ogiltig byte vid position {pos}).
+err.enc_not_reversible;La lecture en {enc} n'est pas réversible : ouverture annulée pour éviter toute altération.;Reading as {enc} is not reversible: opening cancelled to avoid any alteration.;Inläsning som {enc} är inte reversibel: öppningen avbröts för att undvika ändringar.
+err.enc_unknown;Encodage du fichier non reconnu.;File encoding not recognized.;Filens teckenkodning känns inte igen.
+err.null_bytes;Le fichier contient des octets nuls (\x00) : il ne peut pas être chargé sans risque de troncature. Ouverture annulée.;The file contains null bytes (\x00): it cannot be loaded without risk of truncation. Opening cancelled.;Filen innehåller nollbytes (\x00): den kan inte läsas in utan risk för avkortning. Öppningen avbröts.
+err.split;Erreur interne de découpe : le contenu ne serait pas conservé à l'identique.;Internal split error: the content would not be preserved identically.;Internt delningsfel: innehållet skulle inte bevaras oförändrat.
+err.char_unencodable;Le caractère « {char} » ne peut pas être enregistré dans l'encodage d'origine du fichier ({enc}). Remplacez-le puis réessayez.;The character “{char}” cannot be saved in the file's original encoding ({enc}). Replace it and try again.;Tecknet ”{char}” kan inte sparas i filens ursprungliga teckenkodning ({enc}). Ersätt det och försök igen.
+err.reread;La relecture du fichier temporaire ne correspond pas aux données écrites.;Re-reading the temporary file does not match the data written.;Omläsningen av den temporära filen stämmer inte med de skrivna data.
+err.save;Impossible d'enregistrer le fichier : {err};Unable to save the file: {err};Det går inte att spara filen: {err}
+act.workspace;Utiliser le dossier comme espace de travail;Use the folder as workspace;Använd mappen som arbetsyta
+dock.workspace;Espace de travail;Workspace;Arbetsyta
+v30.missing;Le dossier {path} est introuvable.;The folder {path} was not found.;Mappen {path} hittades inte.
+set.group_folder;Dossier de travail;Working folder;Arbetsmapp
+set.default_folder_help;Fichier > Ouvrir commence dans ce dossier (vide : emplacement habituel de Windows) :;File > Open starts in this folder (empty: Windows default location):;Arkiv > Öppna startar i den här mappen (tom: Windows standardplats):
+set.pick_default;Choisir le dossier de travail par défaut;Choose the default working folder;Välj standardarbetsmapp
+save.rev_title;Révision R255 inchangée;R255 revision unchanged;R255-revisionen är oförändrad
+save.rev_unchanged;Le fichier a été modifié mais la révision n'a pas changé ({rev}).\n\nEnregistrer quand même ?;The file was modified but the revision did not change ({rev}).\n\nSave anyway?;Filen har ändrats men revisionen är oförändrad ({rev}).\n\nSpara ändå?
+save.resplit;Repère DECLARATIONS pris en compte : onglets redécoupés.;DECLARATIONS marker applied: tabs re-split.;DECLARATIONS-markören har tillämpats: flikarna delades om.
+set.chk_warn_rev;Prévenir si R255 n'a pas changé à l'enregistrement;Warn if R255 is unchanged when saving;Varna om R255 är oförändrad vid sparning
+set.chk_autocomplete;Autocomplétion des variables déclarées;Autocomplete declared variables;Autokomplettera deklarerade variabler
+menu.recent;Fichiers récents;Recent files;Senaste filer
+act.clear_recent;Vider la liste;Clear list;Rensa listan
+recent.missing;Le fichier est introuvable :\n{path};File not found:\n{path};Filen hittades inte:\n{path}
+tip.goto_decl;Ctrl+clic : aller à la déclaration;Ctrl+click: go to declaration;Ctrl+klick: gå till deklarationen
+goto.none;Aucune déclaration trouvée pour « {name} ».;"No declaration found for ""{name}"".";"Ingen deklaration hittades för ""{name}""."
+act.next_change;Modification suivante;Next change;Nästa ändring
+act.prev_change;Modification précédente;Previous change;Föregående ändring
+save.conflict_title;Fichier modifié;File modified;Filen har ändrats
+save.conflict;Le fichier « {file} » a été modifié sur le disque depuis son ouverture (par quelqu'un d'autre ?).\n\nL'enregistrer écrasera ces modifications. Continuer ?;"The file ""{file}"" was modified on disk since you opened it (by someone else?).\n\nSaving will overwrite those changes. Continue?";"Filen ""{file}"" har ändrats på disk sedan du öppnade den (av någon annan?).\n\nOm du sparar skrivs ändringarna över. Fortsätta?"
+rev.tip_ok;Format valide (JJMMAA ou JJMMAA.NNN);Valid format (DDMMYY or DDMMYY.NNN);Giltigt format (DDMMÅÅ eller DDMMÅÅ.NNN)
+rev.tip_bad;Format attendu : JJMMAA ou JJMMAA.NNN (ex. 181026 ou 181026.001);Expected format: DDMMYY or DDMMYY.NNN (e.g. 181026 or 181026.001);Förväntat format: DDMMÅÅ eller DDMMÅÅ.NNN (t.ex. 181026 eller 181026.001)
+dock.problems;Problèmes;Problems;Problem
+act.problems;Afficher les problèmes;Show problems;Visa problem
+chk.paren_extra;Parenthèse fermante en trop;Extra closing parenthesis;Överflödig avslutande parentes
+chk.paren_open;Parenthèse non fermée;Unclosed parenthesis;Oavslutad parentes
+chk.dup;Déclaration en double : {name} (déjà déclarée ligne {first});Duplicate declaration: {name} (already declared on line {first});Dubbel deklaration: {name} (redan deklarerad på rad {first})
+chk.undeclared;Variable non déclarée : {name} ({count}×);Undeclared variable: {name} ({count}×);Ej deklarerad variabel: {name} ({count}×)
+chk.no_r255;R255 introuvable;R255 not found;R255 saknas
+chk.bad_r255;R255 : format attendu JJMMAA ou JJMMAA.NNN (valeur actuelle : {value});R255: expected format DDMMYY or DDMMYY.NNN (current value: {value});R255: förväntat format DDMMÅÅ eller DDMMÅÅ.NNN (aktuellt värde: {value})
+chk.item;{icon}  {tab}, ligne {line} : {msg};{icon}  {tab}, line {line}: {msg};{icon}  {tab}, rad {line}: {msg}
+chk.status_ok;✔ Aucun problème;✔ No problems;✔ Inga problem
+chk.tip;{errors} erreur(s), {warnings} avertissement(s), {infos} information(s) – cliquer pour afficher la liste;{errors} error(s), {warnings} warning(s), {infos} information item(s) – click to show the list;{errors} fel, {warnings} varning(ar), {infos} information – klicka för att visa listan
+chk.disabled;Vérification désactivée;Checking disabled;Kontroll avstängd
+save.problems_title;Problèmes détectés;Problems detected;Problem upptäckta
+save.problems;{errors} erreur(s) et {warnings} avertissement(s) détectés dans le code.\n\nEnregistrer quand même ?;{errors} error(s) and {warnings} warning(s) detected in the code.\n\nSave anyway?;{errors} fel och {warnings} varning(ar) upptäcktes i koden.\n\nSpara ändå?
+set.tab_check;Vérification du code;Code check;Kodkontroll
+set.group_checker;Vérification du code;Code checking;Kodkontroll
+set.chk_checker;Vérifier le code en continu (parenthèses, doublons, variables non déclarées, R255);Check the code continuously (parentheses, duplicates, undeclared variables, R255);Kontrollera koden löpande (parenteser, dubbletter, ej deklarerade variabler, R255)
+set.chk_warn_problems;Prévenir à l'enregistrement s'il reste des problèmes;Warn when saving if problems remain;Varna vid sparning om problem kvarstår
+set.exclusions;Mots à ne jamais signaler :;Words never to report:;Ord som aldrig ska rapporteras:
+set.exclusions_help;Séparés par des espaces ou des virgules (ex. : L0 R255 R2*). Les jokers * et ? sont acceptés. Ces noms ne sont signalés ni comme non déclarés ni comme inutilisés.;Separated by spaces or commas (e.g. L0 R255 R2*). Wildcards * and ? are accepted. These names are reported neither as undeclared nor as unused.;Separerade med mellanslag eller kommatecken (t.ex. L0 R255 R2*). Jokertecknen * och ? tillåts. Dessa namn rapporteras varken som ej deklarerade eller som oanvända.
+chk.op_missing;Opérateur manquant avant « {token} »;"Missing operator before ""{token}""";"Operator saknas före ""{token}"""
+chk.operand_missing;Opérande manquant avant « {token} »;"Missing operand before ""{token}""";"Operand saknas före ""{token}"""
+chk.cond_end_op;La condition se termine par un opérateur;The condition ends with an operator;Villkoret slutar med en operator
+chk.no_action;Condition sans action (opérateur oublié en fin de ligne ?);Condition without action (operator forgotten at the end of the line?);Villkor utan åtgärd (operator glömd i slutet av raden?)
+chk.action_orphan;Action sans condition;Action without condition;Åtgärd utan villkor
+chk.seq_undeclared;Séquence non déclarée : {name};Undeclared sequence: {name};Ej deklarerad sekvens: {name}
+chk.step_never;Étape {name} utilisée en condition mais jamais activée;Step {name} used in a condition but never activated;Steg {name} används i ett villkor men aktiveras aldrig
+chk.bad_char;Caractère inattendu « {char} » dans la condition;"Unexpected character ""{char}"" in the condition";"Oväntat tecken ""{char}"" i villkoret"
+act.recheck;Actualiser la vérification;Refresh check;Uppdatera kontrollen
+tip.recheck;Relancer la vérification du code (F5);Run the code check again (F5);Kör kodkontrollen igen (F5)
+chk.refreshed;Vérification actualisée : {count} problème(s);Check refreshed: {count} problem(s);Kontrollen uppdaterad: {count} problem
+act.help;Aide à l'utilisation;User guide;Användarhandbok
+help.title;Aide – MTC Notepad;Help – MTC Notepad;Hjälp – MTC Notepad
+tip.v30_folder;Ouvrir le dossier {path} dans une nouvelle fenêtre;Open the {path} folder in a new window;Öppna mappen {path} i ett nytt fönster
+chk.unused;Variable déclarée mais jamais utilisée : {name};Declared but never used: {name};Deklarerad men aldrig använd: {name}
+chk.dup_addr;Adresse {addr} déjà utilisée par {first} (ligne {first_line});Address {addr} already used by {first} (line {first_line});Adressen {addr} används redan av {first} (rad {first_line})
+set.chk_unused;Signaler les informations de cohérence (variables inutilisées, flags, sorties, temporisations);Report consistency information (unused variables, flags, outputs, timers);Rapportera konsistensinformation (oanvända variabler, flaggor, utgångar, timers)
+chk.unused_commented;Variable déclarée mais utilisée seulement dans des commentaires : {name};Declared but only mentioned in comments: {name};Deklarerad men bara nämnd i kommentarer: {name}
+search.code_only;Hors commentaires;Ignore comments;Utan kommentarer
+chk.bracket_open;Crochet non fermé;Unclosed bracket;Oavslutad hakparentes
+chk.bracket_extra;Crochet fermant en trop;Extra closing bracket;Överflödig avslutande hakparentes
+chk.mismatch;Parenthèse et crochet mal appariés;Mismatched parenthesis and bracket;Parentes och hakparentes matchar inte
+chk.delay_multi;Une seule entrée temporisée par condition;Only one delayed input per condition;Endast en fördröjd ingång per villkor
+chk.step_reset;Une étape ne peut pas être remise à zéro : {name};A step cannot be reset: {name};Ett steg kan inte återställas: {name}
+chk.set_input;Une entrée ne peut pas être commandée par le programme : {name};A bit input cannot be set by the program: {name};En ingång kan inte styras av programmet: {name}
+chk.no_active;Condition sans variable active : elle ne sera jamais évaluée;Condition without an active variable: it will never be evaluated;Villkor utan aktiv variabel: det utvärderas aldrig
+chk.double_not;Double \ dans la condition;Double \ in the condition;Dubbelt \ i villkoret
+chk.assoc_flag;Flag associé incorrect : {name}/{flag} (le flag associé de {name} commence par {expected});Wrong associated flag: {name}/{flag} (the associated flag of {name} starts with {expected});Fel associerad flagga: {name}/{flag} (den associerade flaggan för {name} börjar med {expected})
+chk.no_type;Type de variable indéterminé : {name} (adresse manquante ?);Variable type cannot be determined: {name} (missing address?);Variabeltypen kan inte fastställas: {name} (adress saknas?)
+chk.restrictor;Restricteur invalide pour {name} : {item};Invalid restrictor for {name}: {item};Ogiltig restriktor för {name}: {item}
+chk.restr_empty;Liste de restricteurs vide pour {name};Empty restrictor list for {name};Tom restriktorlista för {name}
+chk.step_big;Numéro de séquence ou d'étape trop grand : {name} (maximum 99);Sequence or step number too big: {name} (maximum 99);För stort sekvens- eller stegnummer: {name} (max 99)
+chk.sep_missing;Séparateur « // » introuvable;"Separator ""//"" not found";"Separatorn ""//"" saknas"
+chk.sep_count;Séparateurs « // » : 3 attendus (début, milieu, fin), {count} trouvés;"""//"" separators: 3 expected (start, middle, end), {count} found";"""//""-separatorer: 3 förväntade (början, mitten, slut), {count} hittades"
+chk.routine_undeclared;Routine non déclarée : {name} (déclaration USER: manquante);Routine not declared: {name} (missing USER: declaration);Rutin ej deklarerad: {name} (USER:-deklaration saknas)
+chk.routine_args;Arguments incorrects pour {name} : ({got}) au lieu de ({sig});Wrong arguments for {name}: ({got}) instead of ({sig});Fel argument för {name}: ({got}) i stället för ({sig})
+chk.routine_argtype;{name} : l'argument de sortie {arg} doit être de type {expected} (R registre, L flag logique, E flag d'événement);{name}: output argument {arg} must be of type {expected} (R register, L logical flag, E event flag);{name}: utargumentet {arg} måste vara av typ {expected} (R register, L logisk flagga, E händelseflagga)
+chk.routine_not_function;{name} n'est pas déclarée comme fonction (USER:N={name}(...));{name} is not declared as a function (USER:N={name}(...));{name} är inte deklarerad som funktion (USER:N={name}(...))
+chk.user_std;Déclaration USER:{name}({sig}) différente de la routine standard ({std});USER:{name}({sig}) declaration differs from the standard routine ({std});Deklarationen USER:{name}({sig}) avviker från standardrutinen ({std})
+chk.index_range;Indice hors plage : {name} (maximum {max});Index out of range: {name} (maximum {max});Index utanför intervallet: {name} (max {max})
+tip.step_is;est l'étape {n} du grafcet {seq};is step {n} of grafcet {seq};är steg {n} i grafcet {seq}
+tip.step;Étape {n} du grafcet {seq}T;Step {n} of grafcet {seq}T;Steg {n} i grafcet {seq}T
+act.grafcets;Afficher les grafcets;Show grafcets;Visa grafcet
+tip.grafcets;Affiche les grafcets du programme sous forme graphique (F9);Shows the program grafcets as diagrams (F9);Visar programmets grafcet som diagram (F9)
+graf.title;Grafcets du programme;Program grafcets;Programmets grafcet
+graf.refresh;Actualiser;Refresh;Uppdatera
+graf.refresh_tip;Relire le programme affiché dans l'éditeur;Reload the program shown in the editor;Läs om programmet i redigeraren
+graf.zoom_out;Zoom arrière (Ctrl+molette);Zoom out (Ctrl+wheel);Zooma ut (Ctrl+hjul)
+graf.zoom_in;Zoom avant (Ctrl+molette);Zoom in (Ctrl+wheel);Zooma in (Ctrl+hjul)
+graf.zoom_100;Taille réelle;Actual size;Verklig storlek
+graf.fit;Ajuster;Fit;Anpassa
+graf.fit_tip;Ajuster à la largeur de la fenêtre;Fit to window width;Anpassa till fönstrets bredd
+graf.png;Exporter PNG;Export PNG;Exportera PNG
+graf.png_tip;Enregistre le grafcet affiché en image PNG;Saves the displayed grafcet as a PNG image;Sparar det visade grafcetet som PNG-bild
+graf.pdf;Exporter PDF;Export PDF;Exportera PDF
+graf.pdf_tip;Enregistre tous les grafcets en PDF (une page par séquence);Saves all grafcets as a PDF (one page per sequence);Sparar alla grafcet som PDF (en sida per sekvens)
+graf.legend;"Survol : étape = description, barre de transition = réceptivité. Double-clic : aller à la ligne du programme. Ctrl+molette : zoom. Étape blanche : normale · orange : inatteignable · rouge : sans suite · jaune : jamais activée. Traits bleus : retours en arrière ; « ↑ 1T0 » : renvoi vers l'étape ; « ↓ 1T5, 1T9 » : arrivées de renvois ; ⇄ : condition dépendant d'une autre séquence ; → : active une autre séquence ; ↯ : forçage. Conditions écrites sans l'étape source (déjà dessinée), texte complet au survol. Actions : vert = mise à 1, rouge = remise à 0, bleu = calcul / temporisation.";"Hover: step = description, transition bar = receptivity. Double-click: go to the program line. Ctrl+wheel: zoom. White step: normal · orange: unreachable · red: dead end · yellow: never activated. Blue lines: returns; « ↑ 1T0 »: link to the step; « ↓ 1T5, 1T9 »: incoming links; ⇄: condition depends on another sequence; →: activates another sequence; ↯: forcing. Conditions shown without the source step (already drawn), full text on hover. Actions: green = set, red = reset, blue = calculation / timer.";"Hovra: steg = beskrivning, övergångsstapel = receptivitet. Dubbelklick: gå till programraden. Ctrl+hjul: zoom. Vitt steg: normalt · orange: onåbart · rött: återvändsgränd · gult: aldrig aktiverat. Blå linjer: återgångar; « ↑ 1T0 »: hänvisning till steget; « ↓ 1T5, 1T9 »: inkommande hänvisningar; ⇄: villkor beror på en annan sekvens; →: aktiverar en annan sekvens; ↯: forcering. Villkor visas utan källsteget (redan ritat), fullständig text vid hovring. Åtgärder: grön = sätt, röd = nollställ, blå = beräkning / timer."
+graf.empty;Aucun grafcet trouvé dans le programme.;No grafcet found in the program.;Inget grafcet hittades i programmet.
+graf.recept;Réceptivité {src} → {dst};Receptivity {src} → {dst};Receptivitet {src} → {dst}
+graf.always;toujours vraie;always true;alltid sann
+graf.forcing;Forçage de {dst} (sans étape source);Forcing of {dst} (no source step);Forcering av {dst} (inget källsteg)
+graf.status_unreachable;Étape inatteignable depuis l'étape 0;Step unreachable from step 0;Steget kan inte nås från steg 0
+graf.status_dead_end;Étape sans transition de sortie;Step with no outgoing transition;Steg utan utgående övergång
+graf.status_never_activated;Étape jamais activée par le programme;Step never activated by the program;Steget aktiveras aldrig av programmet
+graf.export_error;"Impossible d'enregistrer :
+{path}";"Cannot save:
+{path}";"Kan inte spara:
+{path}"
+graf.renvois;Renvois;Off-page links;Hänvisningar
+graf.renvois_tip;Tous les retours (sauf les retours courts, de 1 ou 2 étapes) : un court trait « ↑ étape » sous l'étape et « ↓ … » au-dessus de l'arrivée, à la place de la ligne complète (double-clic : aller à l'étape);All returns (except short ones, 1 or 2 steps): a short « ↑ step » stub under the step and « ↓ … » above the target, instead of the full line (double-click: go to the step);Alla återgångar (utom korta, 1 eller 2 steg): kort « ↑ steg » under steget och « ↓ … » ovanför målet, i stället för hela linjen (dubbelklicka: gå till steget)
+graf.return_to;Renvoi vers {dst};Link to {dst};Hänvisning till {dst}
+graf.return_in;Retours vers {dst};Returns to {dst};Återgångar till {dst}
+graf.return_from;Depuis {src} :;From {src}:;Från {src}:
+graf.actions;Actions;Actions;Åtgärder
+graf.actions_tip;Afficher les actions à droite des étapes;Show the actions to the right of the steps;Visa åtgärderna till höger om stegen
+act.compare_file;Comparer avec un autre fichier...;Compare with another file...;Jämför med en annan fil...
+tip.compare_file;Compare le programme affiché avec un autre fichier .MTC (affiché dans le volet Original) - Ctrl+Maj+D;Compares the displayed program with another .MTC file (shown in the Original pane) - Ctrl+Shift+D;Jämför det visade programmet med en annan .MTC-fil (visas i originalpanelen) - Ctrl+Skift+D
+act.compare_reset;Revenir à la comparaison avec le disque;Back to comparing with the disk version;Tillbaka till jämförelse med disken
+cmp.dialog_title;Comparer avec le fichier...;Compare with file...;Jämför med fil...
+cmp.no_file;Ouvrez d'abord un fichier à comparer.;Open a file to compare first.;Öppna först en fil att jämföra.
+cmp.same_file;C'est le fichier déjà ouvert : choisissez une autre version.;This is the file already open: choose another version.;Det är filen som redan är öppen: välj en annan version.
+cmp.reset;Comparaison avec la version du disque rétablie.;Comparison with the disk version restored.;Jämförelsen med diskversionen återställd.
+cmp.identical;Comparaison avec {file} : les deux versions sont identiques.;Comparison with {file}: both versions are identical.;Jämförelse med {file}: båda versionerna är identiska.
+cmp.result;Comparaison avec {file} - lignes différentes : {detail};Comparison with {file} - differing lines: {detail};Jämförelse med {file} - avvikande rader: {detail}
+act.mnemonics;Table des mnémoniques;Mnemonics table;Mnemoniktabell
+tip.mnemonics;Liste toutes les variables déclarées par ordre d'adresse (Ctrl+Maj+M);Lists all declared variables in address order (Ctrl+Shift+M);Visar alla deklarerade variabler i adressordning (Ctrl+Skift+M)
+mnem.title;Table des mnémoniques;Mnemonics table;Mnemoniktabell
+mnem.filter;Filtrer (nom, adresse, type, commentaire)…;Filter (name, address, type, comment)…;Filtrera (namn, adress, typ, kommentar)…
+mnem.col_addr;Adresse;Address;Adress
+mnem.col_name;Nom;Name;Namn
+mnem.col_type;Type;Type;Typ
+mnem.col_restr;Restricteurs;Restrictors;Restriktorer
+mnem.col_comment;Commentaire;Comment;Kommentar
+mnem.col_read;Lue;Read;Läst
+mnem.col_write;Écrite;Written;Skriven
+mnem.count;{shown} / {total} variables;{shown} / {total} variables;{shown} / {total} variabler
+mnem.unused_hint;Grisé : jamais utilisée dans le programme. Double-clic : aller à la déclaration.;Grey: never used in the program. Double-click: go to the declaration.;Grått: används aldrig i programmet. Dubbelklicka: gå till deklarationen.
+mnem.refs;Références;References;Referenser
+mnem.refs_tip;Toutes les occurrences de la variable sélectionnée (déclaration, lue, écrite...);All occurrences of the selected variable (declaration, read, written...);Alla förekomster av vald variabel (deklaration, läst, skriven...)
+mnem.csv;Exporter CSV;Export CSV;Exportera CSV
+mnem.csv_tip;Enregistre la table (ouvrable dans Excel);Saves the table (opens in Excel);Sparar tabellen (öppnas i Excel)
+act.outline;Plan du programme;Program outline;Programöversikt
+tip.outline;Affiche les séquences, routines et sections du programme (Ctrl+Maj+O);Shows the sequences, routines and sections of the program (Ctrl+Shift+O);Visar programmets sekvenser, rutiner och avsnitt (Ctrl+Skift+O)
+dock.outline;Plan du programme;Program outline;Programöversikt
+outline.sequences;Séquences;Sequences;Sekvenser
+outline.routines;Routines;Routines;Rutiner
+outline.sections;Sections;Sections;Avsnitt
+outline.steps;{n} étapes;{n} steps;{n} steg
+search.kind;Usage :;Usage:;Användning:
+kind.all;Tous;All;Alla
+kind.decl;Déclaration;Declaration;Deklaration
+kind.read;Lue (condition);Read (condition);Läst (villkor)
+kind.write;Écrite (action);Written (action);Skriven (åtgärd)
+kind.expr;Lue (expression);Read (expression);Läst (uttryck)
+kind.comment;Commentaire;Comment;Kommentar
+search.breakdown;{decl} décl., {read} lue(s), {write} écrite(s), {expr} expr., {comment} comm.;{decl} decl., {read} read, {write} written, {expr} expr., {comment} comm.;{decl} dekl., {read} lästa, {write} skrivna, {expr} uttr., {comment} komm.
+graf.var;Variable :;Variable:;Variabel:
+graf.var_placeholder;ex. : SQ12 ou L5, 1T3;e.g. SQ12 or L5, 1T3;t.ex. SQ12 eller L5, 1T3
+graf.var_hits;{n} occurrence(s) dans {seq} séquence(s) (● dans la liste);{n} occurrence(s) in {seq} sequence(s) (● in the list);{n} förekomst(er) i {seq} sekvens(er) (● i listan)
+graf.var_none;Aucune occurrence dans les grafcets;No occurrence in the grafcets;Ingen förekomst i grafcet
+mnem.type_tip;Affiche seulement un type de variable (SA, L, R, E, BI, BO...);Shows only one variable type (SA, L, R, E, BI, BO...);Visar bara en variabeltyp (SA, L, R, E, BI, BO...)
+mnem.type_all;Tous les types ({n});All types ({n});Alla typer ({n})
+mnem.type_none;(sans type);(no type);(utan typ)
+graf.prev;Séquence précédente;Previous sequence;Föregående sekvens
+graf.next;Séquence suivante;Next sequence;Nästa sekvens
+graf.var_tip;Surligne en orange les transitions, actions et étapes qui utilisent cette variable, dans toutes les séquences (plusieurs noms séparés par des espaces ou des virgules). Vous pouvez aussi cliquer sur une variable dans une action, sur une étape ou sur une barre de transition. Un second clic efface la surbrillance.;Highlights in orange the transitions, actions and steps using this variable, in all sequences (several names separated by spaces or commas). You can also click a variable in an action, a step or a transition bar. A second click clears the highlight.;Markerar i orange övergångar, åtgärder och steg som använder variabeln, i alla sekvenser (flera namn åtskilda med blanksteg eller komma). Du kan också klicka på en variabel i en åtgärd, ett steg eller en övergångsstapel. Ett andra klick tar bort markeringen.
+act.readings;Relevé des valeurs SA / R...;SA / R value sheet...;Värdelista SA / R...
+tip.readings;Liste tous les SA et R à relever avant d'intervenir sur la machine, exportable en Excel (Ctrl+Maj+R);Lists all SA and R to record before working on the machine, exportable to Excel (Ctrl+Shift+R);Listar alla SA och R att notera före ingrepp i maskinen, kan exporteras till Excel (Ctrl+Skift+R)
+read.title;Relevé des valeurs SA / R;SA / R value sheet;Värdelista SA / R
+read.copy;Copier;Copy;Kopiera
+read.copy_tip;Copie le tableau dans le presse-papiers (collage direct dans Excel);Copies the table to the clipboard (paste straight into Excel);Kopierar tabellen till Urklipp (klistra in direkt i Excel)
+read.xlsx;Exporter Excel;Export Excel;Exportera Excel
+read.xlsx_tip;Enregistre le tableau au format Excel (.xlsx), prêt à imprimer;Saves the table as an Excel file (.xlsx), ready to print;Sparar tabellen som Excel-fil (.xlsx), klar att skriva ut
+read.col_value;Valeur relevée;Recorded value;Avläst värde
+read.col_var;Variable;Variable;Variabel
+read.col_comment;Commentaires;Comments;Kommentarer
+read.count;{n} variables. La colonne « Valeur relevée » peut être remplie ici avant l'export.;"{n} variables. The ""Recorded value"" column can be filled in here before exporting.";"{n} variabler. Kolumnen ""Avläst värde"" kan fyllas i här före exporten."
+read.copied;{n} lignes copiées.;{n} rows copied.;{n} rader kopierade.
+read.sheet;Relevé;Readings;Värden
+read.page;Page &P / &N;Page &P / &N;Sida &P / &N
+act.undo;Annuler;Undo;Ångra
+tip.undo;Annule la dernière modification (Ctrl+Z);Undoes the last change (Ctrl+Z);Ångrar senaste ändringen (Ctrl+Z)
+act.redo;Rétablir;Redo;Gör om
+tip.redo;Rétablit la modification annulée (Ctrl+Y);Redoes the undone change (Ctrl+Y);Gör om den ångrade ändringen (Ctrl+Y)
+act.bookmark;Poser / retirer un signet;Toggle bookmark;Växla bokmärke
+act.bookmark_next;Signet suivant;Next bookmark;Nästa bokmärke
+act.bookmark_prev;Signet précédent;Previous bookmark;Föregående bokmärke
+act.bookmark_clear;Effacer tous les signets;Clear all bookmarks;Rensa alla bokmärken
+bookmark.none;Aucun signet (Ctrl+F2 pour en poser un).;No bookmark (Ctrl+F2 to add one).;Inga bokmärken (Ctrl+F2 för att lägga till).
+ctx.cut;Couper;Cut;Klipp ut
+ctx.paste;Coller;Paste;Klistra in
+ctx.select_all;Tout sélectionner;Select all;Markera allt
+ctx.goto_decl;Aller à la déclaration de {name};Go to the declaration of {name};Gå till deklarationen av {name}
+ctx.refs;Références de {name};References of {name};Referenser till {name}
+ctx.graf_highlight;Surligner {name} dans les grafcets;Highlight {name} in the grafcets;Markera {name} i grafcet
+ctx.graf_show;Afficher le grafcet {seq};Show grafcet {seq};Visa grafcet {seq}
+ctx.copy_name;Copier le nom;Copy the name;Kopiera namnet
+ctx.goto_line;Aller à la ligne du programme;Go to the program line;Gå till programraden
+ctx.copy_text;Copier le texte;Copy the text;Kopiera texten
+ctx.graf_clear;Effacer la surbrillance;Clear the highlight;Ta bort markeringen
+rec.title;Récupération;Recovery;Återställning
+rec.ask;Une session précédente s'est terminée sans enregistrer « {file} » (copie de secours du {time}).\n\nRestaurer les modifications ?;"A previous session ended without saving ""{file}"" (backup from {time}).\n\nRestore the changes?";"En tidigare session avslutades utan att spara ""{file}"" (säkerhetskopia från {time}).\n\nÅterställa ändringarna?"
+rec.missing;Une copie de secours existe pour « {path} », mais ce fichier est introuvable.\n\nLa copie est conservée ici :\n{copy};"A backup exists for ""{path}"" but that file cannot be found.\n\nThe backup is kept here:\n{copy}";"En säkerhetskopia finns för ""{path}"" men filen hittas inte.\n\nKopian finns här:\n{copy}"
+rec.done;Modifications restaurées : pensez à enregistrer.;Changes restored: remember to save.;Ändringar återställda: kom ihåg att spara.
+mnem.free;(libre);(free);(ledig)
+mnem.free_chk;Adresses libres;Free addresses;Lediga adresser
+mnem.free_tip;Affiche en gris les adresses BI / BO non déclarées situées entre deux adresses déclarées;Shows in grey the undeclared BI / BO addresses lying between two declared ones;Visar i grått odeklarerade BI / BO-adresser mellan två deklarerade
+mnem.free_count;(+ {n} libres);(+ {n} free);(+ {n} lediga)
+chk.trailing_text;Texte après l'expression (« {token} ») : commentaire collé sans tabulation ?;"Text after the expression (""{token}""): comment not separated by a tab?";"Text efter uttrycket (""{token}""): kommentar utan tabulator?"
+chk.routine_unknown;Routine inconnue : {name} (déclarez-la par USER:{name}(...) ou ajoutez-la aux mots à ne jamais signaler si le système la fournit);Unknown routine: {name} (declare it with USER:{name}(...) or add it to the words never to report if the system provides it);Okänd rutin: {name} (deklarera med USER:{name}(...) eller lägg till den bland orden som aldrig rapporteras om systemet tillhandahåller den)
+act.close_file;Fermer;Close;Stäng
+tip.close_file;Ferme le fichier en cours sans quitter le programme (Ctrl+W);Closes the current file without quitting the program (Ctrl+W);Stänger den aktuella filen utan att avsluta programmet (Ctrl+W)
+close.none;Aucun fichier ouvert.;No file is open.;Ingen fil är öppen.
+close.done;Fichier fermé.;File closed.;Filen är stängd.
+save.exists_title;Archive déjà existante;Archive already exists;Arkivet finns redan
+save.exists;L'archive « {archive} » existe déjà.\n\nLa révision R255 de l'ancienne version (déjà numérotée) impose ce nom d'archive. Que faire ?;"The archive ""{archive}"" already exists.\n\nThe R255 revision of the old version (already numbered) dictates this archive name. What do you want to do?";"Arkivet ""{archive}"" finns redan.\n\nR255-revisionen för den gamla versionen (redan numrerad) bestämmer arkivnamnet. Vad vill du göra?"
+save.exists_replace;Remplacer l'archive;Replace the archive;Ersätt arkivet
+save.exists_skip;Enregistrer sans archiver;Save without archiving;Spara utan att arkivera
+act.outline_mark;Repère de plan : titre (R);Outline marker: title (R);Översiktsmarkering: rubrik (R)
+tip.outline_mark;Met en forme le commentaire sélectionné en titre du plan (/ ***** TITRE *****), ou insère un nouveau repère (Ctrl+Maj+B);Formats the selected comment as an outline title (/ ***** TITLE *****), or inserts a new marker (Ctrl+Shift+B);Formaterar den markerade kommentaren som rubrik i översikten (/ ***** RUBRIK *****), eller infogar en ny markering (Ctrl+Skift+B)
+outline.need_edit;Passez en mode édition pour créer un repère de plan.;Switch to edit mode to create an outline marker.;Växla till redigeringsläge för att skapa en översiktsmarkering.
+outline.wrong_tab;Les repères du plan se placent dans l'onglet Programme.;Outline markers go in the Program tab.;Översiktsmarkeringar placeras på fliken Program.
+outline.already;Cette ligne est déjà un repère de plan.;This line is already an outline marker.;Raden är redan en översiktsmarkering.
+outline.done;Repère de plan créé : {text};Outline marker created: {text};Översiktsmarkering skapad: {text}
+outline.inserted;Repère inséré : remplacez le texte sélectionné par le titre de la section.;Marker inserted: replace the selected text with the section title.;Markering infogad: ersätt den markerade texten med sektionens titel.
+outline.new_section;NOUVELLE SECTION;NEW SECTION;NY SEKTION
+graf.cart_plc;Automate;PLC;Styrsystem
+graf.cart_grafcet;Grafcet;Grafcet;Grafcet
+graf.cart_decl;Déclaration;Declaration;Deklaration
+graf.cart_rev;Révision R255;Revision R255;Revision R255
+graf.cart_date;Date;Date;Datum
+graf.cart_page;Page;Page;Sida
+graf.cart_nodecl;non déclarée;not declared;ej deklarerad
+net.readonly;Fichier situé sur le réseau : consultation uniquement (édition verrouillée).;File located on the network: view only (editing locked).;Filen finns på nätverket: endast läsning (redigering låst).
+chk.flag_never_read;Flag écrit mais jamais lu : {name};Flag written but never read: {name};Flagga skrivs men läses aldrig: {name}
+chk.flag_never_written;Flag lu mais jamais écrit : {name};Flag read but never written: {name};Flagga läses men skrivs aldrig: {name}
+chk.output_never_reset;Sortie mise à 1 mais jamais remise à 0 : {name};Output set but never reset: {name};Utgång sätts men återställs aldrig: {name}
+chk.timer_not_tested;Temporisation chargée mais jamais testée ({flag} et {name} jamais lus) : {name};Timer loaded but never tested ({flag} and {name} never read): {name};Timer laddas men testas aldrig ({flag} och {name} läses aldrig): {name}
+act.replace;Rechercher / Remplacer...;Find / Replace...;Sök / Ersätt...
+tip.replace;Rechercher et remplacer du texte dans le programme (Ctrl+H);Find and replace text in the program (Ctrl+H);Sök och ersätt text i programmet (Ctrl+H)
+rep.title;Rechercher / Remplacer;Find / Replace;Sök / Ersätt
+rep.find;Rechercher :;Find:;Sök:
+rep.replace_with;Remplacer par :;Replace with:;Ersätt med:
+rep.scope;Portée :;Scope:;Omfång:
+rep.scope_tab;Onglet courant;Current tab;Aktuell flik
+rep.scope_all;Tous les onglets;All tabs;Alla flikar
+rep.case;Respecter la casse;Match case;Matcha versaler/gemener
+rep.whole;Variable entière (SMA1 ne trouve pas SMA11, SA1 ne trouve pas SA1:0);Whole variable (SMA1 does not match SMA11, SA1 does not match SA1:0);Hel variabel (SMA1 matchar inte SMA11, SA1 matchar inte SA1:0)
+rep.whole_tip;Décochez pour chercher n'importe quel morceau de texte;Uncheck to search any piece of text;Avmarkera för att söka vilken textbit som helst
+rep.code_only;Ignorer les lignes de commentaire;Ignore comment lines;Ignorera kommentarsrader
+rep.next;Suivant;Find next;Nästa
+rep.replace;Remplacer;Replace;Ersätt
+rep.replace_all;Tout remplacer;Replace all;Ersätt alla
+rep.need_edit;Passez en mode Édition (crayon, Ctrl+E) pour remplacer. La recherche reste possible.;Switch to Edit mode (pencil, Ctrl+E) to replace. Searching is still possible.;Växla till redigeringsläge (penna, Ctrl+E) för att ersätta. Sökning fungerar ändå.
+rep.empty;Saisissez le texte à rechercher.;Enter the text to find.;Ange texten att söka efter.
+rep.not_found;Introuvable : « {text} »;"Not found: ""{text}""";"Hittades inte: ""{text}"""
+rep.wrapped;Fin atteinte : recherche reprise au début.;End reached: search restarted from the beginning.;Slutet nått: sökningen började om från början.
+rep.done;{n} remplacement(s) dans {tabs} onglet(s). Ctrl+Z annule un onglet à la fois.;{n} replacement(s) in {tabs} tab(s). Ctrl+Z undoes one tab at a time.;{n} ersättning(ar) i {tabs} flik(ar). Ctrl+Z ångrar en flik åt gången.
+act.print;Imprimer...;Print...;Skriv ut...
+tip.print;Imprimer le programme (texte, numéros de ligne, cartouche);Print the program (text, line numbers, title block);Skriv ut programmet (text, radnummer, ritningshuvud)
+act.export_pdf;Exporter en PDF...;Export to PDF...;Exportera till PDF...
+tip.export_pdf;Exporter le programme en PDF (texte vectoriel, pas une image);Export the program to PDF (vector text, not an image);Exportera programmet till PDF (vektortext, inte en bild)
+print.title;Imprimer le programme;Print the program;Skriv ut programmet
+print.pdf_title;Exporter le programme en PDF;Export the program to PDF;Exportera programmet till PDF
+print.cart_doc;Document;Document;Dokument
+print.cart_program;Programme MTC;MTC program;MTC-program
+act.dossier;Dossier machine...;Machine file...;Maskinakt...
+tip.dossier;Génère en une fois : Excel (E/S par carte, mnémoniques, relevé SA/R), PDF du programme et PDF des grafcets;Generates in one go: Excel (I/O per card, mnemonics, SA/R readings), program PDF and grafcet PDF;Skapar allt på en gång: Excel (I/O per kort, mnemonics, SA/R-avläsning), program-PDF och grafcet-PDF
+dm.title;Dossier machine;Machine file;Maskinakt
+dm.intro;Choisissez les documents à générer, puis le dossier de destination.;Choose the documents to generate, then the destination folder.;Välj dokument att skapa och sedan målmapp.
+dm.opt_xlsx;Excel : E/S par carte (adresses libres), mnémoniques (lectures / écritures), relevé SA/R, anomalies;Excel: I/O per card (free addresses), mnemonics (reads / writes), SA/R readings, issues;Excel: I/O per kort (lediga adresser), mnemonics (läsningar / skrivningar), SA/R-avläsning, avvikelser
+dm.opt_prog;PDF du programme (texte, numéros de ligne);Program PDF (text, line numbers);Program-PDF (text, radnummer)
+dm.opt_graf;PDF des grafcets;Grafcet PDF;Grafcet-PDF
+dm.choose_folder;Choisir le dossier...;Choose folder...;Välj mapp...
+dm.nothing;Rien à générer : ouvrez d'abord un programme.;Nothing to generate: open a program first.;Inget att skapa: öppna ett program först.
+dm.done;"Documents créés dans :
+{folder}
+
+{files}";"Documents created in:
+{folder}
+
+{files}";"Dokument skapade i:
+{folder}
+
+{files}"
+dm.errors;Erreurs :;Errors:;Fel:
+dm.sheet_info;Informations;Information;Information
+dm.col_item;Élément;Item;Post
+dm.col_value;Valeur;Value;Värde
+dm.plc;Automate;PLC;Styrsystem
+dm.rev;Révision R255;Revision R255;Revision R255
+dm.date;Date;Date;Datum
+dm.sheet_io;Entrées-Sorties;Inputs-Outputs;Ingångar-Utgångar
+dm.col_card;Carte;Card;Kort
+dm.col_addr;Adresse;Address;Adress
+dm.col_var;Variable;Variable;Variabel
+dm.col_comment;Commentaire;Comment;Kommentar
+dm.col_free;Libre;Free;Ledig
+dm.free;(adresse libre);(free address);(ledig adress)
+dm.yes;oui;yes;ja
+dm.sheet_mnemo;Mnémoniques;Mnemonics;Mnemonics
+dm.col_type;Type;Type;Typ
+dm.col_restr;Restricteurs;Restrictors;Begränsare
+dm.sheet_read;Relevé SA-R;SA-R readings;SA-R-avläsning
+act.change_report;Rapport de modifications...;Change report...;Ändringsrapport...
+tip.change_report;Liste les variables et séquences modifiées par rapport à la version enregistrée (ou au fichier comparé);Lists variables and sequences changed versus the saved version (or the compared file);Listar ändrade variabler och sekvenser jämfört med sparad version (eller jämförd fil)
+chg.title;Rapport de modifications;Change report;Ändringsrapport
+chg.ref_disk;la version enregistrée sur le disque;the version saved on disk;versionen sparad på disk
+chg.col_kind;Nature;Kind;Typ
+chg.col_item;Élément;Item;Post
+chg.col_detail;Détail;Detail;Detalj
+chg.xlsx;Exporter en Excel...;Export to Excel...;Exportera till Excel...
+chg.sheet;Modifications;Changes;Ändringar
+chg.note;Ce rapport n'écrit rien dans l'historique : copiez-le ou exportez-le, puis rédigez l'historique vous-même.;This report writes nothing into the history: copy or export it, then write the history yourself.;Rapporten skriver inget i historiken: kopiera eller exportera den och skriv historiken själv.
+chg.kind_rev;Révision R255;R255 revision;R255-revision
+chg.kind_var_added;Variable ajoutée;Variable added;Variabel tillagd
+chg.kind_var_removed;Variable supprimée;Variable removed;Variabel borttagen
+chg.kind_var_changed;Variable modifiée;Variable changed;Variabel ändrad
+chg.kind_seq_added;Séquence ajoutée;Sequence added;Sekvens tillagd
+chg.kind_seq_removed;Séquence supprimée;Sequence removed;Sekvens borttagen
+chg.kind_seq_changed;Séquence modifiée;Sequence changed;Sekvens ändrad
+act.open_new;Ouvrir dans une nouvelle fenêtre...;Open in new window...;Öppna i nytt fönster...
+tip.open_new;Ouvre un second fichier dans une autre fenêtre de MTC Notepad;Opens a second file in another MTC Notepad window;Öppnar en andra fil i ett annat MTC Notepad-fönster
+file.open_new_title;Ouvrir dans une nouvelle fenêtre;Open in new window;Öppna i nytt fönster
+file.open_new_error;Impossible de lancer une nouvelle fenêtre.;Could not start a new window.;Kunde inte starta ett nytt fönster.
+chg.d_addr;adresse {old} → {new};address {old} → {new};adress {old} → {new}
+chg.d_restr;restricteurs {old} → {new};restrictors {old} → {new};begränsare {old} → {new}
+chg.d_comment;commentaire « {old} » → « {new} »;"comment ""{old}"" → ""{new}""";"kommentar ""{old}"" → ""{new}"""
+chg.d_steps_added;étapes ajoutées : {list};steps added: {list};steg tillagda: {list}
+chg.d_steps_removed;étapes supprimées : {list};steps removed: {list};steg borttagna: {list}
+chg.d_trans_added;transition ajoutée : {t};transition added: {t};övergång tillagd: {t}
+chg.d_trans_removed;transition supprimée : {t};transition removed: {t};övergång borttagen: {t}
+chg.d_actions;actions modifiées aux étapes : {list};actions changed at steps: {list};åtgärder ändrade vid steg: {list}
+close.cross_tip;Fermer le fichier (sans quitter l'application);Close the file (without quitting);Stäng filen (utan att avsluta)
+cmp.cross_tip;Fermer le second fichier (revenir à la version du disque);Close the second file (back to the version on disk);Stäng den andra filen (tillbaka till versionen på disk)
+act.outline_mark2;Repère de plan : sous-titre (r);Outline marker: subtitle (r);Översiktsmarkering: underrubrik (r)
+tip.outline_mark2;Met en forme le commentaire sélectionné en sous-titre du plan (/ ----- Titre -----), affiché sous le titre qui le précède, ou insère un nouveau repère (Ctrl+Alt+B);Formats the selected comment as an outline subtitle (/ ----- Title -----), shown under the preceding title, or inserts a new marker (Ctrl+Alt+B);Formaterar den markerade kommentaren som underrubrik i översikten (/ ----- Rubrik -----), visas under föregående rubrik, eller infogar en ny markering (Ctrl+Alt+B)
+act.clear_watch;Effacer la surveillance des variables;Clear variable watch;Rensa variabelbevakning
+tip.clear_watch;Retire la couleur des variables surveillées (double-clic sur une variable);Removes the colour from watched variables (double-click a variable);Tar bort färgen från bevakade variabler (dubbelklicka på en variabel)
+watch.label;Surveillance : {words};Watch: {words};Bevakning: {words}
+watch.tip;Variables surveillées (double-clic sur une variable pour en ajouter ou retirer, 10 au maximum). Cliquer ici pour tout effacer.;Watched variables (double-click a variable to add or remove, 10 at most). Click here to clear all.;Bevakade variabler (dubbelklicka på en variabel för att lägga till eller ta bort, högst 10). Klicka här för att rensa allt.
+v30.send_button;Envoyer vers V30_root;Send to V30_root;Skicka till V30_root
+v30.send_tip;"Remplace le fichier .mtc du projet dans :
+{folders}";"Replaces the project's .mtc file in:
+{folders}";"Ersätter projektets .mtc-fil i:
+{folders}"
+v30.send_title;Envoyer vers V30_root;Send to V30_root;Skicka till V30_root
+v30.choose_folder;Plusieurs dossiers portent le nom de ce projet. Lequel mettre à jour ?;Several folders have this project's name. Which one to update?;Flera mappar har projektets namn. Vilken ska uppdateras?
+v30.choose_file;Plusieurs fichiers .mtc dans {folder}. Lequel remplacer ?;Several .mtc files in {folder}. Which one to replace?;Flera .mtc-filer i {folder}. Vilken ska ersättas?
+v30.confirm_replace;"Remplacer
+{dest}
+(modifié le {old})
+
+par le projet en cours
+{src}
+(enregistré le {new}) ?
+
+L'ancien fichier sera écrasé.";"Replace
+{dest}
+(modified {old})
+
+with the current project
+{src}
+(saved {new})?
+
+The old file will be overwritten.";"Ersätt
+{dest}
+(ändrad {old})
+
+med det aktuella projektet
+{src}
+(sparad {new})?
+
+Den gamla filen skrivs över."
+v30.confirm_new;"Le dossier ne contient pas ce fichier. Copier
+{src}
+vers
+{dest} ?";"The folder does not contain this file. Copy
+{src}
+to
+{dest}?";"Mappen innehåller inte filen. Kopiera
+{src}
+till
+{dest}?"
+v30.send_error;"Envoi impossible vers
+{dest}
+
+{error}";"Cannot send to
+{dest}
+
+{error}";"Kan inte skicka till
+{dest}
+
+{error}"
+v30.sent;Projet envoyé vers {dest};Project sent to {dest};Projektet skickat till {dest}
+sheet.title;Fiche de tests – modifications du programme;Test sheet – program changes;Testblad – programändringar
+sheet.none;(aucune ligne);(no line);(ingen rad)
+sheet.no_change;Aucune modification.;No change.;Ingen ändring.
+sheet.col_no;N°;No.;Nr
+sheet.col_seq;Séq.;Seq.;Sekv.
+sheet.col_old;Original;Original;Original
+sheet.col_new;Modifié;Modified;Ändrad
+sheet.col_test;Test à réaliser / résultat;Test to perform / result;Test / resultat
+sheet.col_ok;Résultat;Result;Resultat
+sheet.ok;OK;OK;OK
+sheet.nok;NOK;NOK;NOK
+sheet.ref;Version de référence;Reference version;Referensversion
+sheet.tester;Testeur;Tester;Testare
+sheet.visa;Visa;Sign-off;Signatur
+sheet.program;Programme : lignes modifiées;Program: modified lines;Program: ändrade rader
+sheet.remarks;Observations :;Remarks:;Anmärkningar:
+chg.print;Imprimer...;Print...;Skriv ut...
+chg.pdf;Exporter en PDF...;Export to PDF...;Exportera till PDF...
+chg.other;Autre version...;Other version...;Annan version...
+chg.intro2;Référence : {ref} – {prog} modification(s) dans le programme (équations complètes, déclarations des variables en dessous).;Reference: {ref} – {prog} change(s) in the program (whole equations, variable declarations below).;Referens: {ref} – {prog} ändring(ar) i programmet (hela ekvationer, variabeldeklarationer under).
+chg.pick_title;Choisir la version antérieure;Choose the previous version;Välj tidigare version
+chg.ask_previous;Aucune modification en cours : choisissez la version antérieure (par exemple une archive du dossier) à comparer.;No change in progress: choose the previous version (e.g. an archive from the folder) to compare with.;Ingen pågående ändring: välj den tidigare versionen (t.ex. ett arkiv i mappen) att jämföra med.
+graf.conditions;Conditions;Conditions;Villkor
+graf.conditions_tip;Afficher les conditions de passage (réceptivités) à côté des transitions;Show the transition conditions next to the transitions;Visa övergångsvillkoren bredvid övergångarna
+set.chk_linesync;Surligner la ligne correspondante dans l'autre vue (original / comparaison);Highlight the matching line in the other view (original / comparison);Markera motsvarande rad i den andra vyn (original / jämförelse)
+set.chk_watch_dbl;Double-clic sur une variable = la surveiller (10 au maximum);Double-click a variable = watch it (10 at most);Dubbelklick på en variabel = bevaka den (högst 10)
+set.chk_gconds;Grafcets : afficher les conditions de passage d'étape;Grafcets: show the transition conditions;Grafcet: visa övergångsvillkoren
+set.chk_oneline;Grafcets : conditions de passage sur une seule ligne;Grafcets: transition conditions on a single line;Grafcet: övergångsvillkor på en enda rad
+set.chk_v30;Proposer « Envoyer vers V30_root » quand le programme correspond à la version du disque;"Offer ""Send to V30_root"" when the program matches the disk version";"Erbjud ""Skicka till V30_root"" när programmet motsvarar versionen på disk"
+cmp.prev_change;Modification précédente;Previous change;Föregående ändring
+cmp.next_change;Modification suivante;Next change;Nästa ändring
+rev.goto_tip;Double-clic : aller à la ligne R255;Double-click: go to the R255 line;Dubbelklick: gå till R255-raden
+toast.saved;Enregistré : {name};Saved: {name};Sparad: {name}
+toast.saved_pages;PDF enregistré : {name} ({n} page(s));PDF saved: {name} ({n} page(s));PDF sparad: {name} ({n} sida/sidor)
+toast.open_folder;Ouvrir le dossier;Open folder;Öppna mappen
+set.chk_align;Comparaison : aligner les deux volets (lignes de remplissage grisées);Comparison: align both panes (grey filler lines);Jämförelse: justera båda vyerna (gråa utfyllnadsrader)
+set.chk_toasts;Notifications discrètes (au lieu de boîtes de dialogue) pour les enregistrements et exports;Discreet notifications (instead of dialog boxes) for saves and exports;Diskreta aviseringar (i stället för dialogrutor) för sparande och export
+set.chk_tblabels;Afficher un texte sous les icônes de la barre d'outils;Show a label under the toolbar icons;Visa text under verktygsfältets ikoner
+cmp.only_changes;Afficher seulement les lignes modifiées (2 lignes de contexte);Show only the modified lines (2 lines of context);Visa endast ändrade rader (2 rader sammanhang)
+cmp.counter_tip;Modification courante / nombre de modifications;Current change / number of changes;Aktuell ändring / antal ändringar
+tb.edit;Édition;Edit;Redigera
+tb.undo;Annuler;Undo;Ångra
+tb.redo;Rétablir;Redo;Gör om
+tb.decl;Déclar.;Decl.;Deklar.
+tb.mark1;Titre R;Title R;Rubrik R
+tb.mark2;Sous-titre r;Subtitle r;Underrubrik r
+tb.outline;Plan;Outline;Översikt
+tb.grafcets;Grafcets;Grafcets;Grafcet
+tb.mnemonics;Mnémo.;Mnemonics;Mnemonik
+tb.readings;Relevé;Readings;Avläsning
+tb.split;Scinder;Split;Dela
+tb.original;Comparer;Compare;Jämför
+tb.report;Rapport;Report;Rapport
+tb.bm_prev;Signet ◀;Bookmark ◀;Bokmärke ◀
+tb.bm_next;Signet ▶;Bookmark ▶;Bokmärke ▶
+ctx.watch;Surveiller « {name} » (couleur);"Watch ""{name}"" (colour)";"Bevaka ""{name}"" (färg)"
+ctx.unwatch;Ne plus surveiller « {name} »;"Stop watching ""{name}""";"Sluta bevaka ""{name}"""
+graf.overview_tip;Aperçu : cliquer ou glisser pour déplacer la vue;Overview: click or drag to move the view;Översikt: klicka eller dra för att flytta vyn
+btn.apply;Appliquer;Apply;Verkställ
+net.locked;Fichier verrouillé : il est situé sur le réseau, consultation uniquement. Copiez-le sur C: ou une clé USB pour le modifier.;File locked: it is located on the network, view only. Copy it to C: or a USB drive to edit it.;Filen är låst: den finns på nätverket, endast visning. Kopiera den till C: eller ett USB-minne för att redigera.
+net.locked_title;Édition verrouillée;Editing locked;Redigering låst
+set.tab_cmp;Comparaison;Comparison;Jämförelse
+set.tab_grafcets;Grafcets;Grafcets;Grafcet
+set.group_toolbar;Barre d'outils;Toolbar;Verktygsfält
+set.group_cmpview;Comparaison;Comparison;Jämförelse
+set.group_watch;Surveillance de variables;Variable watch;Variabelbevakning
+set.group_grafcets;Grafcets;Grafcets;Grafcet
+set.watch_colors;Les 10 couleurs, dans l'ordre d'attribution :;The 10 colors, in order of assignment:;De 10 färgerna, i tilldelningsordning:
+set.preview_tb;Aperçu :;Preview:;Förhandsgranskning:
+set.preview_cond;Aperçu d'une condition de transition :;Preview of a transition condition:;Förhandsgranskning av ett övergångsvillkor:
+set.tb_sample;Enregistrer;Save;Spara
+set.cond_off;(conditions masquées : seules les liaisons avec les autres grafcets sont écrites);(conditions hidden: only the links to other grafcets are written);(villkor dolda: endast länkarna till andra grafcet skrivs ut)
+set.tip_tblabels;Ajoute un libellé court sous chaque icône, la barre d'outils devient plus haute.;Adds a short label under each icon, the toolbar becomes taller.;Lägger till en kort text under varje ikon, verktygsfältet blir högre.
+set.tip_sync;Quand vous faites défiler un volet, l'autre suit.;When you scroll one pane, the other follows.;När du rullar i en ruta följer den andra efter.
+set.tip_linesync;Cliquer une ligne la surligne aussi dans l'autre vue.;Clicking a line also highlights it in the other view.;Om du klickar på en rad markeras den även i den andra vyn.
+set.tip_align;Insère des lignes grisées (non écrites dans le fichier) pour que les lignes identiques se retrouvent face à face.;Inserts grey filler lines (not written to the file) so identical lines face each other.;Infogar gråa utfyllnadsrader (skrivs inte till filen) så att identiska rader hamnar mitt emot varandra.
+set.tip_watch_dbl;Un double-clic sur une variable la colore partout dans le code (10 couleurs au maximum).;Double-clicking a variable colors it everywhere in the code (10 colors at most).;Dubbelklick på en variabel färgar den överallt i koden (högst 10 färger).
+set.tip_gconds;Écrit les conditions de passage près des barres de transition du grafcet.;Writes the transition conditions next to the transition bars of the grafcet.;Skriver övergångsvillkoren intill övergångsstaplarna i grafcet.
+set.tip_oneline;Chaque condition tient sur une seule ligne, sans retour à la ligne (le grafcet est plus large).;Each condition fits on a single line, without wrapping (the grafcet is wider).;Varje villkor ryms på en rad, utan radbrytning (grafcet blir bredare).
+set.tip_toasts;Un message discret apparaît en bas à droite au lieu d'une boîte de dialogue à valider.;A discreet message appears at the bottom right instead of a dialog to dismiss.;Ett diskret meddelande visas nere till höger i stället för en dialogruta.
+set.tip_workspace;Affiche un volet « Espace de travail » avec l'arborescence du dossier, double-clic sur un fichier pour l'ouvrir.;Shows a Workspace panel with the folder tree, double-click a file to open it.;Visar en arbetsyta med mappträdet, dubbelklicka på en fil för att öppna den.
+set.tip_v30;Après un enregistrement, propose d'envoyer le fichier vers le dossier du projet dans C:\V30_root.;After saving, offers to send the file to the project folder in C:\V30_root.;Efter sparande erbjuds att skicka filen till projektmappen i C:\V30_root.
+open.title;Ouvrir;Open;Öppna
+open.group_network;Consulter sur le réseau…;Browse the network…;Sök på nätverket…
+open.enter_number;Entrer un numéro :;Enter a number:;Ange ett nummer:
+open.number_tip;Numéro du projet, par exemple 415 pour MTC415 (le dossier MTC415 est cherché dans les dossiers définis dans les paramètres).;Project number, for example 415 for MTC415 (the MTC415 folder is searched in the folders set in the settings).;Projektnummer, till exempel 415 för MTC415 (mappen MTC415 söks i mapparna som anges i inställningarna).
+open.group_file;Spécifier un fichier…;Specify a file…;Ange en fil…
+open.choose;Choisir…;Choose…;Välj…
+open.not_found;Aucun dossier MTC{number} (avec son fichier MTC{number}.mtc) dans :\n{paths};No MTC{number} folder (with its MTC{number}.mtc file) in:\n{paths};Ingen mapp MTC{number} (med filen MTC{number}.mtc) i:\n{paths}
+open.unreachable;Les dossiers de recherche sont inaccessibles (réseau déconnecté ?) :\n{paths};The search folders are unreachable (network disconnected?):\n{paths};Sökmapparna är inte tillgängliga (nätverket frånkopplat?):\n{paths}
+open.several;Plusieurs fichiers correspondent à MTC{number} : choisissez-en un.;Several files match MTC{number}: pick one.;Flera filer matchar MTC{number}: välj en.
+set.group_open;Ouverture d'un projet par numéro;Opening a project by number;Öppna projekt med nummer
+set.chk_open_number;Fichier > Ouvrir : proposer la saisie du numéro de projet MTC (recherche sur le réseau);File > Open: offer typing the MTC project number (network search);Arkiv > Öppna: erbjud inmatning av MTC-projektnummer (nätverkssökning)
+set.tip_open_number;Décoché : Fichier > Ouvrir affiche directement la boîte de choix de fichier habituelle.;Unchecked: File > Open shows the usual file picker directly.;Avmarkerad: Arkiv > Öppna visar den vanliga filväljaren direkt.
+set.mtc_roots;Dossiers de recherche (séparés par un point-virgule) :;Search folders (separated by semicolons):;Sökmappar (separerade med semikolon):
+set.mtc_roots_tip;Dans chacun de ces dossiers, le programme cherche le dossier MTC<numéro> puis le fichier MTC<numéro>.mtc.;In each of these folders the program looks for the MTC<number> folder, then the MTC<number>.mtc file.;I var och en av mapparna söks mappen MTC<nummer> och sedan filen MTC<nummer>.mtc.
+set.group_assoc;Association des fichiers .mtc;Associate .mtc files;Associera .mtc-filer
+set.assoc_do;Associer les fichiers .mtc à MTC Notepad;Associate .mtc files with MTC Notepad;Associera .mtc-filer med MTC Notepad
+set.assoc_redo;Réassocier à cette version;Re-associate with this version;Associera på nytt med denna version
+set.assoc_undo;Dissocier;Remove association;Ta bort associering
+set.assoc_none;Les fichiers .mtc ne sont pas associés à MTC Notepad : un double-clic dans l'explorateur ne les ouvre pas ici. L'association ne concerne que votre session Windows et ne demande pas de droits d'administrateur.;The .mtc files are not associated with MTC Notepad: double-clicking them in Explorer does not open them here. The association only applies to your Windows account and needs no administrator rights.;Filer med .mtc är inte associerade med MTC Notepad. Associeringen gäller bara ditt Windows-konto och kräver inte administratörsrättigheter.
+set.assoc_ok;Les fichiers .mtc sont associés à cette version de MTC Notepad.;The .mtc files are associated with this version of MTC Notepad.;Filer med .mtc är associerade med denna version av MTC Notepad.
+set.assoc_other;Les fichiers .mtc sont associés à MTC Notepad, mais à un autre emplacement ou à une autre version que celle-ci. Cliquez pour les associer à cette version.;The .mtc files are associated with MTC Notepad, but with another location or version than this one. Click to associate them with this version.;Filer med .mtc är associerade med MTC Notepad men med en annan plats eller version. Klicka för att associera med denna version.
+set.assoc_overridden;L'association est enregistrée, mais Windows utilise un autre programme choisi dans « Applications par défaut ». Cliquez pour ouvrir ce panneau et choisir MTC Notepad.;The association is registered, but Windows uses another program chosen in Default apps. Click to open that panel and choose MTC Notepad.;Associeringen är registrerad men Windows använder ett annat program som valts i Standardappar. Klicka för att öppna panelen och välja MTC Notepad.
+set.assoc_override_help;Windows conserve un choix fait précédemment pour les fichiers .mtc. Dans la fenêtre « Applications par défaut » qui s'ouvre, choisissez MTC Notepad pour .mtc.;Windows keeps a choice made earlier for .mtc files. In the Default apps window that opens, choose MTC Notepad for .mtc.;Windows behåller ett tidigare val för .mtc-filer. Välj MTC Notepad för .mtc i fönstret Standardappar som öppnas.
+set.assoc_error;Impossible de modifier l'association : {err};Unable to change the association: {err};Det gick inte att ändra associeringen: {err}
+menu.compile;Outils;Tools;Verktyg
+act.compile;Compiler…;Compile…;Kompilera…
+tip.compile;Compiler le programme ouvert et générer le fichier .HEX, sans DOSBox (Ctrl+F9);Compile the open program and generate the .HEX file, without DOSBox (Ctrl+F9);Kompilera det öppna programmet och skapa .HEX-filen, utan DOSBox (Ctrl+F9)
+act.compile_root;Dossier V30_root des compilateurs…;V30_root compilers folder…;Mappen V30_root med kompilatorerna…
+bld.title;Compilation – {file};Compilation – {file};Kompilering – {file}
+bld.title_short;Compilation;Compilation;Kompilering
+bld.group_target;Programme;Program;Program
+bld.file;Fichier :;File:;Fil:
+bld.v30_root;Dossier V30_root :;V30_root folder:;Mappen V30_root:
+bld.series;Série d'automate :;PLC series:;PLC-serie:
+bld.procedure;Procédure :;Procedure:;Procedur:
+bld.group_commands;Commandes exécutées;Commands executed;Kommandon som körs
+bld.env;Environnement :;Environment:;Miljö:
+bld.env_udi;RTCS/UDI (fichiers .CSD, MCO80, MCO86…);RTCS/UDI (.CSD files, MCO80, MCO86…);RTCS/UDI (.CSD-filer, MCO80, MCO86…)
+bld.env_dos;DOS (fichiers .BAT, MCO.EXE…);DOS (.BAT files, MCO.EXE…);DOS (.BAT-filer, MCO.EXE…)
+bld.show_script;Voir le script;Show script;Visa skriptet
+bld.cmds_placeholder;Une commande par ligne, ex. :\nMCO86 MTC377.MTC MEX86033\nOH86 MTC377.OBJ;One command per line, e.g.:\nMCO86 MTC377.MTC MEX86033\nOH86 MTC377.OBJ;Ett kommando per rad, t.ex.:\nMCO86 MTC377.MTC MEX86033\nOH86 MTC377.OBJ
+bld.note_script;Script du dossier du programme, exécuté tel quel (comme dans DOSBox).;Script from the program folder, run as is (as in DOSBox).;Skript i programmets mapp, körs som det är (som i DOSBox).
+bld.note_standard;Compilation standard : {note};Standard compilation: {note};Standardkompilering: {note}
+bld.note_custom;Commandes libres, mémorisées pour ce dossier.;Free commands, remembered for this folder.;Fria kommandon, sparas för den här mappen.
+bld.ready;Prêt. Cliquez sur « Compiler ».;Ready. Click “Compile”.;Klar. Klicka på ”Kompilera”.
+bld.running;Compilation en cours…;Compiling…;Kompilerar…
+bld.ok;✔ Compilation réussie en {secs} s – {files}  ({warnings} avertissement(s));✔ Compilation succeeded in {secs} s – {files}  ({warnings} warning(s));✔ Kompileringen lyckades på {secs} s – {files}  ({warnings} varning(ar))
+bld.failed;✖ Échec de la compilation : {errors} erreur(s), {warnings} avertissement(s);✖ Compilation failed: {errors} error(s), {warnings} warning(s);✖ Kompileringen misslyckades: {errors} fel, {warnings} varning(ar)
+bld.no_output;✖ Aucun fichier .HEX n'a été généré (voir le journal);✖ No .HEX file was generated (see the log);✖ Ingen .HEX-fil skapades (se loggen)
+bld.cancelled;Compilation interrompue;Compilation stopped;Kompileringen avbröts
+bld.diagnostics;Erreurs et avertissements (double-clic : aller à la ligne);Errors and warnings (double-click: go to line);Fel och varningar (dubbelklick: gå till raden)
+bld.diag_line;ligne {line} : {msg};line {line}: {msg};rad {line}: {msg}
+bld.run;Compiler;Compile;Kompilera
+bld.stop;Arrêter;Stop;Stoppa
+bld.open_folder;Ouvrir le dossier;Open folder;Öppna mappen
+bld.pick_root;Dossier V30_root (contenant UDI.EXE);V30_root folder (containing UDI.EXE);Mappen V30_root (som innehåller UDI.EXE)
+bld.bad_root;Le dossier V30_root est introuvable ou ne contient pas UDI.EXE :\n{path};The V30_root folder was not found or does not contain UDI.EXE:\n{path};Mappen V30_root hittades inte eller saknar UDI.EXE:\n{path}
+bld.no_cmds;Aucune commande à exécuter.;No command to run.;Inga kommandon att köra.
+bld.unsaved;Le programme contient des modifications non enregistrées.\nLe compilateur lit le fichier enregistré sur le disque.;The program has unsaved changes.\nThe compiler reads the file saved on disk.;Programmet har osparade ändringar.\nKompilatorn läser filen som är sparad på disk.
+bld.use_disk;Compiler la version du disque;Compile the saved version;Kompilera den sparade versionen
+bld.no_file;Ouvrez d'abord un programme .mtc.;Open a .mtc program first.;Öppna först ett .mtc-program.
+bld.confirm_stop;Une compilation est en cours. L'arrêter et fermer ?;A compilation is running. Stop it and close?;En kompilering pågår. Stoppa den och stäng?
+bld.goto_missing;Ligne introuvable dans le programme ouvert.;Line not found in the open program.;Raden hittades inte i det öppna programmet.
+bld.root_set;Dossier V30_root des compilateurs : {path};V30_root compilers folder: {path};Mappen V30_root med kompilatorerna: {path}
+tip.compile_root;Dossier V30_root contenant UDI.EXE et les compilateurs (trouvé automatiquement s'il contient le programme);V30_root folder containing UDI.EXE and the compilers (found automatically if it contains the program);Mappen V30_root med UDI.EXE och kompilatorerna (hittas automatiskt om den innehåller programmet)
+tb.compile;Compiler;Compile;Kompilera
+bld.no_engine;La compilation nécessite le module Python « unicorn » (émulateur 8086), introuvable :\n{err}\n\nInstallez-le avec : pip install unicorn;"Compilation needs the Python module ""unicorn"" (8086 emulator), not found:\n{err}\n\nInstall it with: pip install unicorn";"Kompileringen kräver Python-modulen ""unicorn"" (8086-emulator), som saknas:\n{err}\n\nInstallera den med: pip install unicorn"
+tb.p86;GEM;GEM;GEM
+p86.act_open;Ouvrir un fichier PL/M (.P86)…;Open a PL/M file (.P86)…;Öppna en PL/M-fil (.P86)…
+p86.tip_open;Ouvrir une source PL/M-86 (écrans GEM, routines) dans l'éditeur .P86;Open a PL/M-86 source (GEM screens, routines) in the .P86 editor;Öppna en PL/M-86-källa (GEM-skärmar, rutiner) i .P86-redigeraren
+p86.menu_folder;Fichiers PL/M du programme;PL/M files of the program;Programmets PL/M-filer
+p86.menu_none;Aucun fichier .P86 dans le dossier du programme;No .P86 file in the program folder;Ingen .P86-fil i programmets mapp
+p86.act_tb;GEM : écrans et routines PL/M;GEM: PL/M screens and routines;GEM: PL/M-skärmar och rutiner
+p86.tip_tb;Ouvrir les sources PL/M (.P86) du dossier du programme : écrans GEM, routines;Open the PL/M sources (.P86) of the program folder: GEM screens, routines;Öppna PL/M-källorna (.P86) i programmets mapp: GEM-skärmar, rutiner
+p86.filter;"Sources PL/M-86 (*.p86 *.P86);;Tous les fichiers (*.*)";"PL/M-86 sources (*.p86 *.P86);;All files (*.*)";"PL/M-86-källor (*.p86 *.P86);;Alla filer (*.*)"
+p86.title;Éditeur PL/M – {file};PL/M editor – {file};PL/M-redigerare – {file}
+p86.title_short;Éditeur PL/M;PL/M editor;PL/M-redigerare
+p86.home;Accueil;Home;Start
+p86.zones;Zones;Areas;Zoner
+p86.screen;Écran :;Screen:;Skärm:
+p86.links;Menus vers :;Menus to:;Menyer till:
+p86.flags;Flags à 1 :;Flags set:;Flaggor = 1:
+p86.flag_tip;Cocher pour voir l'écran avec {var} = 1;Tick to see the screen with {var} = 1;Markera för att se skärmen med {var} = 1
+p86.tab_outline;Plan;Outline;Översikt
+p86.tab_problems;Problèmes;Problems;Problem
+p86.tip_edit;Mode Édition : autorise la modification du fichier (Ctrl+E);Edit mode: allows changing the file (Ctrl+E);Redigeringsläge: tillåter ändring av filen (Ctrl+E)
+p86.refresh;Actualiser;Refresh;Uppdatera
+p86.open_mtc;Programme MTC;MTC program;MTC-program
+p86.tip_open_mtc;Ouvrir le programme .MTC du même dossier dans la fenêtre principale;Open the .MTC program of the same folder in the main window;Öppna .MTC-programmet i samma mapp i huvudfönstret
+p86.tip_compile;Compiler le programme MTC du dossier (script GENxxx.CSD : écrans et programme) (Ctrl+F9);Compile the MTC program of the folder (GENxxx.CSD script: screens and program) (Ctrl+F9);Kompilera MTC-programmet i mappen (GENxxx.CSD-skript: skärmar och program) (Ctrl+F9)
+p86.find;Rechercher (Entrée)…;Find (Enter)…;Sök (Enter)…
+p86.network;Ce fichier est sur le réseau : il est consultable uniquement. Copiez-le sur C: ou une clé USB pour le modifier.;This file is on the network: it is read-only. Copy it to C: or a USB stick to edit it.;Filen ligger på nätverket: den är skrivskyddad. Kopiera den till C: eller ett USB-minne för att ändra den.
+p86.mode_edit;Mode : Édition;Mode: Edit;Läge: Redigering
+p86.mode_view;Mode : Visualisation;Mode: View;Läge: Visning
+p86.saved;Fichier enregistré : {path};File saved: {path};Fil sparad: {path}
+p86.unsaved;Le fichier .P86 contient des modifications non enregistrées. Les enregistrer ?;The .P86 file has unsaved changes. Save them?;.P86-filen har osparade ändringar. Spara dem?
+p86.save_before_compile;Le compilateur lit les fichiers du disque : enregistrer d'abord le fichier .P86 ?;The compiler reads the files on disk: save the .P86 file first?;Kompilatorn läser filerna på disken: spara .P86-filen först?
+p86.parse_error;Analyse impossible : {err};Analysis failed: {err};Analysen misslyckades: {err}
+p86.no_mtc;aucun programme .MTC dans le dossier;no .MTC program in the folder;inget .MTC-program i mappen
+p86.status;{trees} écran(s), {procs} routine(s) – {errors} erreur(s), {warnings} avertissement(s) – programme : {mtc} – {enc};{trees} screen(s), {procs} routine(s) – {errors} error(s), {warnings} warning(s) – program: {mtc} – {enc};{trees} skärm(ar), {procs} rutin(er) – {errors} fel, {warnings} varning(ar) – program: {mtc} – {enc}
+p86.line;ligne {n};line {n};rad {n}
+p86.no_problem;Aucun problème;No problem;Inga problem
+p86.o_screens;Écrans (arbres GEM);Screens (GEM trees);Skärmar (GEM-träd)
+p86.o_procs;Routines;Routines;Rutiner
+p86.o_texts;Textes;Texts;Texter
+p86.o_vars;Variables du programme MTC;MTC program variables;MTC-programmets variabler
+p86.o_includes;Inclusions;Includes;Inkluderingar
+p86.objects;objets;objects;objekt
+p86.external;externe;external;extern
+p86.not_found;introuvable;not found;hittades inte
+p86.not_found_text;« {text} » introuvable;“{text}” not found;”{text}” hittades inte
+p86.role_show;affichée;shown;visas
+p86.role_edit;saisie à l'écran;entered on screen;matas in på skärmen
+p86.role_color;change une couleur;changes a colour;ändrar en färg
+p86.role_read;lue;read;läses
+p86.role_write;écrite;written;skrivs
+p86.roles;Dans ce fichier : {roles};In this file: {roles};I denna fil: {roles}
+p86.of_mtc;du programme MTC;of the MTC program;i MTC-programmet
+p86.var_unknown;non déclarée dans le programme MTC du dossier;not declared in the MTC program of the folder;inte deklarerad i mappens MTC-program
+p86.tip_click;Clic : aller à la ligne du code;Click: go to the code line;Klick: gå till kodraden
+p86.bg;fond;background;bakgrund
+p86.fg;texte;text;text
+p86.str_info;"{declared} caractère(s) affiché(s) ; texte écrit : {actual}";"{declared} character(s) shown; text written: {actual}";"{declared} tecken visas; skriven text: {actual}"
+p86.proc_tip;routine, ligne {line} (Ctrl+clic : y aller);routine, line {line} (Ctrl+click: go there);rutin, rad {line} (Ctrl+klick: gå dit)
+p86.tree_tip;écran GEM de {n} objet(s);GEM screen of {n} object(s);GEM-skärm med {n} objekt
+p86.mtc_tip;{role} par {where} ({file});{role} by {where} ({file});{role} av {where} ({file})
+p86.lit_TYPTEXT;type : texte fixe;type: fixed text;typ: fast text
+p86.lit_TYPRMTC;type : registre MTC (REG);type: MTC register (REG);typ: MTC-register (REG)
+p86.lit_TYPBYTE;type : octet;type: byte;typ: byte
+p86.lit_TYPADDR;type : adresse;type: address;typ: adress
+p86.lit_TYPFLOT;type : réel;type: real;typ: reellt tal
+p86.lit_TYPSTRU;type : structure (cadre, menu, action, sous-arbre);type: structure (box, menu, action, sub-tree);typ: struktur (ram, meny, åtgärd, underträd)
+p86.lit_TYPFOLW;indicateur : un objet suit (FOLLOW);flag: an object follows (FOLLOW);flagga: ett objekt följer (FOLLOW)
+p86.lit_TYPUPDT;indicateur : rafraîchi en permanence;flag: refreshed continuously;flagga: uppdateras kontinuerligt
+p86.lit_TYPEDIT;indicateur : saisissable par l'opérateur;flag: editable by the operator;flagga: kan ändras av operatören
+p86.lit_TYPLAST;indicateur : dernier objet de l'arbre (obligatoire sur le dernier);flag: last object of the tree (required on the last one);flagga: trädets sista objekt (krävs på det sista)
+p86.lit_TYPENTR;choix de l'opérateur (EDIT + FOLLOW) : suivi d'une ligne TYP$STRU+TYP$IACT;operator choice (EDIT + FOLLOW): followed by a TYP$STRU+TYP$IACT line;operatörsval (EDIT + FOLLOW): följs av en TYP$STRU+TYP$IACT-rad
+p86.lit_TYPIACT;action du choix précédent (liste de routines);action of the previous choice (list of routines);åtgärd för föregående val (lista med rutiner)
+p86.lit_TYPMENV;menu vertical : liste (texte, écran);vertical menu: list of (text, screen);vertikal meny: lista (text, skärm)
+p86.lit_TYPMENH;menu horizontal : liste (texte, écran);horizontal menu: list of (text, screen);horisontell meny: lista (text, skärm)
+p86.lit_TYPMENU;menu;menu;meny
+p86.lit_TYPGBOX;cadre / effacement d'une zone (boîte X, Y);box / clears an area (X, Y box);ram / rensar ett område (X, Y-ruta)
+p86.lit_TYPTREE;sous-arbre;sub-tree;underträd
+p86.lit_VALSIGN;valeur signée;signed value;värde med tecken
+p86.tree_fields;Arbre {tree} : {n} valeurs, pas un multiple de 7 (X, Y, COLOR, SUB$COLOR, FLAG$PTR, VTYP, O);Tree {tree}: {n} values, not a multiple of 7 (X, Y, COLOR, SUB$COLOR, FLAG$PTR, VTYP, O);Träd {tree}: {n} värden, inte en multipel av 7
+p86.tree_count;Arbre {tree} : déclaré pour {dim} objet(s), {n} écrit(s);Tree {tree}: declared for {dim} object(s), {n} written;Träd {tree}: deklarerat för {dim} objekt, {n} skrivna
+p86.str_cut;Texte {name} : longueur annoncée {declared}, texte de {actual} caractères : « {cut} » ne sera pas affiché;Text {name}: declared length {declared}, text of {actual} characters: “{cut}” will not be shown;Text {name}: angiven längd {declared}, text med {actual} tecken: ”{cut}” visas inte
+p86.str_space;Texte {name} : longueur annoncée {declared} pour {actual} caractères (seul l'espace final n'est pas affiché);Text {name}: declared length {declared} for {actual} characters (only the trailing space is not shown);Text {name}: angiven längd {declared} för {actual} tecken (endast avslutande blanksteg visas inte)
+p86.str_short;Texte {name} : longueur annoncée {declared} mais seulement {actual} caractères écrits (caractères parasites à l'affichage);Text {name}: declared length {declared} but only {actual} characters written (stray characters on screen);Text {name}: angiven längd {declared} men bara {actual} tecken (skräptecken visas)
+p86.no_last;Arbre {tree} : le dernier objet n'a pas TYP$LAST;Tree {tree}: the last object lacks TYP$LAST;Träd {tree}: sista objektet saknar TYP$LAST
+p86.last_early;Arbre {tree} : TYP$LAST sur l'objet {n}, qui n'est pas le dernier (la suite est ignorée);Tree {tree}: TYP$LAST on object {n}, which is not the last (the rest is ignored);Träd {tree}: TYP$LAST på objekt {n}, som inte är sist (resten ignoreras)
+p86.bad_x;Colonne X = {x} hors de l'écran (0 à 79);Column X = {x} outside the screen (0 to 79);Kolumn X = {x} utanför skärmen (0–79)
+p86.bad_y;Ligne Y = {y} hors de l'écran (0 à 24);Line Y = {y} outside the screen (0 to 24);Rad Y = {y} utanför skärmen (0–24)
+p86.overflow;L'objet dépasse le bord droit de l'écran (X = {x}, largeur {w});The object goes past the right edge of the screen (X = {x}, width {w});Objektet går utanför skärmens högra kant (X = {x}, bredd {w})
+p86.bad_type;Type d'objet non reconnu : {text};Unrecognised object type: {text};Okänd objekttyp: {text}
+p86.unknown_ref;@{name} : nom non déclaré dans ce fichier;@{name}: name not declared in this file;@{name}: namnet är inte deklarerat i denna fil
+p86.bad_index;{var} : indice hors des tableaux de l'exec (0 à {max});{var}: index outside the exec arrays (0 to {max});{var}: index utanför exec-tabellerna (0–{max})
+p86.include_missing;Inclusion {name} introuvable : ses constantes ne sont pas connues de l'éditeur (la compilation n'est pas concernée);Include {name} not found: its constants are unknown to the editor (compilation is not affected);Inkludering {name} hittades inte: dess konstanter är okända för redigeraren (kompileringen påverkas inte)
+p86.not_in_mtc;{var} n'est ni déclarée ni utilisée dans le programme MTC du dossier;{var} is neither declared nor used in the MTC program of the folder;{var} är varken deklarerad eller använd i mappens MTC-program
+pf.prog;Programmes MTC;MTC programs;MTC-program
+pf.plm;Écrans et routines PL/M;PL/M screens and routines;PL/M-skärmar och rutiner
+pf.asm;Sources assembleur (messages…);Assembler sources (messages…);Assemblerkällor (meddelanden…)
+pf.script;Scripts de compilation;Build scripts;Byggskript
+pf.result;Résultats de compilation;Compilation results;Kompileringsresultat
+pf.doc;Notes et documentation;Notes and documentation;Anteckningar och dokumentation
+pf.other;Autres fichiers texte;Other text files;Övriga textfiler
+pf.backup;Sauvegardes;Backups;Säkerhetskopior
+pf.tip_prog;Sources MTC du dossier (.MTC, et .NEW / .OLD selon les habitudes de chacun). Double-clic : ouvrir dans la fenêtre principale.;MTC sources of the folder (.MTC, and .NEW / .OLD depending on habits). Double-click: open in the main window.;MTC-källor i mappen (.MTC samt .NEW / .OLD). Dubbelklick: öppna i huvudfönstret.
+pf.tip_plm;Sources PL/M : écrans GEM (.P86), routines utilisateur (.PLM), constantes (.LIT), listes de routines (.USR). Double-clic : éditeur PL/M.;PL/M sources: GEM screens (.P86), user routines (.PLM), constants (.LIT), routine lists (.USR). Double-click: PL/M editor.;PL/M-källor: GEM-skärmar (.P86), användarrutiner (.PLM), konstanter (.LIT), rutinlistor (.USR). Dubbelklick: PL/M-redigerare.
+pf.tip_asm;Sources assembleur 8080/8086, par exemple les PROM de messages clavier/affichage (MESxx.ASM).;8080/8086 assembler sources, e.g. keyboard/display message PROMs (MESxx.ASM).;8080/8086-assemblerkällor, t.ex. meddelande-PROM (MESxx.ASM).
+pf.tip_script;Scripts lancés pour compiler (.CSD, .CS, .BAT…). Ils apparaissent aussi dans le choix de procédure de la fenêtre Compiler.;Scripts run to compile (.CSD, .CS, .BAT…). They also appear in the procedure list of the Compile window.;Skript som körs vid kompilering (.CSD, .CS, .BAT…). De finns även i procedurlistan i kompileringsfönstret.
+pf.tip_result;Fichiers produits par la compilation : HEX à programmer, cartes mémoire (.MAP), listings.;Files produced by compilation: HEX to program, memory maps (.MAP), listings.;Filer från kompileringen: HEX att programmera, minneskartor (.MAP), listningar.
+pf.tip_doc;Notes laissées dans le dossier (.TXT, .DOC, LISEZ.MOI…).;Notes left in the folder (.TXT, .DOC, LISEZ.MOI…).;Anteckningar i mappen (.TXT, .DOC, LISEZ.MOI…).
+pf.tip_other;Fichiers texte dont le rôle n'est pas reconnu (reliquats possibles d'anciennes chaînes).;Text files whose role is not recognised (possibly leftovers of older toolchains).;Textfiler vars roll inte känns igen (möjligen rester av äldre verktygskedjor).
+pf.tip_backup;Copies .bak créées avant un enregistrement.;.bak copies made before saving.;.bak-kopior skapade före sparande.
+pf.tip_file;<b>{path}</b><br>{kind} — {size} octets — {date}<br>Double-clic : {action};<b>{path}</b><br>{kind} — {size} bytes — {date}<br>Double-click: {action};<b>{path}</b><br>{kind} — {size} byte — {date}<br>Dubbelklick: {action}
+pf.open_main;ouvrir dans la fenêtre principale;open in the main window;öppna i huvudfönstret
+pf.open_plm;ouvrir dans l'éditeur PL/M;open in the PL/M editor;öppna i PL/M-redigeraren
+pf.open_text;ouvrir dans la visionneuse (Ctrl+E pour modifier);open in the viewer (Ctrl+E to edit);öppna i visaren (Ctrl+E för att redigera)
+pf.none;<i>Ouvrez un programme pour voir les fichiers de son dossier.</i>;<i>Open a program to see the files of its folder.</i>;<i>Öppna ett program för att se filerna i dess mapp.</i>
+pf.header;<b>Fichiers du projet {folder}</b>;<b>Project files {folder}</b>;<b>Projektfiler {folder}</b>
+pf.hidden;{n} fichier(s) binaire(s) non affiché(s) : outils, objets, exécutifs, tableurs…;{n} binary file(s) not shown: tools, objects, executives, spreadsheets…;{n} binärfil(er) visas inte: verktyg, objekt, exekutiv, kalkylblad…
+pf.refresh;Actualiser la liste;Refresh the list;Uppdatera listan
+txt.title;Fichier – {file};File – {file};Fil – {file}
+txt.title_short;Visionneuse;Viewer;Visare
+txt.reload;Recharger;Reload;Läs om
+txt.reload_lose;Les modifications non enregistrées seront perdues. Recharger le fichier ?;Unsaved changes will be lost. Reload the file?;Osparade ändringar går förlorade. Läsa om filen?
+txt.unsaved;Le fichier contient des modifications non enregistrées. Les enregistrer ?;The file has unsaved changes. Save them?;Filen har osparade ändringar. Spara dem?
+txt.not_found;« {text} » introuvable;‘{text}’ not found;”{text}” hittades inte
+p86.preview_note;"Aperçu estimé d'après la source (80 × 25) : valeurs à 0, une ligne par entrée de menu, le premier choix de l'opérateur sous le curseur (vidéo inverse). Clic sur un élément : ligne du code ; clic sur un voyant : allumé (jaune) / éteint (rouge).";"Estimated preview from the source (80 × 25): values at 0, one line per menu entry, the first operator choice under the cursor (reverse video). Click an item: code line; click a lamp: on (yellow) / off (red).";"Uppskattad förhandsvisning från källan (80 × 25): värden 0, en rad per menyval, första operatörsvalet under markören (omvänd video). Klicka på ett element: kodrad; klicka på en lampa: på (gul) / av (röd)."
+p86.bit_on;allumé (1);on (1);på (1)
+p86.bit_off;éteint (0);off (0);av (0)
+p86.bit_in;Entrée;Input;Ingång
+p86.bit_out;Sortie;Output;Utgång
+p86.bit_click;Clic : changer l'état (simulation de l'aperçu);Click: change the state (preview simulation);Klick: ändra läget (simulering)
+xm.prev;Page précédente;Previous page;Föregående sida
+xm.next;Page suivante;Next page;Nästa sida
+xm.refresh;Actualiser;Refresh;Uppdatera
+xm.note;"Écrans de l'exec reconstitués à partir du programme : menu principal, puis Registres/SA (groupes /' TITRE … /'' qui déclarent des registres R, puis groupes d'entrées SA), Séquences/L-flags, Entrée/Sortie. Lignes « NON INCLUS DANS UN GROUPE » si des registres ou des SA sont hors groupe ; « REGISTRES SYSTEME » sauf exec EXCV10. Exec anglais (EXCV11) : textes en anglais. Clic sur une entrée : ligne du titre dans le programme.";"Exec screens rebuilt from the program: main menu, then Registers/SA (/' TITLE … /'' groups declaring R registers, then SA input groups), Sequences/L-flags, Input/Output. “Not included in a group” lines when registers or SA are outside groups; “System registers” except with the EXCV10 exec. English exec (EXCV11): English texts. Click an entry: title line in the program.";"Exec-skärmar återskapade från programmet: huvudmeny, sedan Register/SA (/' TITEL … /''-grupper med R-register, sedan SA-grupper), Sekvenser/L-flaggor, In/Ut. Rader ”utanför grupp” när register eller SA ligger utanför grupper; ”Systemregister” utom med exec EXCV10. Engelsk exec (EXCV11): engelska texter. Klicka på ett val: titelraden i programmet."
+xm.summary;{groups} groupe(s) dans le menu — {problems} remarque(s) (double-clic : aller à la ligne);{groups} group(s) in the menu — {problems} remark(s) (double-click: go to the line);{groups} grupp(er) i menyn — {problems} anmärkning(ar) (dubbelklick: gå till raden)
+xm.page;Page {page} / {pages};Page {page} / {pages};Sida {page} / {pages}
+xm.tip_system;Registres système, propres à l'exec (pas dans le programme);System registers, built into the exec (not in the program);Systemregister, inbyggda i exec (inte i programmet)
+xm.tip_click;Clic : aller au titre du groupe;Click: go to the group title;Klick: gå till gruppens titel
+xm.too_long;Titre « {title} » trop long pour l'écran ({n} caractères, {max} au plus) : il sera coupé;Title “{title}” too long for the screen ({n} characters, {max} at most): it will be cut;Titeln ”{title}” är för lång för skärmen ({n} tecken, högst {max}): den kapas
+xm.empty;Groupe « {title} » vide : il n'apparaît dans aucun menu;Group “{title}” is empty: it appears in no menu;Gruppen ”{title}” är tom: den visas i ingen meny
+xm.outside;{var} est déclaré hors de tout groupe /' : il n'apparaît pas dans un groupe du menu;{var} is declared outside any /' group: it does not appear in a menu group;{var} deklareras utanför /'-grupper: den visas inte i någon menygrupp
+p86.files;Fichiers du GEM (dossier);GEM files (folder);GEM-filer (mapp)
+p86.file_detail;— {trees} écran(s), {procs} routine(s);— {trees} screen(s), {procs} routine(s);— {trees} skärm(ar), {procs} rutin(er)
+search.col_line;Ligne;Line;Rad
+search.col_kind;Usage;Use;Användning
+search.col_text;Texte;Text;Text
+ws.open;Ouvrir un programme…;Open a program…;Öppna ett program…
+ws.open_tip;Ouvre un fichier .MTC : son dossier devient l'espace de travail (Ctrl+O);Opens a .MTC file: its folder becomes the workspace (Ctrl+O);Öppnar en .MTC-fil: dess mapp blir arbetsytan (Ctrl+O)
+ws.empty;<i>Aucun programme ouvert.</i>;<i>No program open.</i>;<i>Inget program öppet.</i>
+outline.exec_detail;{r} registre(s) R, {n} déclaration(s) — Ctrl+clic sur le titre : menu de l'exec;{r} R register(s), {n} declaration(s) — Ctrl+click the title: exec menu;{r} R-register, {n} deklarationer — Ctrl+klick på titeln: exec-meny
+outline.exec_title;Groupe du menu de l'exec;Exec menu group;Exec-menygrupp
+outline.exec_protected;Cette ligne /' est un titre de groupe du menu de l'exec : l'automate la lit. Elle n'est pas transformée en repère de plan (le groupe disparaîtrait du menu).;This /' line is a group title of the exec menu: the controller reads it. It is not turned into an outline marker (the group would disappear from the menu).;Denna /'-rad är en grupptitel i exec-menyn: styrsystemet läser den. Den görs inte om till en översiktsmarkering (gruppen skulle försvinna ur menyn).
+xm.unclosed;Groupe « {title} » jamais fermé par /'';Group “{title}” never closed by /'';Gruppen ”{title}” stängs aldrig med /''
+xm.unclosed_next;Groupe « {title} » non fermé par /'' : il se termine au groupe suivant « {next} »;Group “{title}” not closed by /'': it ends at the next group “{next}”;Gruppen ”{title}” stängs inte med /'': den slutar vid nästa grupp ”{next}”
+xm.in_program;/' dans la partie programme {title} : l'exec ne le lit probablement pas (à vérifier);/' in the program part {title}: the exec probably does not read it (to be checked);/' i programdelen {title}: exec läser den troligen inte (att kontrollera)
+xm.outside_many;{n} registres déclarés hors de tout groupe /' ({first}…) : ils n'apparaissent dans aucun groupe du menu;{n} registers declared outside any /' group ({first}…): they appear in no menu group;{n} register deklarerade utanför /'-grupper ({first}…): de visas i ingen menygrupp
+xm.tip_title;Groupe du menu de l'exec;Exec menu group;Exec-menygrupp
+xm.tip_absent;N'apparaît pas dans le menu « MTC-Registers/SA » (aucun registre R ni entrée SA).;Not shown in the “MTC-Registers/SA” menu (no R register or SA input).;Visas inte i menyn ”MTC-Registers/SA” (inga R-register eller SA-ingångar).
+xm.tip_place;Menu « MTC-Registers/SA » : page {page}, ligne {pos} — {n} {what};“MTC-Registers/SA” menu: page {page}, line {pos} — {n} {what};Meny ”MTC-Registers/SA”: sida {page}, rad {pos} — {n} {what}
+act.exec_menu;Écrans de l'exec…;Exec screens…;Exec-skärmar…
+tip.exec_menu;Écran « MTC-Registers/SA » de l'automate, construit à partir des groupes /' du programme;The controller's “MTC-Registers/SA” screen, built from the /' groups of the program;Styrsystemets skärm ”MTC-Registers/SA”, byggd från programmets /'-grupper
+xm.title;Écrans de l'exec;Exec screens;Exec-skärmar
+xm.tip_open;Ctrl+clic : afficher ce groupe dans les écrans de l'exec;Ctrl+click: show this group in the exec screens;Ctrl+klick: visa gruppen i exec-skärmarna
+xm.exec_info;Exec détecté dans le script du dossier : {exec} — menu en {langue};Exec found in the folder script: {exec} — menu in {langue};Exec hittad i mappens skript: {exec} — meny på {langue}
+xm.lang_fr;français;French;franska
+xm.lang_en;anglais;English;engelska
+xm.tip_no_video;Ligne lue par l'exec des MTC à terminal vidéo. Ce programme a un afficheur de deux lignes (pas d'exec EXCV ni de GEM dans le script du dossier) : pas de menu « Registres/SA ».;Line read by the exec of MTCs with a video terminal. This program has a two-line display (no EXCV exec or GEM in the folder script): no “Registers/SA” menu.;Rad som läses av exec i MTC med videoterminal. Detta program har en tvåradig display (ingen EXCV-exec eller GEM i mappens skript): ingen ”Registers/SA”-meny.
+tb.exec;Exec;Exec;Exec
+outline.execgroups;Lignes /';/' lines;/'-rader
+outline.exec_in_prog;(partie programme);(program part);(programdel)
+enc.tip;Encodage du fichier — clic droit : relire avec un autre encodage ou changer l'encodage d'enregistrement;File encoding — right-click: re-read with another encoding or change the saving encoding;Filens teckenkodning — högerklick: läs om med annan kodning eller byt kodning vid sparande
+enc.reopen;Rouvrir avec l'encodage;Reopen with encoding;Öppna igen med kodning
+enc.save_as;Enregistrer avec l'encodage;Save with encoding;Spara med kodning
+enc.reopen_tip;Les accents s'affichent mal : relit le fichier du disque avec l'encodage choisi;Accents look wrong: re-reads the file from disk with the chosen encoding;Fel accenter: läser om filen från disken med vald kodning
+enc.save_tip;Convertit le fichier : le prochain enregistrement l'écrit avec l'encodage choisi;Converts the file: the next save writes it with the chosen encoding;Konverterar filen: nästa sparande skriver den med vald kodning
+enc.utf8;UTF-8;UTF-8;UTF-8
+enc.cp1252;Windows (cp1252);Windows (cp1252);Windows (cp1252)
+enc.cp850;DOS Europe de l'Ouest (cp850);DOS Western Europe (cp850);DOS Västeuropa (cp850)
+enc.cp437;DOS États-Unis (cp437);DOS US (cp437);DOS USA (cp437)
+enc.latin1;ISO Latin-1;ISO Latin-1;ISO Latin-1
+enc.title;Encodage;Encoding;Teckenkodning
+enc.cannot;Impossible d'écrire le programme en {enc} : caractère(s) non représentable(s) « {chars} ». Remplacez-les d'abord.;Cannot write the program in {enc}: character(s) not representable “{chars}”. Replace them first.;Kan inte skriva programmet i {enc}: tecken som inte kan representeras ”{chars}”. Ersätt dem först.
+enc.confirm;Convertir le fichier de {old} en {new} ? Le texte affiché ne change pas, la conversion est faite au prochain enregistrement (Ctrl+S). Les anciens outils DOS (MCO) attendent en général cp850 ou cp437.;Convert the file from {old} to {new}? The displayed text does not change, the conversion happens at the next save (Ctrl+S). Old DOS tools (MCO) usually expect cp850 or cp437.;Konvertera filen från {old} till {new}? Den visade texten ändras inte, konverteringen görs vid nästa sparande (Ctrl+S). Gamla DOS-verktyg (MCO) förväntar sig oftast cp850 eller cp437.
+enc.pending;Encodage {enc} : enregistrez (Ctrl+S) pour convertir le fichier.;Encoding {enc}: save (Ctrl+S) to convert the file.;Kodning {enc}: spara (Ctrl+S) för att konvertera filen.
+ws.open_folder;Ouvrir le dossier dans l'explorateur;Open the folder in Explorer;Öppna mappen i Utforskaren
+ws.open_root;Ouvrir le dossier de l'espace de travail;Open the workspace folder;Öppna arbetsytans mapp
+pf.man;Code MTC des commandes manuelles (.MAN);MTC code of manual commands (.MAN);MTC-kod för manuella kommandon (.MAN)
+pf.tip_man;Code MTC qui relie le clavier / le pupitre GEM au programme pour les actions en manuel (généré avec les pupitres, à intégrer au programme). Double-clic : visionneuse avec la coloration MTC.;MTC code linking the keyboard / GEM panel to the program for manual actions (generated with the panels, to be merged into the program). Double-click: viewer with MTC colouring.;MTC-kod som kopplar tangentbordet / GEM-panelen till programmet för manuella åtgärder (genererad med panelerna). Dubbelklick: visare med MTC-färgning.
+kind.short_decl;D;D;D
+kind.short_read;L;R;L
+kind.short_write;E;W;S
+kind.short_expr;L;R;L
+kind.short_comment;C;C;K
+search.kind_legend;D = déclaration, L = lue, E = écrite, C = commentaire;D = declaration, R = read, W = written, C = comment;D = deklaration, L = läst, S = skriven, K = kommentar
+search.equations;Équations complètes;Whole equations;Hela ekvationer
+search.equations_tip;Dans le programme, affiche chaque équation où la variable apparaît en entier : conditions et actions (lignes de la variable en couleur);In the program, shows each equation containing the variable in full: conditions and actions (lines with the variable in colour);I programmet visas varje ekvation där variabeln förekommer i sin helhet: villkor och åtgärder (rader med variabeln i färg)
+decl.resplit_done;Onglets Historique et Déclarations mis à jour (enregistrement non nécessaire).;History and Declarations tabs updated (no need to save).;Flikarna Historik och Deklarationer uppdaterade (sparning behövs inte).
+drop.open;Ouvrir;Open;Öppna
+drop.compare;Comparer;Compare;Jämför
+bld.history;Historique…;History…;Historik…
+bld.history_tip;Les 10 dernières compilations réussies sur ce poste : date, programme, automate et EPROM à utiliser;The last 10 successful compilations on this computer: date, program, controller and EPROM to use;De 10 senaste lyckade kompileringarna på den här datorn: datum, program, styrsystem och EPROM att använda
+bld.history_title;Historique des compilations;Compilation history;Kompileringshistorik
+bld.hist_date;Date;Date;Datum
+bld.hist_program;Programme;Program;Program
+bld.hist_series;Automate;Controller;Styrsystem
+bld.hist_eprom;EPROM à utiliser;EPROM to use;EPROM att använda
+bld.hist_empty;Aucune compilation réussie enregistrée sur ce poste.;No successful compilation recorded on this computer.;Ingen lyckad kompilering registrerad på den här datorn.
+bld.eprom_use;EPROM à utiliser : {eprom};EPROM to use: {eprom};EPROM att använda: {eprom}
+bld.eprom_90;aucune (MTC90 : programme injecté par câble, Outils > Injecter dans le MTC90);none (MTC90: program loaded by cable, Tools > Load into the MTC90);ingen (MTC90: programmet laddas via kabel, Verktyg > Ladda in i MTC90)
+bld.eprom_none;inconnue (.HEX introuvable ou illisible);unknown (.HEX not found or unreadable);okänd (.HEX saknas eller är oläslig)
+bld.other_program;Le script du dossier compile {prog}, pas le programme ouvert ({name}) : « Compilation standard » est sélectionnée pour compiler {name}. Le .HEX produit porte son nom.;The folder script compiles {prog}, not the open program ({name}): “Standard compilation” is selected to compile {name}. The .HEX produced has its name.;Mappens skript kompilerar {prog}, inte det öppna programmet ({name}): ”Standardkompilering” är vald för att kompilera {name}. Den skapade .HEX-filen får dess namn.
+graf.comment_add;Ajouter un commentaire d'étape…;Add a step comment…;Lägg till en stegkommentar…
+graf.comment_edit;Modifier le commentaire d'étape…;Edit the step comment…;Ändra stegkommentaren…
+graf.comment_need_edit;Disponible en mode Édition (Ctrl+E);Available in Edit mode (Ctrl+E);Tillgängligt i redigeringsläge (Ctrl+E)
+graf.comment_title;Commentaire d'étape;Step comment;Stegkommentar
+graf.comment_prompt;Commentaire de l'étape {step} (vide : supprimer le commentaire) :;Comment of step {step} (empty: remove the comment):;Kommentar för steg {step} (tom: ta bort kommentaren):
+diff.drop_hint_open;Glisser ici un projet pour ouvrir;Drag a program here to open;Dra hit ett projekt för att öppna
+diff.drop_hint;Glisser ici un projet pour comparer;Drag a program here to compare;Dra hit ett projekt för att jämföra
+bld.network;La compilation écrit le .HEX et les listings dans le dossier du programme : elle n'est pas proposée pour un fichier du réseau, qui ne doit jamais être modifié. Copiez le dossier du programme dans votre dossier de travail (sur ce PC), ouvrez-le depuis là, puis compilez.;Compilation writes the .HEX and listings to the program folder: it is not offered for a network file, which must never be changed. Copy the program folder to your working folder (on this PC), open it from there, then compile.;Kompileringen skriver .HEX-filen och listorna i programmets mapp: den erbjuds inte för en nätverksfil, som aldrig får ändras. Kopiera programmets mapp till din arbetsmapp (på den här datorn), öppna den därifrån och kompilera sedan.
+bld.problems;Le contrôle du programme signale encore {errors} erreur(s) et {warnings} avertissement(s).\n\nCompiler quand même ?;The program check still reports {errors} error(s) and {warnings} warning(s).\n\nCompile anyway?;Programkontrollen rapporterar fortfarande {errors} fel och {warnings} varning(ar).\n\nKompilera ändå?
+ctx.copy_decl;Copier la déclaration;Copy the declaration;Kopiera deklarationen
+ctx.copied;Copié : {text};Copied: {text};Kopierat: {text}
+chk.flag_never_reset;Flag mis à 1 mais jamais remis à 0 : {name};Flag set but never reset: {name};Flagga satt men aldrig nollställd: {name}
+search.print;Imprimer;Print;Skriv ut
+search.print_tip;Imprimer les résultats de la recherche tels qu'affichés;Print the search results as shown;Skriv ut sökresultaten som de visas
+search.print_empty;Aucun résultat à imprimer.;No results to print.;Inga resultat att skriva ut.
+search.print_title;Recherche « {query} » — {name};Search “{query}” — {name};Sökning ”{query}” — {name}
+mnem.sep_chk;Séparations;Separators;Avskiljare
+mnem.sep_tip;Affiche les déclarations dans l'ordre du programme, avec les titres de la partie déclarations comme séparations (tri par colonne désactivé);Shows the declarations in program order, with the declaration titles as separators (column sorting disabled);Visar deklarationerna i programordning med deklarationernas rubriker som avskiljare (kolumnsortering avstängd)
+mnem.col_read_short;L;R;L
+mnem.col_write_short;E;W;S
+mnem.col_read_tip;L : nombre de fois où la variable est lue dans le programme;R: number of times the variable is read in the program;L: antal gånger variabeln läses i programmet
+mnem.col_write_tip;E : nombre de fois où la variable est écrite dans le programme (vide pour les entrées BI);W: number of times the variable is written in the program (empty for BI inputs);S: antal gånger variabeln skrivs i programmet (tom för BI-ingångar)
+mnem.col_addr_tip;Adresse matérielle (entrées BI et sorties BO seulement);Hardware address (BI inputs and BO outputs only);Hårdvaruadress (endast BI-ingångar och BO-utgångar)
+mnem.edit_tip;Clic sur la cellule sélectionnée ou F2 : modifier la déclaration;Click the selected cell or F2: edit the declaration;Klicka på vald cell eller F2: ändra deklarationen
+mnem.edit_hint;Mode Édition : nom, adresse et commentaire modifiables (clic sur la cellule sélectionnée ou F2).;Edit mode: name, address and comment can be changed (click the selected cell or F2).;Redigeringsläge: namn, adress och kommentar kan ändras (klicka på vald cell eller F2).
+mnem.edit_need_mode;Passez en mode Édition (crayon) pour modifier les déclarations.;Switch to Edit mode (pencil) to change declarations.;Byt till redigeringsläge (penna) för att ändra deklarationer.
+mnem.edit_failed;La déclaration n'a pas pu être modifiée (ligne changée entre-temps ?). Actualisez la table.;The declaration could not be changed (line changed meanwhile?). Refresh the table.;Deklarationen kunde inte ändras (raden ändrad under tiden?). Uppdatera tabellen.
+mnem.copy_name;Copier le nom ({name});Copy the name ({name});Kopiera namnet ({name})
+mnem.copy_comment;Copier le commentaire (mnémonique);Copy the comment (mnemonic);Kopiera kommentaren (mnemonik)
+mnem.goto;Aller à la déclaration;Go to the declaration;Gå till deklarationen
+sheet.col_var;Variable;Variable;Variabel
+sheet.col_addr;Adresse;Address;Adress
+sheet.col_comment;Déclaration;Declaration;Deklaration
+sheet.eq_note;Chaque modification est présentée avec ses équations complètes (lignes modifiées en gras, reste de l'équation en gris), puis les déclarations des variables citées.;Each change is shown with its whole equations (changed lines in bold, rest of the equation in grey), followed by the declarations of the variables used.;Varje ändring visas med hela ekvationerna (ändrade rader i fetstil, resten av ekvationen i grått) följt av deklarationerna för de använda variablerna.
+note.title;Bloc-notes;Notepad;Anteckningar
+note.title_key;Bloc-notes — MTC{num};Notepad — MTC{num};Anteckningar — MTC{num}
+note.placeholder;Vos notes pour ce MTC (enregistrées automatiquement sur ce poste)…;Your notes for this MTC (saved automatically on this computer)…;Dina anteckningar för denna MTC (sparas automatiskt på datorn)…
+note.saved;Note de MTC{num} enregistrée sur ce poste — {date};MTC{num} note saved on this computer — {date};Anteckning för MTC{num} sparad på datorn — {date}
+note.empty;Pas encore de note pour MTC{num}.;No note yet for MTC{num}.;Ingen anteckning ännu för MTC{num}.
+note.no_file;Ouvrez un programme pour prendre des notes : elles sont rattachées à son numéro de MTC.;Open a program to take notes: they are attached to its MTC number.;Öppna ett program för att anteckna: anteckningarna kopplas till dess MTC-nummer.
+note.error;Note non enregistrée : {err};Note not saved: {err};Anteckningen sparades inte: {err}
+act.notes;Bloc-notes du MTC;MTC notepad;MTC-anteckningar
+tip.notes;Bloc-notes rattaché au numéro du MTC ouvert, enregistré automatiquement sur ce poste;Notepad attached to the open MTC number, saved automatically on this computer;Anteckningsblock kopplat till öppen MTC, sparas automatiskt på datorn
+tb.notes;Notes;Notes;Anteckn.
+set.chk_auto_rev;Incrémenter R255 automatiquement (JJMMAA.xxx) s'il est daté du jour et non modifié;Increment R255 automatically (DDMMYY.xxx) if dated today and unchanged;Öka R255 automatiskt (DDMMÅÅ.xxx) om den är daterad i dag och oförändrad
+set.chk_auto_rev_tip;À l'enregistrement, si R255 n'a pas été changé et porte la date du jour (JJMMAA ou JJMMAA.xxx), son complément passe à .001 puis .002, etc.;When saving, if R255 was not changed and carries today's date (DDMMYY or DDMMYY.xxx), its suffix becomes .001, then .002, etc.;Vid sparning, om R255 inte ändrats och har dagens datum (DDMMÅÅ eller DDMMÅÅ.xxx), blir tillägget .001, sedan .002 osv.
+rev.auto_incremented;R255 incrémenté automatiquement : {rev};R255 incremented automatically: {rev};R255 ökad automatiskt: {rev}
+p86.archive_ask;Archiver l'original avant d'enregistrer ?\n\nArchive : {archive}\nFichier : {file};Archive the original before saving?\n\nArchive: {archive}\nFile: {file};Arkivera originalet före sparning?\n\nArkiv: {archive}\nFil: {file}
+p86.archived;Original archivé : {archive};Original archived: {archive};Original arkiverat: {archive}
+graf.oneline;Conditions sur une ligne;Conditions on one line;Villkor på en rad
+graf.oneline_tip;Écrire chaque condition de passage sur une seule ligne (sinon coupée aux opérateurs & et #);Write each transition condition on a single line (otherwise wrapped at the & and # operators);Skriv varje övergångsvillkor på en rad (annars radbrytning vid & och #)
+xm.back_main;Menu principal;Main menu;Huvudmeny
+xm.back_main_tip;Revenir au menu principal de l'exec (touche MENU PRINCIPAL du clavier);Back to the exec main menu (MAIN MENU key);Tillbaka till exec-huvudmenyn (tangent MAIN MENU)
+xm.tip_submenu;Clic : ouvrir ce menu;Click: open this menu;Klicka: öppna menyn
+xm.tip_diag;Diagnostics de l'automate : contenu propre à l'exec (non reproduit);Controller diagnostics: built into the exec (not reproduced);Styrsystemets diagnostik: inbyggd i exec (återges inte)
+xm.tip_count;{n} déclaration(s) dans ce groupe;{n} declaration(s) in this group;{n} deklaration(er) i gruppen
+xm.key_unused;Touche non utilisée sur ces automates;Key not used on these controllers;Tangenten används inte
+xm.tip_ex;EX : afficher les variables du groupe;EX: show the group's variables;EX: visa gruppens variabler
+xm.keys_note;Clavier : ↑ ↓ choisir, EX entrer dans le menu ou le groupe, MENU PRINCIPAL remonter d'un niveau, SA / L / R / E / T puis le numéro et ENVOI pour aller à une variable, chiffres puis ENVOI pour lui donner une valeur (simulation : rien n'est écrit), PUPITRE et MODE PRODUCTION/MTC ouvrent les écrans GEM. Clavier du PC : flèches, Entrée, Échap, Retour arrière, lettres et chiffres.;Keyboard: ↑ ↓ select, EX enter the menu or group, MAIN MENU go up one level, SA / L / R / E / T then the number and ENVOI to go to a variable, digits then ENVOI to give it a value (simulation: nothing is written), PUPITRE and PRODUCTION/MTC MODE open the GEM screens. PC keyboard: arrows, Enter, Esc, Backspace, letters and digits.;Tangentbord: ↑ ↓ välj, EX gå in i menyn eller gruppen, MAIN MENU upp en nivå, SA / L / R / E / T sedan numret och ENVOI för att gå till en variabel, siffror sedan ENVOI för att ge den ett värde (simulering: inget skrivs), PUPITRE och PRODUCTION/MTC MODE öppnar GEM-skärmarna. PC-tangentbord: pilar, Enter, Esc, Backsteg, bokstäver och siffror.
+chk.steps_together;Condition jamais vraie : {a} et {b} sont deux étapes de la même séquence (une seule est active à la fois);Condition never true: {a} and {b} are two steps of the same sequence (only one is active at a time);Villkoret blir aldrig sant: {a} och {b} är två steg i samma sekvens (bara ett är aktivt åt gången)
+chk.two_steps_block;Le bloc active deux étapes de la même séquence ({a} puis {b}) : seule la dernière reste active;The block activates two steps of the same sequence ({a} then {b}): only the last one stays active;Blocket aktiverar två steg i samma sekvens ({a} sedan {b}): bara det sista förblir aktivt
+chk.timer_never_loaded;{name} est testé mais la temporisation {timer} n'est jamais chargée;{name} is tested but timer {timer} is never loaded;{name} testas men timern {timer} laddas aldrig
+chk.step_blocked;Séquence bloquée : aucune transition ne quitte l'étape {name} et aucun forçage ne relance la séquence;Sequence stuck: no transition leaves step {name} and no forcing restarts the sequence;Sekvensen fastnar: ingen övergång lämnar steg {name} och ingen tvångsstyrning startar om sekvensen
+mnem.xlsx;Exporter Excel;Export Excel;Exportera Excel
+mnem.xlsx_tip;Enregistre le tableau affiché (filtre en cours) en .xlsx, avec les nombres de lectures et d'écritures;Saves the displayed table (current filter) as .xlsx, with read and write counts;Sparar den visade tabellen (aktuellt filter) som .xlsx, med antal läsningar och skrivningar
+dm.col_read;Lue;Read;Läst
+dm.col_write;Écrite;Written;Skriven
+dm.sheet_anom;Anomalies;Issues;Avvikelser
+dm.col_sev;Gravité;Severity;Allvarlighet
+dm.col_tab;Onglet;Tab;Flik
+dm.col_line;Ligne;Line;Rad
+dm.col_msg;Message;Message;Meddelande
+dm.no_anom;Aucune anomalie détectée;No issue found;Inga avvikelser hittades
+dm.sev_error;Erreur;Error;Fel
+dm.sev_warning;Avertissement;Warning;Varning
+dm.sev_info;Information;Information;Information
+common.help_tip;Aide sur cette fenêtre;Help about this window;Hjälp om detta fönster
+set.chk_gcolors;Grafcets : actions en couleur (vert = mise à 1, rouge = remise à 0, bleu = calcul);Grafcets: coloured actions (green = set, red = reset, blue = calculation);Grafcet: färgade åtgärder (grön = sätt, röd = återställ, blå = beräkning)
+set.tip_gcolors;Décoché : les actions sont écrites en noir, comme sur un grafcet papier.;Unchecked: actions are written in black, as on a paper grafcet.;Avmarkerad: åtgärderna skrivs i svart, som på ett pappersgrafcet.
+chk.flag_only_reset;Flag déclaré mais pas utilisé (seulement remis à 0, jamais mis à 1 ni lu) : {name};Flag declared but not used (only reset, never set or read): {name};Flagga deklarerad men oanvänd (bara nollställd, aldrig satt eller läst): {name}
+act.schematics;Schémas électriques;Electrical drawings;Elscheman
+tip.schematics;Ouvre le dossier des schémas électriques du MTC (dossier réglable dans les Paramètres);Opens the MTC's electrical drawings folder (folder set in Settings);Öppnar MTC:ns mapp med elscheman (mapp i Inställningar)
+set.schematics_root;Dossier des schémas électriques (sous-dossiers MTC80, MTC86, MTC90, MTC2000) :;Electrical drawings folder (subfolders MTC80, MTC86, MTC90, MTC2000):;Mapp för elscheman (undermappar MTC80, MTC86, MTC90, MTC2000):
+set.schematics_tip;Le bouton « Schémas électriques » ouvre <dossier>\MTC86\<sous-dossier dont le nom contient le numéro du MTC>, sinon le dossier de la série.;The « Electrical drawings » button opens <folder>\MTC86\<subfolder whose name contains the MTC number>, otherwise the series folder.;Knappen öppnar <mapp>\MTC86\<undermapp med MTC-numret>, annars seriens mapp.
+schem.no_root;"Dossier des schémas introuvable : {root}
+Vérifiez le lecteur réseau ou le dossier réglé dans les Paramètres.";"Drawings folder not found: {root}
+Check the network drive or the folder set in Settings.";"Mappen hittades inte: {root}
+Kontrollera nätverksenheten eller Inställningar."
+schem.not_found;Pas de sous-dossier pour le MTC {num} : ouverture de {folder};No subfolder for MTC {num}: opening {folder};Ingen undermapp för MTC {num}: öppnar {folder}
+ws.compare_with;Comparer avec {name} (à droite);Compare with {name} (on the right);Jämför med {name} (till höger)
+graf.tip_decls;Déclarations :;Declarations:;Deklarationer:
+graf.tip_undeclared;non déclarée;undeclared;odeklarerad
+tb.schematics;Schémas;Drawings;Scheman
+act.inject;Injecter dans le MTC90…;Load into the MTC90…;Ladda in i MTC90…
+tip.inject;Envoie le programme compilé (.HEX) dans le MTC90 par le câble série USB (remplace Tera Term);Sends the compiled program (.HEX) to the MTC90 through the USB serial cable (replaces Tera Term);Skickar det kompilerade programmet (.HEX) till MTC90 via USB-seriekabeln (ersätter Tera Term)
+inj.title;Injecter {mtc} dans le MTC90;Load {mtc} into the MTC90;Ladda in {mtc} i MTC90
+inj.title_short;Injection MTC90;MTC90 loading;MTC90-laddning
+inj.file_box;Programme à injecter;Program to load;Program att ladda
+inj.hex;Fichier :;File:;Fil:
+inj.check;Contrôle :;Check:;Kontroll:
+inj.port;Port série :;Serial port:;Serieport:
+inj.refresh;Actualiser;Refresh;Uppdatera
+inj.serial;Liaison : {text} (comme Tera Term).;Link: {text} (as in Tera Term).;Länk: {text} (som i Tera Term).
+inj.step_prompt;Connexion (Mon>);Connection (Mon>);Anslutning (Mon>)
+inj.step_stop;Arrêt du MTC (ST);Stop the MTC (ST);Stoppa MTC (ST)
+inj.step_stop_yes;Confirmation (Y) : MTC STOPPED;Confirmation (Y): MTC STOPPED;Bekräftelse (Y): MTC STOPPED
+inj.step_prompt2;Retour au moniteur (Mon>);Back to the monitor (Mon>);Tillbaka till monitorn (Mon>)
+inj.step_load;Chargement (LO);Load (LO);Laddning (LO)
+inj.step_flash;Mémoire flash (2);Flash memory (2);Flashminne (2)
+inj.step_erase;Effacer la flash (Y);Erase the flash (Y);Radera flash (Y)
+inj.step_erase_yes;Confirmation (Y), effacement : Waiting;Confirmation (Y), erasing: Waiting;Bekräftelse (Y), radering: Waiting
+inj.step_send;Envoi du .HEX : Download started;Sending the .HEX: Download started;Skickar .HEX: Download started
+inj.step_finish;Fin : Download finished;End: Download finished;Slut: Download finished
+inj.manual;Saisie :;Input:;Inmatning:
+inj.manual_ph;texte envoyé au MTC (+ Entrée), comme dans Tera Term;text sent to the MTC (+ Enter), as in Tera Term;text som skickas till MTC (+ Enter), som i Tera Term
+inj.manual_send;Envoyer;Send;Skicka
+inj.connect;Ouvrir le port;Open port;Öppna porten
+inj.disconnect;Fermer le port;Close port;Stäng porten
+inj.start;Démarrer;Start;Starta
+inj.stop;Arrêter;Stop;Stoppa
+inj.cancel;Annuler;Cancel;Avbryt
+inj.continue;Continuer;Continue;Fortsätt
+inj.no_hex;aucun fichier .HEX : compilez d'abord le programme;no .HEX file: compile the program first;ingen .HEX-fil: kompilera programmet först
+inj.no_hex_msg;Aucun fichier .HEX à côté du programme.\n\nCompilez d'abord le programme (Compilation > Compiler…).;No .HEX file next to the program.\n\nCompile the program first (Compilation > Compile…).;Ingen .HEX-fil bredvid programmet.\n\nKompilera programmet först (Kompilering > Kompilera…).
+inj.hex_info;{name} du {date} ({kb} Ko, envoi d'environ {mn} min);{name} of {date} ({kb} KB, about {mn} min to send);{name} från {date} ({kb} kB, cirka {mn} min att skicka)
+inj.check_ok;format Intel HEX correct ({records} lignes, {bytes} octets de programme);valid Intel HEX format ({records} lines, {bytes} program bytes);giltigt Intel HEX-format ({records} rader, {bytes} programbyte)
+inj.check_bad;fichier .HEX incorrect : injection impossible. Recompilez le programme.;invalid .HEX file: cannot load. Compile the program again.;ogiltig .HEX-fil: kan inte laddas. Kompilera programmet igen.
+inj.no_port;aucun port série : branchez le câble USB puis Actualiser;no serial port: plug the USB cable in, then Refresh;ingen serieport: anslut USB-kabeln och tryck Uppdatera
+inj.open_fail;Impossible d'ouvrir {port} : {err}\n(port déjà utilisé, par Tera Term par exemple ?);Cannot open {port}: {err}\n(port already in use, by Tera Term for example?);Kan inte öppna {port}: {err}\n(porten används redan, t.ex. av Tera Term?)
+inj.cable_lost;Liaison perdue (câble débranché ?).;Link lost (cable unplugged?).;Länken bröts (kabeln urkopplad?).
+inj.warn_older;Le fichier .HEX est plus ancien que le programme .MTC : la dernière modification n'a peut-être pas été compilée.;The .HEX file is older than the .MTC program: the last change may not have been compiled.;.HEX-filen är äldre än .MTC-programmet: den senaste ändringen är kanske inte kompilerad.
+inj.warn_modified;Le programme a des modifications non enregistrées : elles ne sont pas dans le fichier .HEX.;The program has unsaved changes: they are not in the .HEX file.;Programmet har osparade ändringar: de finns inte i .HEX-filen.
+inj.confirm;Injecter {hex} (du {date}) dans le {mtc}, par {port} ?\n\nLe MTC va être ARRÊTÉ (ST) et sa mémoire flash EFFACÉE avant le chargement. La machine doit être en sécurité.;Load {hex} (of {date}) into the {mtc}, through {port}?\n\nThe MTC will be STOPPED (ST) and its flash memory ERASED before loading. The machine must be in a safe state.;Ladda {hex} (från {date}) i {mtc} via {port}?\n\nMTC kommer att STOPPAS (ST) och dess flashminne RADERAS före laddningen. Maskinen måste vara i säkert läge.
+inj.running;Injection en cours : ne débranchez pas le câble.;Loading: do not unplug the cable.;Laddning pågår: koppla inte ur kabeln.
+inj.progress;Envoi du .HEX : {pct} % — reste environ {left};Sending the .HEX: {pct} % — about {left} left;Skickar .HEX: {pct} % — cirka {left} kvar
+inj.fail_step;Pas de réponse attendue du MTC à l'étape « {step} ».;"The MTC did not give the expected answer at step ""{step}"".";"MTC gav inte det väntade svaret i steget ""{step}""."
+inj.partial;La mémoire du MTC est incomplète : relancez l'injection.;The MTC memory is incomplete: start the loading again.;MTC:s minne är ofullständigt: starta laddningen igen.
+inj.fail_hint;"Lisez le terminal ; vous pouvez continuer à la main (zone Saisie) ou relancer l'injection.";"Read the terminal; you can go on by hand (Input field) or start the loading again.";"Läs terminalen; du kan fortsätta manuellt (fältet Inmatning) eller starta laddningen igen."
+inj.stop_confirm;L'envoi du programme est en cours : l'arrêter laissera la mémoire du MTC incomplète.\n\nArrêter quand même ?;The program is being sent: stopping now leaves the MTC memory incomplete.\n\nStop anyway?;Programmet skickas: om du stoppar nu blir MTC:s minne ofullständigt.\n\nStoppa ändå?
+inj.stopped;Injection arrêtée.;Loading stopped.;Laddningen stoppad.
+inj.done;Injection terminée (Download finished).\nDébranchez le PC de l'automate et redémarrez le MTC.;Loading finished (Download finished).\nUnplug the PC from the controller and restart the MTC.;Laddningen klar (Download finished).\nKoppla bort datorn från styrsystemet och starta om MTC.
+inj.logged;Injection notée dans : {path};Loading recorded in: {path};Laddningen registrerad i: {path}
+inj.not_mtc90;L'injection par câble concerne les programmes de MTC90 (dossier mtc90).;Cable loading is for MTC90 programs (mtc90 folder).;Laddning via kabel gäller MTC90-program (mappen mtc90).
+inj.no_serial;Le module port série de Qt est introuvable :\n{err};The Qt serial port module is missing:\n{err};Qt-modulen för serieport saknas:\n{err}
+bld.restored;L'ancien fichier a été remis en place, sans modification : {files};The previous file was put back, unchanged: {files};Den tidigare filen har återställts, oförändrad: {files}
+eprom.text;EPROM : {count} × {type} ({names}) · début {start} · {used} Ko / {cap} Ko ({pct} %);EPROM: {count} × {type} ({names}) · start {start} · {used} KB / {cap} KB ({pct} %);EPROM: {count} × {type} ({names}) · start {start} · {used} kB / {cap} kB ({pct} %)
+eprom.names_80;n° 1 et n° 2;no. 1 and no. 2;nr 1 och nr 2
+eprom.names_86;paire et impaire;even and odd;jämn och udda
+eprom.tip;Fichier {hex} du {date}\nCode de {start} à {end} ({used} octets)\nEPROM {names} : {type} ({size} Ko chacune)\nAdresse de début à saisir dans le programmateur : {start};File {hex} of {date}\nCode from {start} to {end} ({used} bytes)\nEPROM {names}: {type} ({size} KB each)\nStart address to enter in the programmer: {start};Fil {hex} från {date}\nKod från {start} till {end} ({used} byte)\nEPROM {names}: {type} ({size} kB vardera)\nStartadress att ange i programmeraren: {start}
+eprom.too_big;Le code ne tient pas dans ces EPROM !;The code does not fit in these EPROMs!;Koden får inte plats i dessa EPROM!
+eprom.unknown;EPROM : ? · début {start} · {used} Ko;EPROM: ? · start {start} · {used} KB;EPROM: ? · start {start} · {used} kB
+eprom.unknown_tip;"Fichier {hex} du {date}\nAdresse de début {start} : type d'EPROM non prévu (8000H série 80 → 27C512 ; 80000H série 86 → 27C010 ; C0000H série 86 → 27C512).";"File {hex} of {date}\nStart address {start}: EPROM type not defined (8000H series 80 → 27C512; 80000H series 86 → 27C010; C0000H series 86 → 27C512).";"Fil {hex} från {date}\nStartadress {start}: EPROM-typ inte definierad (8000H serie 80 → 27C512; 80000H serie 86 → 27C010; C0000H serie 86 → 27C512)."
+eprom.no_hex;EPROM : pas de .HEX (compiler);EPROM: no .HEX (compile);EPROM: ingen .HEX (kompilera)
+eprom.no_hex_tip;Aucun fichier .HEX à côté du programme : compilez-le pour connaître l'EPROM et l'adresse de début.;No .HEX file next to the program: compile it to see the EPROM and the start address.;Ingen .HEX-fil bredvid programmet: kompilera det för att se EPROM och startadress.
+graf.step_comment;Commentaire de l'étape {step};Comment of step {step};Kommentar för steg {step}
+graf.forcing_lbl;Forçage;Forcing;Forcering
+graf.free;Hors étapes (étapes non actives);Outside steps (inactive steps);Utanför steg (inaktiva steg)
+chk.expr_bad_char;Caractère « {char} » interdit dans un calcul;"Character ""{char}"" not allowed in a calculation";"Tecknet ""{char}"" är inte tillåtet i en beräkning"
+occ.prev;Occurrence précédente de la variable sélectionnée;Previous occurrence of the selected variable;Föregående förekomst av den valda variabeln
+occ.next;Occurrence suivante de la variable sélectionnée;Next occurrence of the selected variable;Nästa förekomst av den valda variabeln
+set.chk_decl_comment;Aide à l'écriture des actions : Entrée ajoute le commentaire de la variable déclarée;Action writing help: Enter adds the declared variable's comment;Hjälp vid skrivning av åtgärder: Enter lägger till den deklarerade variabelns kommentar
+set.tip_decl_comment;Programme : après une action (ex. « ⇥YV12 ») d'une variable déclarée, Entrée ajoute « ⇥ commentaire » de sa déclaration. Entrée une deuxième fois : nouvelle ligne.;"Program: after an action (e.g. ""⇥YV12"") of a declared variable, Enter adds ""⇥ comment"" from its declaration. Enter again: new line.";"Program: efter en åtgärd (t.ex. ""⇥YV12"") för en deklarerad variabel lägger Enter till ""⇥ kommentar"" från deklarationen. Enter igen: ny rad."
+set.chk_auto_spaces;Espaces automatiques autour de & et # dans les conditions;Automatic spaces around & and # in conditions;Automatiska mellanslag kring & och # i villkor
+set.tip_auto_spaces;Programme : en tapant & ou # dans une condition, un espace est ajouté de chaque côté (« 1T1&B » devient « 1T1 & B »). Le texte existant n'est pas modifié.;"Program: typing & or # in a condition adds a space on each side (""1T1&B"" becomes ""1T1 & B""). Existing text is not changed.";"Program: när & eller # skrivs i ett villkor läggs ett mellanslag till på varje sida (""1T1&B"" blir ""1T1 & B""). Befintlig text ändras inte."
+menu.encoding;Encodage;Encoding;Kodning
+inj.hex_path;Adresse :;Path:;Sökväg:
+inj.hex_path_ph;chemin du fichier .HEX;path of the .HEX file;sökväg till .HEX-filen
+inj.hex_path_tip;Fichier .HEX à injecter : celui du programme par défaut. Modifiable (saisie puis Entrée, ou Parcourir…).;File to load: the program's .HEX by default. Can be changed (type then Enter, or Browse…).;Fil att ladda: programmets .HEX som standard. Kan ändras (skriv och tryck Enter, eller Bläddra…).
+inj.browse;Parcourir…;Browse…;Bläddra…
+inj.browse_title;Fichier .HEX à injecter;.HEX file to load;.HEX-fil att ladda
+inj.browse_filter;Fichiers Intel HEX (*.hex *.HEX);Intel HEX files (*.hex *.HEX);Intel HEX-filer (*.hex *.HEX)
+inj.hex_missing;Fichier introuvable : {path};File not found: {path};Filen hittades inte: {path}
+inj.garbled;Caractères reçus illisibles (« ÍoN? » au lieu de « MON> ») : liaison perturbée. Vérifier le câble, le connecteur et l'adaptateur USB (essai avec Tera Term).;Unreadable characters received: disturbed link. Check the cable, connector and USB adapter (try with Tera Term).;Oläsliga tecken mottagna: störd förbindelse. Kontrollera kabel, kontakt och USB-adapter (prova med Tera Term).
+inj.reading_count;Download finished : lecture du nombre d'octets reçus par le MTC…;Download finished: reading the byte count from the MTC…;Download finished: läser antalet byte som MTC tagit emot…
+inj.count_ok;Le MTC a reçu {n} octets de programme, comme prévu.;The MTC received {n} program bytes, as expected.;MTC tog emot {n} programbyte, som väntat.
+inj.count_bad;Le MTC annonce {n} octets reçus, le fichier contient {expected} octets de programme.;The MTC reports {n} bytes received, the file contains {expected} program bytes.;MTC rapporterar {n} mottagna byte, filen innehåller {expected} programbyte.
+act.help_mtc90;Automate MTC90 (ce qu'il faut savoir);MTC90 controller (what to know);MTC90-styrsystem (det viktigaste)
+act.help_mtc8086;Automates MTC80 / MTC86 (ce qu'il faut savoir);MTC80 / MTC86 controllers (what to know);MTC80 / MTC86-styrsystem (det viktigaste)
+inj.check_memory;Ce fichier ne peut pas être injecté dans un MTC90 :;This file cannot be loaded into an MTC90:;Den här filen kan inte laddas i en MTC90:
+inj.version_diff;Moniteur du MTC en version {v}, mais ce programme a été injecté la dernière fois dans un MTC en version {prev} : vérifier que le programme convient à cet automate.;MTC monitor version {v}, but this program was last loaded into an MTC with version {prev}: check that the program suits this controller.;MTC-monitor version {v}, men programmet laddades senast i en MTC med version {prev}: kontrollera att programmet passar styrsystemet.
+inj.last;Dernière injection de ce programme : {date} sur {poste} (moniteur {version}).;Last load of this program: {date} on {poste} (monitor {version}).;Senaste laddning av programmet: {date} på {poste} (monitor {version}).
+inj.version_unknown;version non notée;version not recorded;version ej noterad
+chk80.not_step;MTC80 : une étape niée ({text}) n'est pas acceptée par un MTC80;MTC80: a negated step ({text}) is not accepted by an MTC80;MTC80: ett negerat steg ({text}) accepteras inte av en MTC80
+chk80.not_paren;MTC80 : « \ » devant une parenthèse n'est pas accepté par un MTC80;"MTC80: ""\"" before a parenthesis is not accepted by an MTC80";"MTC80: ""\"" före en parentes accepteras inte av en MTC80"
+chk80.compare;MTC80 : une comparaison ({op}) dans une condition n'est pas acceptée par un MTC80;MTC80: a compare ({op}) in a condition is not accepted by an MTC80;MTC80: en jämförelse ({op}) i ett villkor accepteras inte av en MTC80
+chk80.decimal;MTC80 : nombre décimal ({value}) : le MTC80 n'accepte que des entiers (± 999999);MTC80: decimal number ({value}): an MTC80 only accepts integers (± 999999);MTC80: decimaltal ({value}): en MTC80 känner bara heltal (± 999999)
+chk80.muldiv;MTC80 : le MTC80 n'accepte que + et - (pas « {op} »);"MTC80: an MTC80 only accepts + and - (not ""{op}"")";"MTC80: en MTC80 kan bara + och - (inte ""{op}"")"
+chk80.call;MTC80 : appel à écrire CALLI(NOM) sur un MTC80 (paramètres dans des registres convenus), pas CALLI_NOM(…);MTC80: write the call CALLI(NAME) on an MTC80 (parameters in agreed registers), not CALLI_NAME(…);MTC80: skriv anropet CALLI(NAMN) på en MTC80, inte CALLI_NAMN(…)
+chk80.literal;MTC80 : nom littéral de flag ({name}) non accepté par un MTC80;MTC80: literal flag name ({name}) not accepted by an MTC80;MTC80: bokstavligt flaggnamn ({name}) accepteras inte av en MTC80
+chk.limit;{what} : {n}, au-delà du maximum d'un {model} ({max});{what}: {n}, above the maximum of an {model} ({max});{what}: {n}, över maximum för en {model} ({max})
+chk.step_99;Étape {step} : 100 étapes au plus par séquence (0 à 99);Step {step}: 100 steps at most per sequence (0 to 99);Steg {step}: högst 100 steg per sekvens (0 till 99)
+chk90.board;MTC90 : {name} {addr} : carte inconnue sur un MTC90 (entrées 1 et 7, sorties 0 et 6);MTC90: {name} {addr}: unknown board on an MTC90 (inputs 1 and 7, outputs 0 and 6);MTC90: {name} {addr}: okänt kort på en MTC90 (ingångar 1 och 7, utgångar 0 och 6)
+chk90.index;MTC90 : {name} {addr} : index au-delà de {max} pour cette carte;MTC90: {name} {addr}: index above {max} for this board;MTC90: {name} {addr}: index över {max} för detta kort
+lim.decl;Variables déclarées;Declared variables;Deklarerade variabler
+lim.seqs;Séquences;Sequences;Sekvenser
+lim.steps;Étapes;Steps;Steg
+lim.sa;Sélecteurs SA;SA selectors;SA-väljare
+lim.r;Registres R;R registers;R-register
+lim.e;Flags d'événement E;E event flags;E-händelseflaggor
+lim.l;Flags L (associés compris);L flags (associated included);L-flaggor (inklusive associerade)
+lim.d;Variables numériques D;D numeric variables;D numeriska variabler
+lim.bi;Entrées logiques;Bit inputs;Digitala ingångar
+lim.bo;Sorties logiques;Bit outputs;Digitala utgångar
+lim.boards;Cartes d'interface;Interface boards;Gränssnittskort
+eprom.clash;Le programme empiète sur {other} à partir de {addr} ({n} octets différents) : la machine risque de ne pas démarrer. Vérifier la place du programme (code MTC avant D5000H sur un MTC86 avec exécuteur EXCV07).;The program overlaps {other} from {addr} ({n} different bytes): the machine may not start. Check the program location (MTC code below D5000H on an MTC86 with the EXCV07 executor).;Programmet överlappar {other} från {addr} ({n} olika byte): maskinen kanske inte startar.
+mnem.col_wire;Raccordement;Connection;Anslutning
+mnem.col_wire_tip;Où se raccorde l'entrée ou la sortie. MTC90 : bornier et borne. MTC80 / MTC86 : carte, index et zone d'entrées (réglée en switch ou NAMUR).;Where the input or output is connected. MTC90: terminal block and pin. MTC80 / MTC86: board, index and input zone (strapped switch or NAMUR).;Var ingången eller utgången ansluts. MTC90: plint och stift. MTC80 / MTC86: kort, index och zon.
+wire.x;Bornier {x}, borne {pin};Terminal block {x}, pin {pin};Plint {x}, stift {pin}
+wire.sio_in;Carte SIO, entrées groupe {grp}, borne {pin};SIO board, inputs group {grp}, pin {pin};SIO-kort, ingångar grupp {grp}, stift {pin}
+wire.sio_out;Carte SIO, sorties groupe {grp}, borne {pin};SIO board, outputs group {grp}, pin {pin};SIO-kort, utgångar grupp {grp}, stift {pin}
+wire.bi;Carte {board}, entrée {idx} (zone {zone} : switch ou NAMUR par cavalier);Board {board}, input {idx} (zone {zone}: switch or NAMUR by strap);Kort {board}, ingång {idx} (zon {zone})
+wire.bo;Carte {board}, sortie {idx};Board {board}, output {idx};Kort {board}, utgång {idx}
+graf.link_flag;{name} est posé par l'étape {step};{name} is set by step {step};{name} sätts av steg {step}
+graf.link_step;attend l'étape {step} (séquence {seq});waits for step {step} (sequence {seq});väntar på steg {step} (sekvens {seq})
+graf.link_step0;attend que la séquence {seq} soit revenue à {step};waits for sequence {seq} to be back at {step};väntar tills sekvens {seq} är tillbaka i {step}
+graf.link_waited;{name} attendu par la transition {step} → {to};{name} waited for by transition {step} → {to};{name} väntas av övergången {step} → {to}
+graf.called_by;sous-programme appelé par {steps};subroutine called by {steps};underprogram anropat av {steps}
+graf.call_title;Appelle la séquence {seq};Calls sequence {seq};Anropar sekvens {seq}
+graf.call_tip;L'étape {step} lance la séquence {seq} et attend qu'elle revienne à son étape 0. Clic : afficher {seq}.;Step {step} starts sequence {seq} and waits for it to return to its step 0. Click: show {seq}.;Steg {step} startar sekvens {seq} och väntar tills den återgår till steg 0. Klick: visa {seq}.
+graf.links;Liens;Links;Länkar
+graf.links_tip;Liens entre séquences : flags posés par une séquence et attendus par une autre, étapes attendues, sous-programmes;Links between sequences: flags set by one sequence and waited for by another, waited steps, subroutines;Länkar mellan sekvenser
+graf.links_title;Liens entre séquences ({seq});Links between sequences ({seq});Länkar mellan sekvenser ({seq})
+graf.links_only;Seulement ceux de {seq};Only those of {seq};Endast för {seq}
+graf.links_from;Étape qui agit;Acting step;Verkande steg
+graf.links_what;Lien;Link;Länk
+graf.links_to;Transition qui attend;Waiting transition;Väntande övergång
+graf.links_call;appelle la séquence {seq} (sous-programme);calls sequence {seq} (subroutine);anropar sekvens {seq}
+graf.links_flag;pose {name};sets {name};sätter {name}
+graf.links_step;est à l'étape {step};is at step {step};är i steg {step}
+graf.links_help;Double-clic : afficher la séquence qui attend et aller à la ligne du programme. Sur le grafcet : « ↪ 5T » dans les actions d'une étape qui appelle un sous-programme. La bulle d'une transition dit qui pose les flags qu'elle attend.;Double-click: show the waiting sequence and go to the program line. On the grafcet: “↪ 5T” in the actions of a step calling a subroutine. A transition tooltip tells who sets the flags it waits for.;Dubbelklick: visa den väntande sekvensen och gå till programraden.
+act.operator_menus;Menus de l'automate…;Controller menus…;Styrsystemets menyer…
+tip.operator_menus;Aperçu des menus de l'écran de l'automate, construits à partir des déclarations : où l'opérateur trouve un réglage;Preview of the controller screen menus, built from the declarations: where the operator finds a setting;Förhandsvisning av styrsystemets menyer
+menu.title;Menus de l'automate (aperçu);Controller menus (preview);Styrsystemets menyer (förhandsvisning)
+menu.col_entry;Menu / variable;Menu / variable;Meny / variabel
+menu.col_text;Texte affiché;Displayed text;Visad text
+menu.count;{n} variables;{n} variables;{n} variabler
+menu.no_text;Pas de texte entre apostrophes dans la déclaration : l'automate n'affiche que le nom;No text between quotes in the declaration: the controller shows only the name;Ingen text mellan apostrofer: styrsystemet visar bara namnet
+menu.info_86;Aperçu reconstitué d'après les déclarations, comme un {model} construit ses menus : un titre « /'…' » forme un groupe, le texte entre apostrophes est affiché à côté de la valeur. La présentation réelle dépend de l'afficheur.;Preview rebuilt from the declarations, the way an {model} builds its menus: a “/'…'” heading makes a group, the text between quotes is shown next to the value. The real layout depends on the display.;Förhandsvisning utifrån deklarationerna.
+menu.info_80;Aperçu reconstitué d'après les déclarations, comme un {model} construit son menu principal : un titre « /'…' » forme une entrée, et le texte n'est affiché que pour les registres, les SA et les flags E.;Preview rebuilt from the declarations, the way an {model} builds its main menu: a “/'…'” heading makes an entry, and text is displayed for registers, SA and E flags.;Förhandsvisning utifrån deklarationerna.
+menu.main_80;Menu principal;Main menu;Huvudmeny
+menu.regs_sa;Registres / SA;Registers / SA;Register / SA
+menu.flags_seq;Flags L / Séquences;L flags / Sequences;L-flaggor / Sekvenser
+menu.io;Entrées / Sorties;Inputs / Outputs;Ingångar / Utgångar
+menu.diag;Diagnostic;Diagnostics;Diagnostik
+menu.diag_text;menu du système (trace des changements, état des cartes…);system menu (change trace, board status…);systemmeny
+menu.sys_regs;Registres système;System registers;Systemregister
+menu.no_group_r;Registres non groupés;Registers not in groups;Register utan grupp
+menu.no_group_sa;SA non groupés;SA not in groups;SA utan grupp
+menu.no_group_e;Flags E non groupés;E flags not in groups;E-flaggor utan grupp
+menu.no_group_in;Entrées non groupées;Bit inputs not in groups;Ingångar utan grupp
+menu.no_group_out;Sorties non groupées;Bit outputs not in groups;Utgångar utan grupp
+menu.flags;Flags L;L flags;L-flaggor
+menu.events;Flags E;E flags;E-flaggor
+menu.sequences;Séquences;Sequences;Sekvenser
