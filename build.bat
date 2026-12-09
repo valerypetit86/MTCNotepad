@@ -16,6 +16,9 @@ rem     - MTCNotepad\ (onedir) ou MTCNotepad.exe (onefile) : derniere
 rem       compilation, ECRASEE a chaque execution
 rem     - v<version>\MTCNotepad_v<version>.zip          (archive du programme)
 rem     - v<version>\MTCNotepad_v<version>_sources.zip  (archive des sources)
+rem  Les archives des versions precedentes (dossiers release\v<autre>\ et
+rem  .zip poses directement dans release\) sont supprimees : il ne reste que
+rem  la version en cours (programme, programme zippe, sources zippees).
 rem ======================================================================
 
 rem --- Verifications -----------------------------------------------------
@@ -142,6 +145,18 @@ if errorlevel 1 goto :error
 
 rem --- Nettoyage (non bloquant) -------------------------------------------
 :cleanup
+rem Anciennes versions : seule la version en cours est gardee dans release\
+for /d %%d in ("release\v*") do (
+    if /i not "%%~nxd"=="v%VERSION%" (
+        echo Suppression de l'ancienne version : %%~nxd
+        call :retry rmdir /s /q "%%d"
+        if errorlevel 1 echo   ^(%%~nxd non supprime : fichiers verrouilles^)
+    )
+)
+for %%z in ("release\*.zip") do (
+    echo Suppression de l'ancienne archive : %%~nxz
+    del /f /q "%%z" 2>nul
+)
 if exist build rmdir /s /q build 2>nul
 if exist dist rmdir /s /q dist 2>nul
 if exist build echo (Dossier build\ non supprime : fichiers verrouilles, il sera nettoye a la prochaine compilation)
