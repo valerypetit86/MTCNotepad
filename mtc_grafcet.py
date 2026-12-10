@@ -1580,10 +1580,19 @@ def _layout(g, renvois, actions, conditions, oneline, fixes):
         # part, à gauche, réunie au tronc juste au-dessus de l'étape (convergence en OU), et non posé sur le trait
         side = bool(lst) and bool(I[nd])
         xw = x[nd] - FORCE_DX if side else x[nd]
+        yb = ys + 18
+        if side:
+            # barre de forçage à la hauteur de la barre de la transition qui arrive sur le tronc : les réceptivités
+            # de la convergence en OU se lisent côte à côte
+            trunk = [b["bar"][1] for b in bars if b.get("src") and not b.get("forced")
+                     and b["dst"] == step_name(g.seq, nd[1]) and abs((b["bar"][0] + b["bar"][2]) / 2 - x[nd]) < 1
+                     and b["bar"][1] < top]
+            if trunk:
+                yb = max(trunk)
+                ys = yb - 18
         text = []
         if lst:
             text.append("↯")                    # « ↯ Forçage » : libellé traduit par la vue
-            yb = ys + 18
             bars.append({"bar": (xw - 9, yb, xw + 9, yb), "double": [], "recept": " | ".join(f["recept"] for f in lst),
                          "line": lst[0]["line"], "tags": [], "tag_pos": (xw + 12, yb - 6), "tag_left": side,
                          "src": "", "dst": step_name(g.seq, nd[1]), "forced": True, "parts": frc_parts[nd]})
@@ -1719,6 +1728,24 @@ def _layout(g, renvois, actions, conditions, oneline, fixes):
         if ny != y:
             bb["bar"] = (x1, ny, x2, ny)
             bb["tag_pos"] = (bb["tag_pos"][0], bb["tag_pos"][1] + ny - y)
+
+    # forçage en branche : barre remise à la hauteur de celle de la transition qui arrive sur le tronc (après
+    # l'ajustement ci-dessus), pour lire les réceptivités de la convergence en OU côte à côte
+    for nt in notes:
+        if not nt.get("left"):
+            continue
+        name = step_name(g.seq, nt["dst"])
+        xt, yj = nt["points"][-1][0], nt["points"][1][1]
+        fb = next((b for b in bars if b.get("forced") and b["dst"] == name), None)
+        trunk = [b["bar"][1] for b in bars if b.get("src") and not b.get("forced") and b["dst"] == name
+                 and abs((b["bar"][0] + b["bar"][2]) / 2 - xt) < 1 and b["bar"][1] < yj]
+        if fb and trunk:
+            dy = max(trunk) - fb["bar"][1]
+            x1, y1, x2, _y2 = fb["bar"]
+            fb["bar"] = (x1, y1 + dy, x2, y1 + dy)
+            fb["tag_pos"] = (fb["tag_pos"][0], fb["tag_pos"][1] + dy)
+            nt["y"] += dy
+            nt["points"][0] = (nt["points"][0][0], nt["points"][0][1] + dy)
 
     for bb in bars:
         if not bb.get("forced"):
