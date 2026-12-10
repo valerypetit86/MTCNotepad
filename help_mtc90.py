@@ -27,7 +27,7 @@ d'entrées / sorties : machines à laver, convoyeurs, machines de contrôle, pet
 <tr><th>Élément</th><th>MTC90</th></tr>
 <tr><td>Alimentation</td><td>24 V continu (15 à 40 V), 50 W, fusible 2 A temporisé 5×20 accessible de l'extérieur</td></tr>
 <tr><td>Entrées</td><td>24 entrées 24 V (3 groupes de 8), seuil vers 10 V ; <b>+24</b> avec une carte SIO</td></tr>
-<tr><td>Sorties</td><td>24 sorties 24 V, 2 A chacune (3 groupes de 8) ; <b>+16</b> avec une carte SIO</td></tr>
+<tr><td>Sorties</td><td>24 sorties 24 V, 2 A chacune (3 groupes de 8) ; <b>+24</b> avec une carte SIO</td></tr>
 <tr><td>Processeur</td><td>Intel 80188 à 8 MHz (le même cœur que le MTC86, bus externe 8 bits) ; pas de coprocesseur
 8087 : les calculs en virgule flottante sont émulés (un peu plus lents)</td></tr>
 <tr><td>Mémoire programme</td><td><b>FLASH 128 Ko</b> chargée <b>par le câble série</b> : pas d'EPROM à graver pour le
@@ -195,8 +195,8 @@ laisser refroidir) ; <b>pas de diode interne</b> : en commander un relais ou une
 de roue libre sur la charge.</li>
 <li><b>Montage</b> : rail DIN 35 mm ou découpe de panneau 350 × 122 mm ; laisser 100 mm libres autour (sauf devant et
 dessous) pour l'aération ; 20 à 55 °C ; ventilateur 80 × 80 mm 24 V en option.</li>
-<li><b>Carte SIO</b> : dans un emplacement PC du MTC90, ajoute 24 entrées et 16 sorties, câblées comme celles de
-base.</li>
+<li><b>Carte SIO</b> : dans un emplacement PC du MTC90, ajoute jusqu'à 24 entrées et 24 sorties (24 E/S par
+carte au plus), câblées comme celles de base.</li>
 </ul>
 """),
 ]
@@ -211,7 +211,7 @@ MTC Notepad.</p>
 <tr><th>Item</th><th>MTC90</th></tr>
 <tr><td>Power</td><td>24 V DC (15 to 40 V), 50 W, 2 A slow fuse 5×20 reachable from outside</td></tr>
 <tr><td>Inputs</td><td>24 inputs 24 V (3 groups of 8), threshold about 10 V; <b>+24</b> with an SIO board</td></tr>
-<tr><td>Outputs</td><td>24 outputs 24 V, 2 A each (3 groups of 8); <b>+16</b> with an SIO board</td></tr>
+<tr><td>Outputs</td><td>24 outputs 24 V, 2 A each (3 groups of 8); <b>+24</b> with an SIO board</td></tr>
 <tr><td>Processor</td><td>Intel 80188 at 8 MHz (same core as the MTC86, 8-bit external bus); no 8087 coprocessor:
 floating-point is emulated (a little slower)</td></tr>
 <tr><td>Program memory</td><td><b>128 KB FLASH</b> loaded <b>through the serial cable</b>: no EPROM to burn for the
@@ -371,7 +371,8 @@ diodes; <b>no internal fuse</b> on the output supply: external fuses.</li>
 cool); <b>no internal diode</b>: driving a relay or inductive load needs a flyback diode across the load.</li>
 <li><b>Mounting</b>: 35 mm DIN rail or 350 × 122 mm panel cut-out; leave 100 mm free around (except front and
 bottom) for airflow; 20 to 55 °C; optional 80 × 80 mm 24 V fan.</li>
-<li><b>SIO board</b>: in a PC slot of the MTC90, adds 24 inputs and 16 outputs, wired like the base ones.</li>
+<li><b>SIO board</b>: in a PC slot of the MTC90, adds up to 24 inputs and 24 outputs (24 I/O per
+board at most), wired like the base ones.</li>
 </ul>
 """),
 ]

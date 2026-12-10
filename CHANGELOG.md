@@ -1,8 +1,14 @@
-## 1.14.3 - 2026-12-02
+## 1.15.0 - 2026-12-10
 
 ### Comparaison
 - Le bouton **Original** devient **Comparer** (menu Affichage : « Comparer avec l'original »).
 - À la première ouverture de la comparaison dans la session, deux bulles s'affichent brièvement (1,5 s) au centre des volets : « Glisser ici un projet pour ouvrir » à gauche, « Glisser ici un projet pour comparer » à droite.
+
+### MTC90
+- Jusqu'à 24 E/S par carte : les sorties de la carte SIO (carte 6) vont de 0 à 23, et non plus 0 à 15 (`6/BO/16` à `6/BO/23` ne sont plus signalés en erreur). Colonne Raccordement et aide MTC90 mises à jour.
+
+### Compilation de MTC Notepad (build.bat)
+- Les archives des versions précédentes sont supprimées de `release\` : il ne reste que la version en cours (programme, programme zippé, sources zippées).
 
 ### Grafcets
 - **Molette** : défilement de haut en bas (et non plus zoom) ; **Ctrl+molette** : zoom ; **Maj+molette** : défilement de gauche à droite.
