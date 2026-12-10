@@ -1,3 +1,8 @@
+## 1.15.1 - 2026-12-10
+
+### Compilation
+- Dossier du programme au nom trop long ou avec espaces (`MTC515 - Copie`) : les outils DOS le voient sous son nom 8.3 (`MTC515-C`), comme dans DOSBox. Auparavant, `oh86` s'arrêtait sur « Exception: 0026H Illegal Access » et aucun `.HEX` n'était produit.
+
 ## 1.15.0 - 2026-12-10
 
 ### Comparaison

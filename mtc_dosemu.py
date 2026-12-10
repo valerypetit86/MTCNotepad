@@ -946,7 +946,8 @@ class DosMachine:
         if not os.path.isdir(hp):
             self._err(3)
             return
-        self.cwd[full[0]] = full[2:] or '\\'
+        comps = [self.dos83(c) for c in full[3:].split('\\') if c]
+        self.cwd[full[0]] = '\\' + '\\'.join(comps)
         self._ok()
 
     def _new_handle(self, h):
@@ -1153,7 +1154,7 @@ class DosMachine:
     def _dos47(self):
         dl = self.reg(UC_X86_REG_DL)
         drv = self.cur_drive if dl == 0 else chr(64 + dl)
-        p = self.cwd.get(drv, '\\').strip('\\').upper().encode('latin-1')
+        p = '\\'.join(self.dos83(c) for c in self.cwd.get(drv, '\\').split('\\') if c).encode('latin-1')
         ds, si = self.reg(UC_X86_REG_DS), self.reg(UC_X86_REG_SI)
         self.wr((ds << 4) + si, p + b'\0')
         self._ok(0x0100)

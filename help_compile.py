@@ -204,7 +204,8 @@ une ligne terminée par <code>&amp;</code> continue sur la ligne suivante.</li>
 • Les commandes s'enchaînent même si l'une échoue (comme un .BAT sans test) : lisez le journal depuis la
 <b>première</b> erreur.<br>
 • Les noms de fichiers suivent la règle DOS 8.3 : un nom long est vu tronqué (<code>DECGEN_RMX.LIT</code> devient
-<code>DECGEN_R.LIT</code>).<br>
+<code>DECGEN_R.LIT</code>). Il en va de même pour les dossiers, espaces supprimés (<code>MTC515 - Copie</code> devient
+<code>MTC515-C</code>).<br>
 • Les chemins relatifs des scripts (<code>..\..\UTIL</code>, <code>..\..\EXC</code>) sont valables, y compris pour un
 programme rangé hors de V30_root.<br>
 • Un outil absent de V30_root (par exemple <code>MAJ255</code> appelé par certains COMPILE.BAT) est signalé
@@ -655,7 +656,8 @@ a line ending with <code>&amp;</code> continues on the next line.</li>
 """ + _NOTE.format(r"""<b>Going further</b><br>
 • Commands keep running even if one fails (like a .BAT without tests): read the log from the <b>first</b> error.<br>
 • File names follow the DOS 8.3 rule: a long name is seen truncated (<code>DECGEN_RMX.LIT</code> becomes
-<code>DECGEN_R.LIT</code>).<br>
+<code>DECGEN_R.LIT</code>). The same applies to folders, with spaces removed (<code>MTC515 - Copie</code> becomes
+<code>MTC515-C</code>).<br>
 • Relative script paths (<code>..\..\UTIL</code>, <code>..\..\EXC</code>) are valid, including for a program stored
 outside V30_root.<br>
 • A tool missing from V30_root (for instance <code>MAJ255</code>, called by some COMPILE.BAT files) is reported
