@@ -49,7 +49,8 @@ def obstacles(lay, measure_small, ignore_tags=False):
         obs.append(((x, lb["y"] - h / 2, x + w, lb["y"] + h / 2), 1.0))
     for n in lay["notes"]:
         w, h = measure_small(n["text"])
-        obs.append(((n["x"], n["y"] - h / 2, n["x"] + w, n["y"] + h / 2), 1.0))
+        x = n["x"] - (w if n.get("left") else 0)
+        obs.append(((x, n["y"] - h / 2, x + w, n["y"] + h / 2), 1.0))
     return obs
 
 

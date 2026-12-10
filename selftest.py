@@ -1111,6 +1111,25 @@ def t_step0_end():
             raise AssertionError(f"séquence {seq} : étape 0 mal placée {sorted(ys, key=ys.get)}")
 
 
+def t_forcing_branch():
+    """1.15.2 : forçage d'une étape déjà atteinte par le haut (3T0 de MTC515) : branche à gauche, réunie au tronc
+    au-dessus de l'étape, barre à la hauteur de celle de la transition précédente (réceptivités côte à côte)."""
+    import mtc_grafcet as mg
+    prog = "//\nL0\t1T0\n\\L0 & SQ9\t1T0\nL5\t1T1\n1T1 & A\t1T2\n1T2 & B\t1T0\n"
+    g = mg.extract_grafcets(prog, ["1T\tseq\n"])[1]
+    lay = mg.layout(g, actions=True)
+    st = next(x for x in lay["steps"] if x["name"] == "1T0")
+    fb = next(b for b in lay["bars"] if b.get("forced"))
+    tb = next(b for b in lay["bars"] if b.get("src") == "1T2" and b["dst"] == "1T0")
+    note = next(n for n in lay["notes"] if n["dst"] == 0)
+    xf, xt = (fb["bar"][0] + fb["bar"][2]) / 2, (tb["bar"][0] + tb["bar"][2]) / 2
+    if not xf < xt - 20 or not note.get("left") or not fb.get("tag_left") or fb["bar"][1] != tb["bar"][1]:
+        raise AssertionError(f"forçage : branche à gauche attendue {fb['bar']} {tb['bar']}")
+    pts = note["points"]
+    if len(pts) != 4 or abs(pts[-1][0] - xt) > 0.5 or not pts[1][1] < st["y"] or pts[-1][1] != st["y"]:
+        raise AssertionError(f"forçage : jonction au tronc incorrecte {pts}")
+
+
 def t_dos_dirname():
     """1.15.1 : dossier au nom non DOS (« MTC515 - Copie ») vu par les outils en 8.3 (MTC515-C), comme DOSBox."""
     import tempfile
@@ -1307,7 +1326,7 @@ def t_batch_0311():
 
 LOGIC_TESTS = [("imports", t_imports), ("traductions", t_translations), ("lecture/écriture", t_parser_roundtrip),
                ("contrôles", t_checker), ("outils", t_tools), ("grafcets", t_grafcet), ("ouverture par numéro", t_locate), ("association .mtc", t_assoc),
-               ("rechercher/remplacer", t_replace_core), ("rapport de modifications", t_change_report), ("fiche de tests", t_line_map_sheet), ("alignement", t_alignment), ("placement des conditions", t_place_conditions), ("forçage en transition", t_forcing_bar), ("grafcet complet", t_grafcet_coverage), ("lot du 04/11", t_batch_0411), ("1.14.0 : MTC90, séries, EPROM", t_batch_1140), ("1.14.2 : historique des compilations", t_compile_history), ("1.15.0 : compilation d'une archive", t_archive_compile), ("1.15.0 : étape 0 de fin", t_step0_end), ("MTC90 : 24 sorties SIO", t_mtc90_sio24), ("1.15.1 : dossier au nom non DOS", t_dos_dirname),
+               ("rechercher/remplacer", t_replace_core), ("rapport de modifications", t_change_report), ("fiche de tests", t_line_map_sheet), ("alignement", t_alignment), ("placement des conditions", t_place_conditions), ("forçage en transition", t_forcing_bar), ("grafcet complet", t_grafcet_coverage), ("lot du 04/11", t_batch_0411), ("1.14.0 : MTC90, séries, EPROM", t_batch_1140), ("1.14.2 : historique des compilations", t_compile_history), ("1.15.0 : compilation d'une archive", t_archive_compile), ("1.15.0 : étape 0 de fin", t_step0_end), ("MTC90 : 24 sorties SIO", t_mtc90_sio24), ("1.15.1 : dossier au nom non DOS", t_dos_dirname), ("1.15.2 : forçage en branche", t_forcing_branch),
                ("aide", t_help), ("envoi vers V30_root", t_v30_send), ("dossier utilisateur", t_user_dir_recovery), ("compilation sans DOSBox", t_compile), ("éditeur PL/M (.P86)", t_p86),
                ("fichiers du projet", t_project_files), ("menu de l'exec", t_exec_menu), ("menus de l'exec (MTC358)", t_exec_menus_358), ("équations (recherche)", t_equations), ("opérateurs et flags", t_spaced_and_flags), ("bloc-notes", t_notes), ("R255 automatique", t_next_revision), ("grafcet : divergences", t_grafcet_divergence), ("grafcet : conditions lisibles", t_grafcet_receptivity), ("grafcet : alignement, transitions, coudes", t_grafcet_layout_rules), ("contrôles de logique", t_logic_checks), ("lot du 02/11", t_batch_0211), ("injection MTC90", t_inject), ("compilation ratée : .HEX remis", t_compile_restore), ("EPROM (barre d'état)", t_eprom), ("lot du 03/11", t_batch_0311),
                ("fichiers du dossier tests", t_user_files)]

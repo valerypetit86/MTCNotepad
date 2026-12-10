@@ -814,7 +814,7 @@ def build_scene(g, jump, renvois=False, actions=True, highlight=None, pick=None,
         label.setFont(small)
         label.setBrush(QBrush(NOTE_COLOR))
         r = label.boundingRect()
-        label.setPos(n["x"], n["y"] - r.height() / 2)
+        label.setPos(n["x"] - (r.width() if n.get("left") else 0), n["y"] - r.height() / 2)   # branche à gauche du tronc
         scene.addItem(label)
         name = f"{g.seq}T{n['dst']}"
         if n["returns"]:
@@ -828,7 +828,7 @@ def build_scene(g, jump, renvois=False, actions=True, highlight=None, pick=None,
             tip = _tip(tr("graf.forcing", dst=name), _wrap(n["forced"]))
         # forçage : la barre et ses conditions ont leur propre bulle ; seul le libellé garde celle-ci
         tall = 0 if n["forced"] else n["points"][1][1] - n["y"]
-        scene.addItem(_Hit(QRectF(n["x"] - 8, label.y(), r.width() + 8, r.height() + tall), tip, n["line"], jump))
+        scene.addItem(_Hit(QRectF(label.x() - 8, label.y(), r.width() + 8, r.height() + tall), tip, n["line"], jump))
 
     # --- actions (rectangles à droite des étapes)
     mono = QFont("Consolas")

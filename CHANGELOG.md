@@ -1,3 +1,8 @@
+## 1.15.2 - 2026-12-10
+
+### Grafcets
+- Forçage d'une étape déjà atteinte par une transition venant du dessus (étape 0 de fin, 3T0 de MTC515) : le forçage est dessiné comme une branche à part, à gauche, réunie au tronc juste au-dessus de l'étape (convergence en OU), avec sa barre à la hauteur de celle de la transition : les réceptivités se lisent côte à côte. Auparavant, sa barre était posée sur le trait de la transition précédente.
+
 ## 1.15.1 - 2026-12-10
 
 ### Compilation
