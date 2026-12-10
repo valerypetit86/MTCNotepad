@@ -3,6 +3,10 @@
 ### Vérification
 - Double espace dans le code (condition, action, nom déclaré) : avertissement, un seul espace attendu entre deux éléments. Les commentaires `/`, les libellés entre apostrophes, le texte après l'action et les lignes d'espaces ne sont pas contrôlés. `mco` accepte ces doubles espaces (MTC515 compile sans erreur).
 
+### Grafcets
+- Fenêtre des grafcets : bouton **Imprimer…** (aussi dans le menu clic droit du fond). Le dialogue d'impression propose la séquence affichée (par défaut) ou tous les grafcets ; même mise en page que le PDF (une séquence par page A4, avec cartouche).
+- Export PNG retiré (bouton et menu clic droit).
+
 ### Tests
 - Test « étape initiale en haut » mis à jour : depuis la 1.15.0, une étape 0 sans transition de sortie, dans une séquence lancée par un forçage, est une étape de fin placée en bas.
 

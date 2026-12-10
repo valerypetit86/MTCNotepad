@@ -367,7 +367,7 @@ déclaration, copier le texte. Avec plusieurs variables : un sous-menu par varia
 <li>Sur une étape, en <a href="#edit">mode Édition</a> : <b>Ajouter un commentaire d'étape…</b> (ou <b>Modifier…</b>).
 Le texte est écrit dans le programme sur une ligne <code>/ 3T20 : texte</code>, juste avant la première instruction qui
 cite l'étape, et s'affiche en tête du rectangle d'actions. Un texte vide supprime le commentaire ; Ctrl+Z annule.</li>
-<li>Sur le fond : ajuster, taille réelle, actualiser, exporter en PNG / PDF.</li>
+<li>Sur le fond : ajuster, taille réelle, actualiser, imprimer, exporter en PDF.</li>
 </ul>
 <p>Voir <a href="#grafcets">Grafcets</a>.</p>
 <h3>3) Signets</h3>
@@ -766,9 +766,9 @@ transitions attendent ce qu'elle pose.</li>
 <li>Les boutons des séquences concernées sont cerclés d'orange, avec « ● n ».</li>
 <li>Un clic sur une variable du dessin fait de même ; un second clic efface.</li>
 </ul>
-<h3>8) Exporter</h3>
+<h3>8) Imprimer, exporter</h3>
 <ul>
-<li><b>Exporter PNG</b> : la séquence affichée.</li>
+<li><b>Imprimer…</b> : la séquence affichée ou tous les grafcets, au choix dans le dialogue d'impression ; même mise en page que le PDF.</li>
 <li><b>Exporter PDF</b> : une page par séquence, avec cartouche (automate, grafcet, déclaration, R255, date, page).</li>
 <li><b>Actualiser</b> : relit le programme de l'éditeur.</li>
 </ul>
@@ -1278,7 +1278,7 @@ declaration, copy the text. With several variables: one submenu per variable.</l
 <li>On a step, in <a href="#edit">Edit mode</a>: <b>Add a step comment…</b> (or <b>Edit…</b>). The text is written to
 the program on a <code>/ 3T20 : text</code> line, just before the first statement quoting the step, and is shown at the
 top of the action box. An empty text removes the comment; Ctrl+Z undoes it.</li>
-<li>On the background: fit, actual size, refresh, export to PNG / PDF.</li>
+<li>On the background: fit, actual size, refresh, print, export to PDF.</li>
 </ul>
 <p>See <a href="#grafcets">Grafcets</a>.</p>
 <h3>3) Bookmarks</h3>
@@ -1656,9 +1656,9 @@ sets.</li>
 <li>The buttons of the sequences concerned are circled in orange, with “● n”.</li>
 <li>A click on a variable in the drawing does the same; a second click clears it.</li>
 </ul>
-<h3>8) Exporting</h3>
+<h3>8) Printing, exporting</h3>
 <ul>
-<li><b>Export PNG</b>: the displayed sequence.</li>
+<li><b>Print…</b>: the displayed sequence or all grafcets, chosen in the print dialog; same layout as the PDF.</li>
 <li><b>Export PDF</b>: one page per sequence, with a title block (controller, grafcet, declaration, R255, date, page).</li>
 <li><b>Refresh</b>: reads the program from the editor again.</li>
 </ul>

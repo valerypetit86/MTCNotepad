@@ -3,7 +3,7 @@ Fenêtre d'affichage graphique des grafcets (séquences nT) d'un programme MTC.
 
 Un onglet par grafcet. Survol d'une étape : description ; survol d'une barre de transition :
 réceptivité ; double-clic : retour à la ligne du programme. Zoom (Ctrl+molette), déplacement
-à la souris, export PNG (onglet courant) et PDF (une séquence par page).
+à la souris, impression (séquence affichée ou toutes) et export PDF (une séquence par page).
 """
 import datetime
 import html
@@ -13,7 +13,7 @@ import textwrap
 
 from PyQt6.QtCore import Qt, QRectF, QPointF, QTimer, pyqtSignal, QEvent, QRect
 from PyQt6.QtGui import (
-    QCursor, QFontMetricsF, QPen, QBrush, QColor, QPainter, QFont, QImage, QPdfWriter, QPageSize, QPageLayout,
+    QCursor, QFontMetricsF, QPen, QBrush, QColor, QPainter, QFont, QPdfWriter, QPageSize, QPageLayout,
     QPolygonF, QPixmap,
 )
 from PyQt6.QtWidgets import (
@@ -972,7 +972,7 @@ class GrafcetDialog(QDialog):
             ("+", tr("graf.zoom_in"), lambda: self._current_view_do("zoom", 1.25)),
             ("100 %", tr("graf.zoom_100"), lambda: self._current_view_do("reset_zoom")),
             (tr("graf.fit"), tr("graf.fit_tip"), lambda: self._current_view_do("fit_width")),
-            (tr("graf.png"), tr("graf.png_tip"), self.export_png),
+            (tr("graf.print"), tr("graf.print_tip"), self.print_grafcets),
             (tr("graf.pdf"), tr("graf.pdf_tip"), self.export_pdf),
             (tr("graf.links"), tr("graf.links_tip"), self.show_links),
         ):
@@ -1220,7 +1220,7 @@ class GrafcetDialog(QDialog):
             menu.addAction(tr("graf.refresh")): lambda: self.refresh(),
         }
         menu.addSeparator()
-        todo[menu.addAction(tr("graf.png"))] = self.export_png
+        todo[menu.addAction(tr("graf.print"))] = self.print_grafcets
         todo[menu.addAction(tr("graf.pdf"))] = self.export_pdf
         if self.var_edit.text().strip():
             menu.addSeparator()
@@ -1346,27 +1346,38 @@ class GrafcetDialog(QDialog):
     def _bounds(scene):
         return scene.itemsBoundingRect().adjusted(-20, -20, 20, 20)
 
-    def export_png(self):
+    def _current_scene_index(self):
+        """Index dans _scenes de la séquence affichée, None si l'onglet courant n'est pas un grafcet."""
         view = self.tabs.currentWidget()
-        if not isinstance(view, GrafcetView):
+        if isinstance(view, GrafcetView) and view.scene() in self._scenes:
+            return self._scenes.index(view.scene())
+        return None
+
+    def print_grafcets(self):
+        """Imprime la séquence affichée ou tous les grafcets (choix dans le dialogue d'impression), mise en page
+        du PDF : une séquence par page A4, avec cartouche."""
+        if not self._scenes:
             return
-        name = self.tabs.tabText(self.tabs.currentIndex()).split(" ")[0] or "grafcet"
-        path, _f = QFileDialog.getSaveFileName(self, tr("graf.png"), f"grafcet_{name}.png", "PNG (*.png)")
-        if not path:
+        from PyQt6.QtPrintSupport import QPrinter, QPrintDialog
+        plc, _rev, _today = self._title_block_info()
+        printer = QPrinter(QPrinter.PrinterMode.HighResolution)
+        printer.setPageSize(QPageSize(QPageSize.PageSizeId.A4))
+        printer.setDocName(f"grafcets_{plc}")
+        cur = self._current_scene_index()
+        dlg = QPrintDialog(printer, self)
+        dlg.setWindowTitle(tr("graf.print"))
+        dlg.setOption(QPrintDialog.PrintDialogOption.PrintPageRange, False)
+        dlg.setOption(QPrintDialog.PrintDialogOption.PrintCurrentPage, cur is not None)
+        if cur is not None:
+            printer.setPrintRange(QPrinter.PrintRange.CurrentPage)      # proposé par défaut : la séquence affichée
+        if dlg.exec() != QDialog.DialogCode.Accepted:
             return
-        scene = view.scene()
-        rect = self._bounds(scene)
-        scale = 2.0
-        image = QImage(int(rect.width() * scale), int(rect.height() * scale), QImage.Format.Format_ARGB32)
-        image.fill(QColor("#FFFFFF"))
-        painter = QPainter(image)
-        painter.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.TextAntialiasing)
-        scene.render(painter, QRectF(image.rect()), rect)
-        painter.end()
-        if image.save(path):
-            notify(self, tr("toast.saved", name=os.path.basename(path)), path)
+        if printer.printRange() == QPrinter.PrintRange.CurrentPage and cur is not None:
+            pages = [cur]
         else:
-            QMessageBox.warning(self, tr("common.warning"), tr("graf.export_error", path=path))
+            pages = list(range(len(self._scenes)))
+        if not self._paint_pages(printer, pages):
+            QMessageBox.warning(self, tr("common.warning"), tr("graf.print_error"))
 
     def _title_block_info(self):
         """Automate (nom du fichier), révision R255 et date pour le cartouche."""
@@ -1412,21 +1423,31 @@ class GrafcetDialog(QDialog):
         """Écrit tous les grafcets dans un PDF (sans dialogue). Retourne le nombre de pages."""
         if not self._scenes:
             return 0
-        plc, rev, today = self._title_block_info()
         writer = QPdfWriter(path)
         writer.setResolution(150)
         writer.setPageSize(QPageSize(QPageSize.PageSizeId.A4))
+        self._paint_pages(writer, range(len(self._scenes)))
+        return len(self._scenes)
+
+    def _paint_pages(self, writer, pages):
+        """Dessine les grafcets d'index « pages » (une séquence par page A4, cartouche) sur un PDF ou une
+        imprimante. Le numéro de page du cartouche reste celui de la séquence dans l'ensemble. Retourne False si
+        l'impression n'a pas pu commencer."""
+        plc, rev, today = self._title_block_info()
         painter = None
         seqs = getattr(self, "_scene_seqs", [])
         try:
-            for i, scene in enumerate(self._scenes):
+            for i in pages:
+                scene = self._scenes[i]
                 rect = self._bounds(scene)
                 # orientation et place du cartouche (bandeau en bas ou colonne à droite) : le grafcet le plus grand
                 landscape, place, _k = best_page_layout(rect.width(), rect.height(), 210.0, 297.0)
                 orientation = QPageLayout.Orientation.Landscape if landscape else QPageLayout.Orientation.Portrait
                 writer.setPageOrientation(orientation)
                 if painter is None:
-                    painter = QPainter(writer)
+                    painter = QPainter()
+                    if not painter.begin(writer):
+                        return False
                     painter.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.TextAntialiasing)
                 else:
                     writer.newPage()
@@ -1463,6 +1484,6 @@ class GrafcetDialog(QDialog):
                 else:
                     draw_title_block_vertical(painter, block, cells)
         finally:
-            if painter is not None:
+            if painter is not None and painter.isActive():
                 painter.end()
-        return len(self._scenes)
+        return True
