@@ -1526,6 +1526,32 @@ def _compile_history_window(win):
         dlg.close()
 
 
+def _grafcet_print(win, tmp):
+    """1.15.3 : bouton Imprimer… (plus de bouton PNG) ; mise en page d'impression vérifiée sur un PDF : séquence
+    affichée seule, puis tous les grafcets."""
+    from PyQt6.QtGui import QPdfWriter, QPageSize
+    from PyQt6.QtWidgets import QPushButton
+    from translations import tr
+    win.show_grafcets()
+    dlg = win._grafcet_dlg
+    texts = [b.text() for b in dlg.findChildren(QPushButton)]
+    if tr("graf.print") not in texts or "PNG" in " ".join(texts) or hasattr(dlg, "export_png"):
+        raise AssertionError(f"fenêtre grafcet : boutons {texts}")
+    if not dlg._scenes:
+        return
+    cur = dlg._current_scene_index()
+    for pages in ([cur if cur is not None else 0], range(len(dlg._scenes))):
+        path = os.path.join(tmp, "impression_grafcet.pdf")
+        w = QPdfWriter(path)
+        w.setPageSize(QPageSize(QPageSize.PageSizeId.A4))
+        if not dlg._paint_pages(w, pages):
+            raise AssertionError("impression grafcet : peinture impossible")
+        del w
+        if os.path.getsize(path) < 1000:
+            raise AssertionError("impression grafcet : document vide")
+    dlg.hide()
+
+
 def _step_comment(win):
     """Grafcet, clic droit sur une étape : ajout, modification puis suppression du commentaire d'étape."""
     import mtc_grafcet as mg
@@ -1754,6 +1780,7 @@ def gui_smoke():
         ("glisser-déposer : bulle Ouvrir / Comparer", lambda: _drop_hint(win, tmp)),
         ("bouton Comparer : bulle d'invitation", lambda: _compare_hint(win)),
         ("grafcet : commentaire d'étape", lambda: _step_comment(win)),
+        ("grafcet : bouton Imprimer", lambda: _grafcet_print(win, tmp)),
         ("Enregistrer actif après sortie du mode Édition", lambda: _save_after_edit(win)),
         ("historique des compilations (fenêtre)", lambda: _compile_history_window(win)),
         ("alignement et filtre", lambda: (win.apply_alignment(), win.apply_filter(), win.update_change_counter())),
