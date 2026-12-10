@@ -92,7 +92,10 @@ class Toolchain:
             hd_n = os.path.normcase(os.path.abspath(hd))
             if h == hd_n or h.startswith(hd_n.rstrip(os.sep) + os.sep):
                 rel = os.path.relpath(h, hd_n)
-                cand = pre if rel == '.' else pre + '\\' + rel.replace(os.sep, '\\')
+                # Noms vus par les outils DOS : 8.3, sans espace (« MTC515 - Copie » -> MTC515-C),
+                # comme DOSBox ; host_path() retrouve le dossier réel par la même règle.
+                comps = [DosMachine.dos83(c) for c in rel.split(os.sep) if c not in ('', '.')]
+                cand = pre if not comps else pre + '\\' + '\\'.join(comps)
                 if best is None or len(hd_n) > best[1]:
                     best = (cand.upper(), len(hd_n))
         if best is None:

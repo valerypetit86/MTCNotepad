@@ -1111,6 +1111,27 @@ def t_step0_end():
             raise AssertionError(f"séquence {seq} : étape 0 mal placée {sorted(ys, key=ys.get)}")
 
 
+def t_dos_dirname():
+    """1.15.1 : dossier au nom non DOS (« MTC515 - Copie ») vu par les outils en 8.3 (MTC515-C), comme DOSBox."""
+    import tempfile
+    from mtc_toolchain import Toolchain
+    from mtc_dosemu import DosMachine
+    with tempfile.TemporaryDirectory() as root:
+        d = os.path.join(root, "mtc90", "APPLI", "MTC515 - Copie")
+        os.makedirs(d)
+        open(os.path.join(d, "MTC515.MTC"), "w").close()
+        tc = Toolchain.__new__(Toolchain)
+        tc.mounts = {"C:\\V30_ROOT": root}
+        p = tc.dos_path_of(d)
+        if p != "C:\\V30_ROOT\\MTC90\\APPLI\\MTC515-C":
+            raise AssertionError(f"chemin DOS : {p}")
+        m = DosMachine.__new__(DosMachine)
+        m.drives, m.mounts, m.cur_drive = {"C": root}, [("C:\\V30_ROOT", root)], "C"
+        m.cwd = {"C": p[2:]}
+        if os.path.normcase(m.host_path("MTC515.MTC", True)) != os.path.normcase(os.path.join(d, "MTC515.MTC")):
+            raise AssertionError("dossier réel non retrouvé depuis le nom 8.3")
+
+
 def t_mtc90_sio24():
     """MTC90 : 24 E/S par carte, sorties SIO (carte 6) de 0 à 23 (MTC515 en déclare 24)."""
     import mtc_series as ms
@@ -1286,7 +1307,7 @@ def t_batch_0311():
 
 LOGIC_TESTS = [("imports", t_imports), ("traductions", t_translations), ("lecture/écriture", t_parser_roundtrip),
                ("contrôles", t_checker), ("outils", t_tools), ("grafcets", t_grafcet), ("ouverture par numéro", t_locate), ("association .mtc", t_assoc),
-               ("rechercher/remplacer", t_replace_core), ("rapport de modifications", t_change_report), ("fiche de tests", t_line_map_sheet), ("alignement", t_alignment), ("placement des conditions", t_place_conditions), ("forçage en transition", t_forcing_bar), ("grafcet complet", t_grafcet_coverage), ("lot du 04/11", t_batch_0411), ("1.14.0 : MTC90, séries, EPROM", t_batch_1140), ("1.14.2 : historique des compilations", t_compile_history), ("1.15.0 : compilation d'une archive", t_archive_compile), ("1.15.0 : étape 0 de fin", t_step0_end), ("MTC90 : 24 sorties SIO", t_mtc90_sio24),
+               ("rechercher/remplacer", t_replace_core), ("rapport de modifications", t_change_report), ("fiche de tests", t_line_map_sheet), ("alignement", t_alignment), ("placement des conditions", t_place_conditions), ("forçage en transition", t_forcing_bar), ("grafcet complet", t_grafcet_coverage), ("lot du 04/11", t_batch_0411), ("1.14.0 : MTC90, séries, EPROM", t_batch_1140), ("1.14.2 : historique des compilations", t_compile_history), ("1.15.0 : compilation d'une archive", t_archive_compile), ("1.15.0 : étape 0 de fin", t_step0_end), ("MTC90 : 24 sorties SIO", t_mtc90_sio24), ("1.15.1 : dossier au nom non DOS", t_dos_dirname),
                ("aide", t_help), ("envoi vers V30_root", t_v30_send), ("dossier utilisateur", t_user_dir_recovery), ("compilation sans DOSBox", t_compile), ("éditeur PL/M (.P86)", t_p86),
                ("fichiers du projet", t_project_files), ("menu de l'exec", t_exec_menu), ("menus de l'exec (MTC358)", t_exec_menus_358), ("équations (recherche)", t_equations), ("opérateurs et flags", t_spaced_and_flags), ("bloc-notes", t_notes), ("R255 automatique", t_next_revision), ("grafcet : divergences", t_grafcet_divergence), ("grafcet : conditions lisibles", t_grafcet_receptivity), ("grafcet : alignement, transitions, coudes", t_grafcet_layout_rules), ("contrôles de logique", t_logic_checks), ("lot du 02/11", t_batch_0211), ("injection MTC90", t_inject), ("compilation ratée : .HEX remis", t_compile_restore), ("EPROM (barre d'état)", t_eprom), ("lot du 03/11", t_batch_0311),
                ("fichiers du dossier tests", t_user_files)]
