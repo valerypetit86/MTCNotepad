@@ -1605,7 +1605,7 @@ def _layout(g, renvois, actions, conditions, oneline, fixes):
                       "x": xw - 6 if side else xw + 6, "y": ys + 4, "left": side,
                       "points": [(xw, ys), (xw, top - FORCE_JOIN), (x[nd], top - FORCE_JOIN), (x[nd], top)] if side
                       else [(xw, ys), (xw, top)]})
-        arrows.add((xw, top))
+        arrows.add((x[nd], top))               # branche de forçage : une seule flèche, sur le tronc au-dessus de l'étape
 
     # étapes
     reach = g.reachable()

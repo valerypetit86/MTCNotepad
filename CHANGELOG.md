@@ -1,3 +1,8 @@
+## 1.15.4 - 2026-12-10
+
+### Grafcets
+- Forçage en branche : la flèche en trop au pied de la branche est supprimée ; seule reste celle au-dessus de l'étape.
+
 ## 1.15.3 - 2026-12-10
 
 ### Vérification
