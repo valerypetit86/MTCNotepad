@@ -163,6 +163,18 @@ def cited_variables(comment, known, exclude=(), limit=6):
     return out
 
 
+RE_DOUBLE_SPACE = re.compile(r'(?<=\S) {2,}(?=\S)')
+RE_QUOTED = re.compile(r"'[^']*'?|\"[^\"]*\"?")
+
+
+def _double_spaces(text, tab, line, col0):
+    """Avertissements pour les espaces multiples entre deux éléments du code (texte entre apostrophes ou
+    guillemets exclu : libellé). mco les accepte, mais ce n'est pas l'écriture attendue."""
+    masked = RE_QUOTED.sub(lambda m: "x" * len(m.group(0)), text)
+    return [_problem("warning", tab, line, col0 + m.start(), len(m.group(0)), "chk.double_space")
+            for m in RE_DOUBLE_SPACE.finditer(masked)]
+
+
 def _problem(sev, tab, line, col, length, key, **args):
     return {"sev": sev, "tab": tab, "line": line, "col": col, "length": length,
             "key": key, "args": args, "ranges": [(line, col, length)]}
@@ -623,6 +635,7 @@ def check_mtc(texts, exclusions=(), rev_pattern=None, check_unused=True):
         for n, line in enumerate(lines[tab]):
             if not line.strip() or line[0] in " \t./":
                 continue              # vide, suite de description (indentée), directive « . » ou commentaire « / »
+            problems += _double_spaces(line.split("\t")[0], tab, n, 0)
             mu = RE_USER_DECL.match(line.split("\t")[0])
             if mu:                                    # USER:[N=]Nom(entrées ; sorties)
                 rname = mu.group(2).upper()
@@ -743,6 +756,10 @@ def check_mtc(texts, exclusions=(), rev_pattern=None, check_unused=True):
             undeclared.setdefault(whole, []).append((line, col, len(tok) if whole != base.upper() else len(base)))
 
     for st in parse_statements(lines[2]):
+        for line, text in st["segments"]:             # hors commentaires : condition et première zone d'action
+            problems += _double_spaces(text, 2, line, 0)
+        for line, text, col in st["actions"]:
+            problems += _double_spaces(text, 2, line, col)
         if st["segments"]:
             p, operands, info = _scan_condition(st["segments"], types)
             problems += p

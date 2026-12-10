@@ -216,6 +216,7 @@ chk.assoc_flag;Flag associé incorrect : {name}/{flag} (le flag associé de {nam
 chk.no_type;Type de variable indéterminé : {name} (adresse manquante ?);Variable type cannot be determined: {name} (missing address?);Variabeltypen kan inte fastställas: {name} (adress saknas?)
 chk.restrictor;Restricteur invalide pour {name} : {item};Invalid restrictor for {name}: {item};Ogiltig restriktor för {name}: {item}
 chk.restr_empty;Liste de restricteurs vide pour {name};Empty restrictor list for {name};Tom restriktorlista för {name}
+chk.double_space;Double espace dans le code (un seul espace attendu);Double space in the code (a single space is expected);Dubbelt mellanslag i koden (ett mellanslag förväntas)
 chk.step_big;Numéro de séquence ou d'étape trop grand : {name} (maximum 99);Sequence or step number too big: {name} (maximum 99);För stort sekvens- eller stegnummer: {name} (max 99)
 chk.sep_missing;Séparateur « // » introuvable;"Separator ""//"" not found";"Separatorn ""//"" saknas"
 chk.sep_count;Séparateurs « // » : 3 attendus (début, milieu, fin), {count} trouvés;"""//"" separators: 3 expected (start, middle, end), {count} found";"""//""-separatorer: 3 förväntade (början, mitten, slut), {count} hittades"
