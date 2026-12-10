@@ -490,7 +490,9 @@ différent de 3 ;</li>
 chargée ;</li>
 <li><b>condition qui exige deux étapes d'une même séquence</b> : jamais vraie, une seule étape est active à la fois ;</li>
 <li>instruction qui active deux étapes d'une même séquence ;</li>
-<li><b>séquence bloquée</b> : étape sans transition de sortie, et aucun forçage pour relancer la séquence.</li>
+<li><b>séquence bloquée</b> : étape sans transition de sortie, et aucun forçage pour relancer la séquence ;</li>
+<li><b>double espace dans le code</b> (condition, action, nom déclaré) : un seul espace attendu entre deux éléments.
+Les commentaires <code>/</code>, les libellés entre apostrophes et le texte après l'action ne sont pas contrôlés.</li>
 </ul></td></tr>
 <tr><td><b>Informations</b> (ℹ)<br>pistes à examiner</td><td>
 <ul>
@@ -1390,7 +1392,9 @@ addresses may have two names);</li>
 <li><b>timer started but never tested</b>, <code>LT</code> tested although the timer is never loaded;</li>
 <li><b>condition requiring two steps of the same sequence</b>: never true, only one step is active at a time;</li>
 <li>statement activating two steps of the same sequence;</li>
-<li><b>blocked sequence</b>: step without an outgoing transition, and no forcing to restart the sequence.</li>
+<li><b>blocked sequence</b>: step without an outgoing transition, and no forcing to restart the sequence;</li>
+<li><b>double space in the code</b> (condition, action, declared name): a single space is expected between two items.
+<code>/</code> comments, labels between apostrophes and the text after the action are not checked.</li>
 </ul></td></tr>
 <tr><td><b>Information</b> (ℹ)<br>leads to examine</td><td>
 <ul>

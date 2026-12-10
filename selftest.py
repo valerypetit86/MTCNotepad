@@ -714,11 +714,12 @@ def t_grafcet_layout_rules():
     lay5 = mg.layout(mg.extract_grafcets(prog, ["1T\tseq\n"])[1], actions=False)
     if not any(j[5] == "cr" for j in lay5["junction_lines"]) or mg.junction_cuts(lay5) or mg.overlaps(lay5):
         raise AssertionError(f"grafcet : retours réunis {lay5['junction_lines']}")
-    # étape initiale toujours en haut, même sans transition de sortie dans sa séquence (lancée par un forçage)
+    # étape 0 sans transition de sortie, séquence lancée par un forçage d'une autre étape : étape de fin, en bas
+    # (règle 1.15.0, MTC515 3T)
     g0 = mg.extract_grafcets("//\n2T5 & SQ1\t1T1\n1T1 & SQ2\t1T2\n1T2 & SQ3\t1T0\n", ["1T\tseq\n"])[1]
     st0 = {s["n"]: s["y"] for s in mg.layout(g0, actions=False)["steps"]}
-    if st0[0] > min(st0.values()) + 1:
-        raise AssertionError(f"grafcet : étape initiale pas en haut {st0}")
+    if st0[0] < max(st0.values()) - 1:
+        raise AssertionError(f"grafcet : étape 0 de fin pas en bas {st0}")
     # retour coloré seulement entre la divergence qu'il quitte et la convergence où il arrive
     if len(lay["return_spans"]) != len(lay["return_paths"]) or any(
             not (0 <= a < b <= len(p) - 1) for (a, b), p in zip(lay["return_spans"], lay["return_paths"])):
@@ -1130,6 +1131,24 @@ def t_forcing_branch():
         raise AssertionError(f"forçage : jonction au tronc incorrecte {pts}")
 
 
+def t_double_space():
+    """1.15.3 : double espace hors commentaires = avertissement (condition, action, nom déclaré) ; libellés,
+    commentaires « / », texte après l'action et lignes d'espaces ignorés."""
+    import mtc_checker as mc
+    hist = "//\n"
+    decl = "L1\t\t'Libelle  avec  espaces'\nL2\nE1  [1]\t'x'\n  \n//\n"
+    prog = ("/ commentaire  libre\n"
+            "L1 &  L2\tE1\tTexte  apres  l action\n"
+            "L2\tR1=R1 +  1\n"
+            "L1 & \\L2\tE1\n"
+            "//\n")
+    probs = [p for p in mc.check_mtc([hist, decl, prog]) if p["key"] == "chk.double_space"]
+    got = sorted((p["tab"], p["line"], p["col"], p["length"], p["sev"]) for p in probs)
+    want = [(1, 2, 2, 2, "warning"), (2, 1, 4, 2, "warning"), (2, 2, 10, 2, "warning")]
+    if got != want:
+        raise AssertionError(f"double espace : {got}")
+
+
 def t_dos_dirname():
     """1.15.1 : dossier au nom non DOS (« MTC515 - Copie ») vu par les outils en 8.3 (MTC515-C), comme DOSBox."""
     import tempfile
@@ -1326,7 +1345,7 @@ def t_batch_0311():
 
 LOGIC_TESTS = [("imports", t_imports), ("traductions", t_translations), ("lecture/écriture", t_parser_roundtrip),
                ("contrôles", t_checker), ("outils", t_tools), ("grafcets", t_grafcet), ("ouverture par numéro", t_locate), ("association .mtc", t_assoc),
-               ("rechercher/remplacer", t_replace_core), ("rapport de modifications", t_change_report), ("fiche de tests", t_line_map_sheet), ("alignement", t_alignment), ("placement des conditions", t_place_conditions), ("forçage en transition", t_forcing_bar), ("grafcet complet", t_grafcet_coverage), ("lot du 04/11", t_batch_0411), ("1.14.0 : MTC90, séries, EPROM", t_batch_1140), ("1.14.2 : historique des compilations", t_compile_history), ("1.15.0 : compilation d'une archive", t_archive_compile), ("1.15.0 : étape 0 de fin", t_step0_end), ("MTC90 : 24 sorties SIO", t_mtc90_sio24), ("1.15.1 : dossier au nom non DOS", t_dos_dirname), ("1.15.2 : forçage en branche", t_forcing_branch),
+               ("rechercher/remplacer", t_replace_core), ("rapport de modifications", t_change_report), ("fiche de tests", t_line_map_sheet), ("alignement", t_alignment), ("placement des conditions", t_place_conditions), ("forçage en transition", t_forcing_bar), ("grafcet complet", t_grafcet_coverage), ("lot du 04/11", t_batch_0411), ("1.14.0 : MTC90, séries, EPROM", t_batch_1140), ("1.14.2 : historique des compilations", t_compile_history), ("1.15.0 : compilation d'une archive", t_archive_compile), ("1.15.0 : étape 0 de fin", t_step0_end), ("MTC90 : 24 sorties SIO", t_mtc90_sio24), ("1.15.1 : dossier au nom non DOS", t_dos_dirname), ("1.15.2 : forçage en branche", t_forcing_branch), ("1.15.3 : double espace", t_double_space),
                ("aide", t_help), ("envoi vers V30_root", t_v30_send), ("dossier utilisateur", t_user_dir_recovery), ("compilation sans DOSBox", t_compile), ("éditeur PL/M (.P86)", t_p86),
                ("fichiers du projet", t_project_files), ("menu de l'exec", t_exec_menu), ("menus de l'exec (MTC358)", t_exec_menus_358), ("équations (recherche)", t_equations), ("opérateurs et flags", t_spaced_and_flags), ("bloc-notes", t_notes), ("R255 automatique", t_next_revision), ("grafcet : divergences", t_grafcet_divergence), ("grafcet : conditions lisibles", t_grafcet_receptivity), ("grafcet : alignement, transitions, coudes", t_grafcet_layout_rules), ("contrôles de logique", t_logic_checks), ("lot du 02/11", t_batch_0211), ("injection MTC90", t_inject), ("compilation ratée : .HEX remis", t_compile_restore), ("EPROM (barre d'état)", t_eprom), ("lot du 03/11", t_batch_0311),
                ("fichiers du dossier tests", t_user_files)]

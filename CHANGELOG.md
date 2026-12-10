@@ -1,3 +1,11 @@
+## 1.15.3 - 2026-12-10
+
+### Vérification
+- Double espace dans le code (condition, action, nom déclaré) : avertissement, un seul espace attendu entre deux éléments. Les commentaires `/`, les libellés entre apostrophes, le texte après l'action et les lignes d'espaces ne sont pas contrôlés. `mco` accepte ces doubles espaces (MTC515 compile sans erreur).
+
+### Tests
+- Test « étape initiale en haut » mis à jour : depuis la 1.15.0, une étape 0 sans transition de sortie, dans une séquence lancée par un forçage, est une étape de fin placée en bas.
+
 ## 1.15.2 - 2026-12-10
 
 ### Grafcets
