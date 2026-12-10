@@ -738,7 +738,8 @@ normale est au centre, les retours (en bleu) à l'extérieur.</li>
 <li><b>Renvois</b> (coché par défaut) : les retours longs sont remplacés par « ↑ 3T0 » / « ↓ 3T2 ». Les retours courts
 (1 ou 2 étapes) restent tracés.</li>
 <li><b>Forçage</b> (étape activée sans étape source) : <code>↯ Forçage</code> au-dessus de l'étape, une barre violette,
-et à côté les conditions de chaque forçage, une par ligne.</li>
+et à côté les conditions de chaque forçage, une par ligne. Si une transition arrive déjà par le haut sur l'étape, le forçage
+est une branche à part, à gauche, réunie au trait juste au-dessus de l'étape (convergence en OU).</li>
 </ul>
 <h3>5) Repérer les anomalies</h3>
 <table border="1" cellspacing="0" cellpadding="4" width="100%">
@@ -1625,7 +1626,8 @@ centre, returns (in blue) on the outside.</li>
 <li><b>Jump labels</b> (ticked by default): long returns are replaced by “↑ 3T0” / “↓ 3T2”. Short returns (1 or 2 steps)
 stay drawn.</li>
 <li><b>Forcing</b> (step activated without a source step): <code>↯ Forcing</code> above the step, a purple bar, and next
-to it the conditions of each forcing, one per line.</li>
+to it the conditions of each forcing, one per line. If a transition already reaches the step from above, the forcing is a
+separate branch, on the left, joining the line just above the step (OR convergence).</li>
 </ul>
 <h3>5) Spotting anomalies</h3>
 <table border="1" cellspacing="0" cellpadding="4" width="100%">

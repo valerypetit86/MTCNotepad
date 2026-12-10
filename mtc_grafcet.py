@@ -278,6 +278,8 @@ RENVOI_STEP = 40     # écart entre l'étape et la branche d'un renvoi (étape �
 SHORT_RENVOI = 2     # option « Renvois » : un retour de 1 ou 2 rangs reste tracé
 SHORT_SPAN = 3       # retour court : couloir tout proche
 ARROW_CLEAR = 10     # les retours arrivent au-dessus de la pointe de flèche, puis descendent
+FORCE_DX = 34        # forçage d'une étape déjà atteinte par le haut : branche décalée à gauche du tronc
+FORCE_JOIN = 8       # hauteur de la jonction de cette branche au-dessus de l'étape
 ARRIVE = 14          # réserve au-dessus d'une étape : l'arrivée horizontale la plus basse finit 22 px au-dessus
 ACT_GAP = 14         # distance entre l'étape et le rectangle des actions
 ACT_LINE = 18        # hauteur d'une action
@@ -1572,15 +1574,18 @@ def _layout(g, renvois, actions, conditions, oneline, fixes):
                 e = edges[b["k"]]
                 rets.append((step_name(g.seq, b["u"][1]),
                              _merge_blocks(g, e.get("blks", [e["blk"]]))["recept"]))
-        xw = x[nd]
         top = ytop[rank[nd]]
         ys = top - bi_w[rank[nd]] - 8 - (frc_h[nd] - 6)
+        # étape déjà atteinte par une transition venant du dessus (étape 0 de fin) : le forçage est une branche à
+        # part, à gauche, réunie au tronc juste au-dessus de l'étape (convergence en OU), et non posé sur le trait
+        side = bool(lst) and bool(I[nd])
+        xw = x[nd] - FORCE_DX if side else x[nd]
         text = []
         if lst:
             text.append("↯")                    # « ↯ Forçage » : libellé traduit par la vue
             yb = ys + 18
             bars.append({"bar": (xw - 9, yb, xw + 9, yb), "double": [], "recept": " | ".join(f["recept"] for f in lst),
-                         "line": lst[0]["line"], "tags": [], "tag_pos": (xw + 12, yb - 6), "tag_left": False,
+                         "line": lst[0]["line"], "tags": [], "tag_pos": (xw + 12, yb - 6), "tag_left": side,
                          "src": "", "dst": step_name(g.seq, nd[1]), "forced": True, "parts": frc_parts[nd]})
         if rets:
             srcs = ", ".join(r[0] for r in rets)
@@ -1588,7 +1593,9 @@ def _layout(g, renvois, actions, conditions, oneline, fixes):
         notes.append({"dst": nd[1], "text": "  ".join(text),
                       "forced": " | ".join(f["recept"] for f in lst), "returns": rets,
                       "line": lst[0]["line"] if lst else g.steps[nd[1]]["line"],
-                      "x": xw + 6, "y": ys + 4, "points": [(xw, ys), (xw, top)]})
+                      "x": xw - 6 if side else xw + 6, "y": ys + 4, "left": side,
+                      "points": [(xw, ys), (xw, top - FORCE_JOIN), (x[nd], top - FORCE_JOIN), (x[nd], top)] if side
+                      else [(xw, ys), (xw, top)]})
         arrows.add((xw, top))
 
     # étapes

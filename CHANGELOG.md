@@ -1,5 +1,8 @@
 ## 1.15.1 - 2026-12-10
 
+### Grafcets
+- Forçage d'une étape déjà atteinte par une transition venant du dessus (étape 0 de fin, 3T0 de MTC515) : le forçage est dessiné comme une branche à part, à gauche, réunie au tronc juste au-dessus de l'étape (convergence en OU). Auparavant, sa barre était posée sur le trait de la transition précédente.
+
 ### Compilation
 - Dossier du programme au nom trop long ou avec espaces (`MTC515 - Copie`) : les outils DOS le voient sous son nom 8.3 (`MTC515-C`), comme dans DOSBox. Auparavant, `oh86` s'arrêtait sur « Exception: 0026H Illegal Access » et aucun `.HEX` n'était produit.
 
