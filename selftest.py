@@ -1126,6 +1126,9 @@ def t_forcing_branch():
     xf, xt = (fb["bar"][0] + fb["bar"][2]) / 2, (tb["bar"][0] + tb["bar"][2]) / 2
     if not xf < xt - 20 or not note.get("left") or not fb.get("tag_left") or fb["bar"][1] != tb["bar"][1]:
         raise AssertionError(f"forçage : branche à gauche attendue {fb['bar']} {tb['bar']}")
+    if any(abs(ax - xf) < 1 for ax, _ay in lay["arrows"]) or not any(abs(ax - xt) < 1 and abs(ay - st["y"]) < 1
+                                                                       for ax, ay in lay["arrows"]):
+        raise AssertionError(f"forçage : flèche seulement sur le tronc attendue {lay['arrows']}")
     pts = note["points"]
     if len(pts) != 4 or abs(pts[-1][0] - xt) > 0.5 or not pts[1][1] < st["y"] or pts[-1][1] != st["y"]:
         raise AssertionError(f"forçage : jonction au tronc incorrecte {pts}")
