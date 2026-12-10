@@ -24,8 +24,9 @@ LIMITS = {
 }
 LIMITS["90"] = dict(LIMITS["86"])
 
-# MTC90 : carte de base (entrées carte 1, sorties carte 0 : index 0-23) et carte SIO (entrées 7 : 0-23, sorties 6 : 0-15)
-MTC90_IO = {("1", "BI"): 23, ("0", "BO"): 23, ("7", "BI"): 23, ("6", "BO"): 15}
+# MTC90 : jusqu'à 24 E/S par carte (index 0-23) : carte de base (entrées carte 1, sorties carte 0) et carte SIO
+# (entrées carte 7, sorties carte 6). Le manuel annonce 16 sorties SIO, mais des machines en déclarent 24 (MTC515).
+MTC90_IO = {("1", "BI"): 23, ("0", "BO"): 23, ("7", "BI"): 23, ("6", "BO"): 23}
 
 RE_STEP = re.compile(r'(?<![A-Za-z0-9_$])(\d+)[Tt](\d+)(?![A-Za-z0-9_$])')
 RE_ADDR = re.compile(r'^(\d+)/([A-Za-z]+)/(\d+)')
@@ -233,7 +234,7 @@ def wiring(series, addr):
             return tr("wire.x", x=f"X{1 + grp}", pin=pin)
         if (board, kind) == ("0", "BO") and idx <= 23:
             return tr("wire.x", x=f"X{5 + grp}", pin=pin)
-        if (board, kind) in (("7", "BI"), ("6", "BO")):
+        if (board, kind) in (("7", "BI"), ("6", "BO")) and idx <= MTC90_IO[(board, kind)]:
             return tr("wire.sio_in" if kind == "BI" else "wire.sio_out", grp=grp + 1, pin=pin)
         return ""
     if kind == "BI":

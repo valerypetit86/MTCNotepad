@@ -1097,7 +1097,7 @@ def t_batch_0411():
 
 
 def t_step0_end():
-    """1.14.3 : étape 0 sans transition de sortie, séquence lancée par forçage : étape de fin, dessinée en bas."""
+    """1.15.0 : étape 0 sans transition de sortie, séquence lancée par forçage : étape de fin, dessinée en bas."""
     import mtc_grafcet as mg
     prog = ("//\nL0 & SB1\t1T1\n1T1 & SQ1\t1T2\n1T2 & SQ2\t1T0\n"
             "2T0 & SB2\t2T1\n2T1 & SQ4\t2T0\n//\n")
@@ -1111,8 +1111,19 @@ def t_step0_end():
             raise AssertionError(f"séquence {seq} : étape 0 mal placée {sorted(ys, key=ys.get)}")
 
 
+def t_mtc90_sio24():
+    """MTC90 : 24 E/S par carte, sorties SIO (carte 6) de 0 à 23 (MTC515 en déclare 24)."""
+    import mtc_series as ms
+    decls = [(0, "BO623", "6/BO/23", 1), (1, "BO624", "6/BO/24", 1), (2, "BI723", "7/BI/23", 1)]
+    keys = [p["args"].get("addr") for p in ms._mtc90_io(decls)]
+    if keys != ["6/BO/24"]:
+        raise AssertionError(f"MTC90 SIO : erreurs {keys} au lieu de ['6/BO/24']")
+    if not ms.wiring("90", "6/BO/23") or ms.wiring("90", "6/BO/24"):
+        raise AssertionError("MTC90 SIO : raccordement de 6/BO/23 ou 6/BO/24 incorrect")
+
+
 def t_archive_compile():
-    """1.14.3 : archive MTC515_020926.000.MTC : compilation standard par défaut, nom DOS provisoire, .HEX à son nom."""
+    """1.15.0 : archive MTC515_020926.000.MTC : compilation standard par défaut, nom DOS provisoire, .HEX à son nom."""
     import tempfile
     import mtc_compile as mc
     if not mc.is_dos_name("MTC515.MTC") or mc.is_dos_name("MTC515_020926.000.MTC"):
@@ -1275,7 +1286,7 @@ def t_batch_0311():
 
 LOGIC_TESTS = [("imports", t_imports), ("traductions", t_translations), ("lecture/écriture", t_parser_roundtrip),
                ("contrôles", t_checker), ("outils", t_tools), ("grafcets", t_grafcet), ("ouverture par numéro", t_locate), ("association .mtc", t_assoc),
-               ("rechercher/remplacer", t_replace_core), ("rapport de modifications", t_change_report), ("fiche de tests", t_line_map_sheet), ("alignement", t_alignment), ("placement des conditions", t_place_conditions), ("forçage en transition", t_forcing_bar), ("grafcet complet", t_grafcet_coverage), ("lot du 04/11", t_batch_0411), ("1.14.0 : MTC90, séries, EPROM", t_batch_1140), ("1.14.2 : historique des compilations", t_compile_history), ("1.14.3 : compilation d'une archive", t_archive_compile), ("1.14.3 : étape 0 de fin", t_step0_end),
+               ("rechercher/remplacer", t_replace_core), ("rapport de modifications", t_change_report), ("fiche de tests", t_line_map_sheet), ("alignement", t_alignment), ("placement des conditions", t_place_conditions), ("forçage en transition", t_forcing_bar), ("grafcet complet", t_grafcet_coverage), ("lot du 04/11", t_batch_0411), ("1.14.0 : MTC90, séries, EPROM", t_batch_1140), ("1.14.2 : historique des compilations", t_compile_history), ("1.15.0 : compilation d'une archive", t_archive_compile), ("1.15.0 : étape 0 de fin", t_step0_end), ("MTC90 : 24 sorties SIO", t_mtc90_sio24),
                ("aide", t_help), ("envoi vers V30_root", t_v30_send), ("dossier utilisateur", t_user_dir_recovery), ("compilation sans DOSBox", t_compile), ("éditeur PL/M (.P86)", t_p86),
                ("fichiers du projet", t_project_files), ("menu de l'exec", t_exec_menu), ("menus de l'exec (MTC358)", t_exec_menus_358), ("équations (recherche)", t_equations), ("opérateurs et flags", t_spaced_and_flags), ("bloc-notes", t_notes), ("R255 automatique", t_next_revision), ("grafcet : divergences", t_grafcet_divergence), ("grafcet : conditions lisibles", t_grafcet_receptivity), ("grafcet : alignement, transitions, coudes", t_grafcet_layout_rules), ("contrôles de logique", t_logic_checks), ("lot du 02/11", t_batch_0211), ("injection MTC90", t_inject), ("compilation ratée : .HEX remis", t_compile_restore), ("EPROM (barre d'état)", t_eprom), ("lot du 03/11", t_batch_0311),
                ("fichiers du dossier tests", t_user_files)]

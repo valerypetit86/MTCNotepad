@@ -365,7 +365,7 @@ def _classify(g, nodes, edges):
         succ[n].sort(key=lambda x: (x[0][0] != "s", x[0][1], x[1]))
     # Étape 0 : étape de départ (en haut) seulement si une transition en sort. Sinon (séquence lancée par un
     # forçage, qui revient à 0 à la fin : sous-programme, cycle unique…), l'étape 0 est une étape de fin et se place
-    # où le déroulement la mène, en général en bas (1.14.3).
+    # où le déroulement la mène, en général en bas (1.15.0).
     zero_start = initial_zero_on_top(g)
     roots = []
     if zero_start:

@@ -32,7 +32,7 @@ class DiffMixin:
         else:
             self.hide_compare_hint()
 
-    # --- bulles « Glisser ici un projet pour ouvrir / comparer » (1.14.3) ------------------------------------------
+    # --- bulles « Glisser ici un projet pour ouvrir / comparer » (1.15.0) ------------------------------------------
     COMPARE_HINT_MS = 1500
 
     def _make_hint(self, key):

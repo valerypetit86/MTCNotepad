@@ -412,7 +412,7 @@ compilateur (aucune déclaration à faire).</li>
 <li>MTC86 : cartes BI numérotées 32 à 40 (index 0 à 31) ;</li>
 <li>MTC88 : PIO de 0 à 31 (index 0 à 15) ;</li>
 <li>MTC90 : entrées carte 1, sorties carte 0 (index 0 à 23) ; extension SIO : entrées carte 7 (0 à 23), sorties carte 6
-(0 à 15) — voir <a href="#mtc90-wiring">Raccordements MTC90</a>.</li>
+(0 à 23) — voir <a href="#mtc90-wiring">Raccordements MTC90</a>.</li>
 </ul>
 <p>Deux variables à la <b>même adresse</b> sont une erreur (sauf adresses NM).</p>
 <h3>2) Noms multiples et déclarations sans adresse</h3>
@@ -989,7 +989,7 @@ case</b>.</p>
 <li>MTC86: BI boards numbered 32 to 40 (index 0 to 31);</li>
 <li>MTC88: PIO 0 to 31 (index 0 to 15);</li>
 <li>MTC90: inputs on board 1, outputs on board 0 (index 0 to 23); SIO extension: inputs on board 7 (0 to 23), outputs on
-board 6 (0 to 15) — see <a href="#mtc90-wiring">MTC90 wiring</a>.</li>
+board 6 (0 to 23) — see <a href="#mtc90-wiring">MTC90 wiring</a>.</li>
 </ul>
 <p>Two variables at the <b>same address</b> are an error (except NM addresses).</p>
 <h3>2) Multiple names and declarations without address</h3>

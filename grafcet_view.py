@@ -1185,7 +1185,7 @@ class GrafcetDialog(QDialog):
         if info.get("copy"):
             todo[menu.addAction(tr("ctx.copy_text"))] = lambda: QApplication.clipboard().setText(info["copy"])
         if info.get("step") and hasattr(parent, "set_step_comment"):
-            # 1.14.3 : commentaire d'étape (ligne « / 3T20 : texte » du programme), en mode Édition seulement
+            # 1.15.0 : commentaire d'étape (ligne « / 3T20 : texte » du programme), en mode Édition seulement
             menu.addSeparator()
             act = menu.addAction(tr("graf.comment_edit" if info.get("comment") else "graf.comment_add"))
             editable = bool(getattr(parent, "is_edit_mode", False))

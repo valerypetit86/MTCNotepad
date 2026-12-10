@@ -457,7 +457,7 @@ class ToolsMixin:
         editor.setFocus()
 
     def set_step_comment(self, seq, n, text, comment_line=None, step_line=None):
-        """Commentaire d'étape depuis le grafcet (1.14.3) : ligne « / 3T20 : texte » du programme. Remplace la ligne
+        """Commentaire d'étape depuis le grafcet (1.15.0) : ligne « / 3T20 : texte » du programme. Remplace la ligne
         existante (supprimée si le texte est vide) ; sinon l'insère juste avant la première instruction dont la
         condition cite l'étape (à défaut, avant la ligne de l'étape : `step_line`). En mode Édition seulement ; annulable par Ctrl+Z. Retourne True si le programme change."""
         if not self.is_edit_mode or len(self.editors_top) < 3:
