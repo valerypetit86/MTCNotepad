@@ -39,6 +39,7 @@ hiddenimports = ["unicorn", "unicorn.x86_const", "ui_compile", "compile_dialog",
 # unicorn 2.1+ importe ses architectures à la demande (importlib) : PyInstaller ne les voit pas
 hiddenimports += ["mtc_series", "mtc_menus", "help_mtc90", "help_mtc8086"]     # 1.13.0 / 1.14.0
 hiddenimports += ["compile_history"]                                           # 1.14.2
+hiddenimports += ["mtc_gme"]                                                   # 1.17.0
 hiddenimports += collect_submodules("unicorn")
 
 icon_file = os.path.join(SPECPATH, "icon.ico")

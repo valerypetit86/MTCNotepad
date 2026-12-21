@@ -608,7 +608,57 @@ def parse_statements(lines):
 
 
 # ----------------------------------------------------------------------
-def check_mtc(texts, exclusions=(), rev_pattern=None, check_unused=True):
+def _gme_functions():
+    import mtc_gme
+    return mtc_gme.FUNCTIONS
+
+
+# Programme de GME (1.17.0) : routine USER appelée sans préfixe, « NOM(entrées ; sorties) » ou « NOM(a, b, c) »
+RE_ADDR_GME = re.compile(r'^\d+/[A-Za-z]+/\d+$')       # GME : 2/MP/16, 4/CUSEQ/00
+RE_BARE_CALL = re.compile(r'^([A-Za-z_$][A-Za-z0-9_$]*)\s*\((.*)\)\s*$')
+
+
+def _bare_call_args(args_text, decl):
+    """Arguments d'un appel GME : sans « ; », le compilateur accepte la virgule entre entrées et sorties
+    (MGIL7.MTC : ASSIGNMEASJOB('Jeu', 0, L50)). Retourne le texte à vérifier, avec « ; » si besoin."""
+    if args_text is None or ";" in args_text or not decl["out"]:
+        return args_text
+    parts = _split_top(args_text, ",")
+    if len(parts) == len(decl["in"]) + len(decl["out"]):
+        cut = len(decl["in"])
+        return ",".join(parts[:cut]) + ";" + ",".join(parts[cut:])
+    return args_text
+
+
+def _include_declarations(text, declared, routines, types):
+    """Déclarations d'un fichier $include (GME) : noms, routines USER et types, sans contrôle de leurs lignes
+    (le fichier n'est pas ouvert dans l'éditeur)."""
+    for line in LINE_SPLIT.split(text):
+        if not line.strip() or line[0] in " \t./$":
+            continue
+        mu = RE_USER_DECL.match(line.split("\t")[0])
+        if mu:
+            ins, outs = _args(mu.group(3))
+            ins, outs = [x.upper() for x in ins], [x.upper() for x in outs]
+            routines.setdefault(mu.group(2).upper(), {"ret": (mu.group(1) or "").upper(), "in": ins, "out": outs,
+                                                      "sig": _sig(ins, outs), "line": -1})
+            continue
+        names = declared_names(line.split(None, 1)[0])
+        ups = [x.upper() for x in names]
+        declared.update(ups)
+        for text_f, _col in _fields(line)[1:3]:
+            if RE_ADDR_GME.match(text_f):
+                for nm in ups:
+                    types.setdefault(nm, text_f.split("/")[1].upper())
+                break
+
+
+def check_mtc(texts, exclusions=(), rev_pattern=None, check_unused=True, gme=False, include_texts=(),
+              decl_only=False):
+    """gme : programme de GME (mtc_gme) ; include_texts : [(nom, texte ou None)] des fichiers $include ;
+    decl_only : fichier de déclarations d'un GME (appelé par $include) ouvert seul : ni séparateurs, ni R255, ni
+    variables inutilisées (elles le sont dans le programme)."""
+    re_addr = RE_ADDR_GME if gme else RE_ADDR
     lines = [LINE_SPLIT.split(t) for t in texts]
     patterns = {str(w).strip().upper() for w in exclusions if str(w).strip()} | BUILTIN_NAMES
 
@@ -619,8 +669,14 @@ def check_mtc(texts, exclusions=(), rev_pattern=None, check_unused=True):
     problems = []
 
     # --- Séparateurs « // » : début, entre déclarations et programme, fin ---
-    seps = sum(1 for t in range(3) for l in lines[t] if RE_SEPARATOR.match(l))
-    if seps == 0:
+    if gme:
+        import mtc_gme
+        seps = sum(1 for t in range(3) for l in lines[t] if mtc_gme.is_separator(l))
+    else:
+        seps = sum(1 for t in range(3) for l in lines[t] if RE_SEPARATOR.match(l))
+    if decl_only:
+        pass
+    elif seps == 0:
         problems.append(_problem("error", 0, 0, 0, 0, "chk.sep_missing"))
     elif seps != 3:
         problems.append(_problem("warning", 0, 0, 0, 0, "chk.sep_count", count=seps))
@@ -631,10 +687,21 @@ def check_mtc(texts, exclusions=(), rev_pattern=None, check_unused=True):
     routines = {}                     # NOM -> {ret, in, out, sig, line} (déclarations USER:)
     types = {}                        # NOM -> type de carte (BI, BO, NM...)
     records = []                      # déclarations retenues (pour adresses et variables inutilisées)
+    if gme:                           # déclarations des fichiers $include (GME)
+        for _name, inc_text in include_texts:
+            if inc_text is not None:
+                _include_declarations(inc_text, declared, routines, types)
+    missing = {name.upper() for name, inc_text in include_texts if inc_text is None}
     for tab in (1, 0):
         for n, line in enumerate(lines[tab]):
             if not line.strip() or line[0] in " \t./":
                 continue              # vide, suite de description (indentée), directive « . » ou commentaire « / »
+            if gme and line[0] == "$":    # directive du compilateur GME : « $include NOM.DEC »
+                mi = re.match(r'\$include[ \t]+(\S+)', line, re.IGNORECASE)
+                if mi and mi.group(1).upper() in missing:
+                    problems.append(_problem("warning", tab, n, mi.start(1), len(mi.group(1)),
+                                             "chk.gme_include_missing", name=mi.group(1)))
+                continue
             problems += _double_spaces(line.split("\t")[0], tab, n, 0)
             mu = RE_USER_DECL.match(line.split("\t")[0])
             if mu:                                    # USER:[N=]Nom(entrées ; sorties)
@@ -671,7 +738,7 @@ def check_mtc(texts, exclusions=(), rev_pattern=None, check_unused=True):
             fields = _fields(line)
             addr = col_addr = None
             for text, col in fields[1:3]:
-                if RE_ADDR.match(text):
+                if re_addr.match(text):
                     addr, col_addr = text, col
                     break
             if addr:
@@ -684,7 +751,13 @@ def check_mtc(texts, exclusions=(), rev_pattern=None, check_unused=True):
 
             # restricteurs
             for m in re.finditer(r"\[([^\]]*)\]", raw_token):
-                problems += _check_restrictors(m.group(1), names[0], tab, n, col_tok + m.start(), len(m.group(0)))
+                content = m.group(1)
+                if gme:                   # réglages propres au GME : [baud=9600], [par=0] (liaison série)
+                    content = ",".join(x for x in content.split(",") if not (
+                        re.fullmatch(r"\s*[A-Za-z]+\s*=\s*\d+\s*", x) and x.split("=")[0].strip().upper() not in RESTR_VALUES))
+                    if not content.strip():
+                        continue
+                problems += _check_restrictors(content, names[0], tab, n, col_tok + m.start(), len(m.group(0)))
             # flag associé : DT1/LT1, R100/LR100, DP1/LP1...
             if token.count("/") == 1:
                 a, b = token.lstrip("/").split("/")
@@ -777,9 +850,23 @@ def check_mtc(texts, exclusions=(), rev_pattern=None, check_unused=True):
             problems.append(_problem("warning", 2, st["orphan"], 0, 0, "chk.action_orphan"))
 
         for line, field, off in st["actions"]:
+            bare = RE_BARE_CALL.match(field.strip()) if gme else None
+            if bare and bare.group(1).upper() in routines:        # GME : routine USER appelée sans préfixe
+                decl = routines[bare.group(1).upper()]
+                col_name = off + (len(field) - len(field.lstrip()))
+                args_text = _bare_call_args(bare.group(2), decl)
+                if not is_excluded(bare.group(1)):
+                    problems += _check_call((bare.group(1), args_text, "USER", line, col_name), routines)
+                start = field.index("(")
+                masked = RE_QUOTED.sub(lambda q: " " * len(q.group(0)), field[start:])   # libellés 'MJobA'
+                for m in re.finditer(r'(?<![A-Za-z0-9_$])[A-Za-z_$][A-Za-z0-9_$]*[0-9][A-Za-z0-9_$]*', masked):
+                    note_name(m.group(0), line, off + start + m.start())
+                continue
             p, names, step_on, step_off, calls = _scan_action(field, line, off)
             problems += p
             for call in calls:
+                if gme and call[2] == "func" and call[0].upper() in _gme_functions():
+                    continue                                      # ABS, SIN : fonctions du compilateur GME
                 if not is_excluded(call[0]):                      # routine fournie par le système : exclue par l'utilisateur
                     problems += _check_call(call, routines)
             for name, nline, ncol in names:
@@ -810,7 +897,7 @@ def check_mtc(texts, exclusions=(), rev_pattern=None, check_unused=True):
             problems.append(_problem("warning", 2, line, col, length, "chk.step_never", name=base))
 
     # --- Variables déclarées mais jamais utilisées (information) ---
-    if check_unused:
+    if check_unused and not decl_only:
         commented = set()             # mots des lignes de commentaire du programme (code mis en commentaire)
         for line in lines[2]:
             if line.lstrip().startswith("/"):
@@ -829,7 +916,9 @@ def check_mtc(texts, exclusions=(), rev_pattern=None, check_unused=True):
 
     # --- R255 ---
     rev_text, val = extract_r255_revision("\n".join(texts))
-    if rev_text == "N/A":
+    if decl_only:
+        pass
+    elif rev_text == "N/A":
         problems.append(_problem("warning", 0, 0, 0, 0, "chk.no_r255"))
     elif rev_pattern is not None and rev_pattern.fullmatch(val) is None:
         tab, n, col, length = 0, 0, 0, 0

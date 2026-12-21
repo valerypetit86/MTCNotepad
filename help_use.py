@@ -525,6 +525,39 @@ cartes… ; étape au-delà de 99 (erreur) ;</li>
 </ul>
 <p>Le sens de chaque message est expliqué dans <a href="#mtc-diag">Messages de la vérification</a>.</p>
 """),
+    ("gme", "Programmes de GME", r"""
+<p>Les <b>GME</b> (GME II « GME2 » et GME II+ « GME2+ ») sont programmés dans le langage MTC. MTC Notepad ouvre,
+modifie et vérifie leurs programmes comme ceux des MTC80, MTC86 et MTC90.</p>
+<h3>1) Comment MTC Notepad reconnaît un programme de GME</h3>
+<ul>
+<li>Le fichier est rangé dans un dossier dont le nom commence par <b>GME</b> (<code>D:\GME2</code>,
+<code>…\GME2+\GME021\…</code>),</li>
+<li>ou le commentaire d'en-tête du programme cite <b>GME</b> (<code>/GME2+ Programme MTC…</code>) et le programme
+déclare des entrées / sorties <code>GIO</code> ou des variables de mesure <code>MP</code> (<code>0/GIO/01</code>,
+<code>2/MP/16</code>), ou contient une ligne <code>$include</code>.</li>
+</ul>
+<p>Un programme rangé dans un dossier <code>mtc80</code>, <code>mtc86</code> ou <code>mtc90</code> n'est jamais pris
+pour un GME.</p>
+<h3>2) Ce qui change</h3>
+<ul>
+<li><b>Séparateurs</b> : <code>//</code> peut être suivi d'un commentaire (<code>//&nbsp;&nbsp;&nbsp;/ PROGRAM
+BEGINNING</code>) ; les trois onglets sont remplis correctement.</li>
+<li><b>Fichier de déclarations</b> : la ligne <code>$include GME021B.DEC</code> appelle un second fichier, cherché dans
+le dossier du programme. Ses variables et ses routines sont connues de la vérification. S'il est introuvable, la ligne
+<code>$include</code> est soulignée.</li>
+<li>Ce fichier (<code>.DEC</code>, <code>.FRA</code>…) s'ouvre aussi seul pour être modifié (filtre « Tous les
+fichiers ») ; il est alors vérifié comme une liste de déclarations, sans séparateurs ni R255.</li>
+<li><b>Routines</b> : une routine déclarée par <code>USER:ASSIGNMEASJOB(S,N;L)</code> s'appelle sans le préfixe :
+<code>ASSIGNMEASJOB('MJobA',0;L45)</code>. Le nombre et le type des arguments sont contrôlés ; la virgule est acceptée à
+la place du point-virgule, comme le fait le compilateur du GME.</li>
+<li><b>Calculs</b> : les fonctions <code>ABS</code> et <code>SIN</code> sont reconnues.</li>
+</ul>
+<h3>3) Compilation</h3>
+<p>Un programme de GME est compilé <b>sur la machine</b> : menu 4.4 Contrôle MTC, F6 Compiler, F7 Charger, F8 Départ
+MTC. MTC Notepad ne le compile pas : le menu Outils ne propose pas « Compiler… ».</p>
+<p>Les fichiers de réglage de la machine et des produits (<code>MACHINES\M0000000.SET</code>,
+<code>PRODUCTS\…\P0000000.SET</code>) ne sont pas lus par MTC Notepad.</p>
+"""),
     ("mnemonics", "Table des mnémoniques", r"""
 <p><b>Affichage &gt; Table des mnémoniques</b> (Ctrl+Maj+M, bouton <b>Mnémo.</b>) : toutes les variables déclarées,
 <b>triées par adresse</b> (32/BI/09, 136/BO/30…), puis les variables sans adresse (R, L, E, séquences…) par nom.</p>
@@ -1449,6 +1482,39 @@ routine call…) — see <a href="#mtc8086-diff">MTC80 and MTC86: differences</a
 ignores R200, R201…</li>
 </ul>
 <p>The meaning of each message is explained in <a href="#mtc-diag">Code check messages</a>.</p>
+"""),
+    ("gme", "GME programs", r"""
+<p><b>GME</b> systems (GME II "GME2" and GME II+ "GME2+") are programmed in the MTC language. MTC Notepad opens, edits
+and checks their programs like those of MTC80, MTC86 and MTC90.</p>
+<h3>1) How MTC Notepad recognises a GME program</h3>
+<ul>
+<li>The file is stored in a folder whose name starts with <b>GME</b> (<code>D:\GME2</code>,
+<code>…\GME2+\GME021\…</code>),</li>
+<li>or the program's header comment mentions <b>GME</b> (<code>/GME2+ Programme MTC…</code>) and the program declares
+<code>GIO</code> inputs / outputs or <code>MP</code> measurement variables (<code>0/GIO/01</code>,
+<code>2/MP/16</code>), or contains an <code>$include</code> line.</li>
+</ul>
+<p>A program stored in an <code>mtc80</code>, <code>mtc86</code> or <code>mtc90</code> folder is never taken for a
+GME.</p>
+<h3>2) What changes</h3>
+<ul>
+<li><b>Separators</b>: <code>//</code> may be followed by a comment (<code>//&nbsp;&nbsp;&nbsp;/ PROGRAM
+BEGINNING</code>); the three tabs are filled correctly.</li>
+<li><b>Declaration file</b>: the line <code>$include GME021B.DEC</code> calls a second file, looked for in the program
+folder. Its variables and routines are known to the check. If it cannot be found, the <code>$include</code> line is
+underlined.</li>
+<li>That file (<code>.DEC</code>, <code>.FRA</code>…) can also be opened on its own to be edited ("All files" filter);
+it is then checked as a list of declarations, without separators or R255.</li>
+<li><b>Routines</b>: a routine declared with <code>USER:ASSIGNMEASJOB(S,N;L)</code> is called without the prefix:
+<code>ASSIGNMEASJOB('MJobA',0;L45)</code>. The number and type of the arguments are checked; a comma is accepted in place
+of the semicolon, as the GME compiler does.</li>
+<li><b>Calculations</b>: the functions <code>ABS</code> and <code>SIN</code> are recognised.</li>
+</ul>
+<h3>3) Compilation</h3>
+<p>A GME program is compiled <b>on the machine</b>: menu 4.4 MTC control, F6 Compile, F7 Load, F8 Start MTC. MTC
+Notepad does not compile it: the Tools menu does not offer "Compile…".</p>
+<p>The machine and product setting files (<code>MACHINES\M0000000.SET</code>,
+<code>PRODUCTS\…\P0000000.SET</code>) are not read by MTC Notepad.</p>
 """),
     ("mnemonics", "Mnemonics table", r"""
 <p><b>View &gt; Mnemonics table</b> (Ctrl+Shift+M, <b>Mnemonics</b> button): all declared variables, <b>sorted by

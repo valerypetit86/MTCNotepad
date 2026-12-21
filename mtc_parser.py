@@ -3,6 +3,7 @@ import re
 import codecs
 
 from translations import tr
+import mtc_gme
 
 # Ligne ne contenant que "//" (suivie éventuellement d'espaces / tabulations)
 RE_SEPARATOR = re.compile(r'^//[ \t]*\r?$', re.MULTILINE)
@@ -94,7 +95,7 @@ def decode_content(raw, forced=None):
     return best[1], best[2]
 
 
-def split_sections(content):
+def split_sections(content, gme=False):
     """
     Découpe le contenu SANS PERTE en trois sections consécutives :
       - historique    : du début (premier '//') jusqu'à la balise DECLARATIONS
@@ -103,8 +104,13 @@ def split_sections(content):
                         second '//' (vide si la balise est absente)
       - programme     : à partir du second '//'
     history + declarations + programme == content
+    gme : programme de GME, dont les séparateurs peuvent être suivis d'un commentaire
+    (« //<TAB><TAB><TAB> / PROGRAM BEGINNING »).
     """
-    separators = [m.start() for m in RE_SEPARATOR.finditer(content)]
+    if gme:
+        separators = mtc_gme.separators(content)
+    else:
+        separators = [m.start() for m in RE_SEPARATOR.finditer(content)]
 
     pos_prog = separators[1] if len(separators) >= 2 else -1
     limit = pos_prog if pos_prog != -1 else len(content)
@@ -146,7 +152,8 @@ def parse_mtc_file(file_path, forced_encoding=None):
         raise IOError(tr("err.null_bytes"))
 
     revision_value, _ = extract_r255_revision(content)
-    history, declarations, programme = split_sections(content)
+    gme = mtc_gme.is_gme(file_path, content)
+    history, declarations, programme = split_sections(content, gme)
 
     # Sécurité : la découpe ne doit jamais perdre un seul caractère
     if history + declarations + programme != content:
@@ -162,6 +169,7 @@ def parse_mtc_file(file_path, forced_encoding=None):
         'bom': has_bom,
         'eol': detect_eol(content),
         'encoding': encoding,
+        'gme': gme,
     }
 
 
