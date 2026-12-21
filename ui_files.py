@@ -208,9 +208,14 @@ class FileMixin:
         else:
             event.ignore()
 
+    def revision_reg(self):
+        """Registre de révision du programme ouvert : R255, ou sur un GME celui que désigne son commentaire
+        (« date dernière compilation » R199…) : voir mtc_parser.revision_register."""
+        return getattr(self, "current_rev_reg", None) or "R255"
+
     def goto_revision_line(self):
         """Double-clic sur R255 (barre d'état) : va à la ligne qui contient la révision."""
-        rx = re.compile(r"\bR255\s*[=–\-]", re.IGNORECASE)
+        rx = re.compile(r"\b" + re.escape(self.revision_reg()) + r"\s*[=–\-]", re.IGNORECASE)
         for tab, ed in enumerate(self.editors_top):
             for n, raw in enumerate(LINE_SPLIT.split(ed.text())):
                 if rx.search(raw):
@@ -220,16 +225,19 @@ class FileMixin:
     def check_and_update_revision(self):
         full_text = self.get_full_text()
 
-        rev_text, val_num = extract_r255_revision(full_text)
+        import mtc_gme
+        reg = revision_register(full_text, mtc_gme.is_gme(self.current_file_path, full_text))
+        self.current_rev_reg = reg
+        rev_text, val_num = extract_revision(full_text, reg)
         self.current_revision = rev_text
         self.current_rev_value = val_num
         if rev_text == "N/A":
-            self.lbl_revision.setText(" R255 : N/A ")
+            self.lbl_revision.setText(f" {reg} : N/A ")
         else:
             self.lbl_revision.setText(f" {rev_text} ")
 
         rev_ok = self.current_revision != "N/A" and RE_REV_FORMAT.fullmatch(val_num) is not None
-        self.lbl_revision.setToolTip((tr("rev.tip_ok") if rev_ok else tr("rev.tip_bad")) + "\n" + tr("rev.goto_tip"))
+        self.lbl_revision.setToolTip((tr("rev.tip_ok") if rev_ok else tr("rev.tip_bad")) + "\n" + tr("rev.goto_tip", reg=reg))
 
         if rev_ok:
             self.lbl_revision.setStyleSheet("background-color: #d4edda; color: #155724; font-weight: bold; border-radius: 3px; padding: 2px;")
@@ -808,7 +816,8 @@ class FileMixin:
         new = self.next_revision(self.current_rev_value)
         if not new:
             return False
-        rx = re.compile(r"\bR255\s*[=–\-]\s*(" + re.escape(self.current_rev_value) + r")(?![\d.])", re.I)
+        rx = re.compile(r"\b" + re.escape(self.revision_reg()) + r"\s*[=–\-]\s*(" + re.escape(self.current_rev_value)
+                        + r")(?![\d.])", re.I)
         for editor in self.editors_top:
             for line in range(editor.lines()):
                 text = editor.text(line)
@@ -817,7 +826,7 @@ class FileMixin:
                     editor.setSelection(line, m.start(1), line, m.end(1))
                     editor.replaceSelectedText(new)
                     self.check_and_update_revision()
-                    self.status_bar.showMessage(tr("rev.auto_incremented", rev=new), 8000)
+                    self.status_bar.showMessage(tr("rev.auto_incremented", rev=new, reg=self.revision_reg()), 8000)
                     return True
         return False
 
@@ -854,7 +863,7 @@ class FileMixin:
                     and self.current_rev_value == self.loaded_rev_value
                     and (history_content + declarations_content + programme_content)
                     != self.baseline_full):
-                if not ask_yes_no(self, tr("save.rev_title"),
+                if not ask_yes_no(self, tr("save.rev_title", reg=self.revision_reg()),
                                   tr("save.rev_unchanged", rev=self.current_revision),
                                   default_yes=False):
                     return False
@@ -904,7 +913,7 @@ class FileMixin:
                 box = QMessageBox(self)
                 box.setIcon(QMessageBox.Icon.Warning)
                 box.setWindowTitle(tr("save.exists_title"))
-                box.setText(tr("save.exists", archive=archive_name))
+                box.setText(tr("save.exists", archive=archive_name, reg=self.revision_reg()))
                 btn_replace = box.addButton(tr("save.exists_replace"), QMessageBox.ButtonRole.DestructiveRole)
                 btn_skip = box.addButton(tr("save.exists_skip"), QMessageBox.ButtonRole.AcceptRole)
                 btn_cancel2 = box.addButton(tr("btn.cancel"), QMessageBox.ButtonRole.RejectRole)

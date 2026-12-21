@@ -4,7 +4,7 @@ Entrée : deux listes [historique, déclarations, programme]. Sortie : lignes (c
 import re
 
 from mtc_grafcet import extract_grafcets
-from mtc_parser import extract_r255_revision
+from mtc_parser import extract_revision
 from mtc_tools import declaration_texts, variable_table
 from translations import tr
 
@@ -53,13 +53,14 @@ def _fmt_trans(t):
     return f"{src} → {dst}" + (f"  [{rec}]" if rec else "")
 
 
-def change_report(old_texts, new_texts):
-    """Liste de (catégorie, élément, détail), triée : révision, variables, séquences."""
+def change_report(old_texts, new_texts, reg="R255"):
+    """Liste de (catégorie, élément, détail), triée : révision, variables, séquences.
+    reg : registre de révision (R255 ; sur un GME, R199, R240… : voir mtc_parser.revision_register)."""
     rows = []
-    old_rev = extract_r255_revision(_full_text(old_texts))[1]
-    new_rev = extract_r255_revision(_full_text(new_texts))[1]
+    old_rev = extract_revision(_full_text(old_texts), reg)[1]
+    new_rev = extract_revision(_full_text(new_texts), reg)[1]
     if old_rev != new_rev:
-        rows.append((CAT_REV, "R255", f"{old_rev} → {new_rev}"))
+        rows.append((CAT_REV, reg, f"{old_rev} → {new_rev}"))
 
     ov, nv = _vars(old_texts), _vars(new_texts)
     for key in sorted(nv.keys() - ov.keys()):

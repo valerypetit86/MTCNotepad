@@ -551,6 +551,11 @@ fichiers ») ; il est alors vérifié comme une liste de déclarations, sans sé
 <code>ASSIGNMEASJOB('MJobA',0;L45)</code>. Le nombre et le type des arguments sont contrôlés ; la virgule est acceptée à
 la place du point-virgule, comme le fait le compilateur du GME.</li>
 <li><b>Calculs</b> : les fonctions <code>ABS</code> et <code>SIN</code> sont reconnues.</li>
+<li><b>Révision</b> : sur un GME, la révision n'est pas toujours dans R255. MTC Notepad prend le premier registre
+<code>Rnnn</code> déclaré dont le commentaire contient « date » et « compilation », « programme » ou « version »
+(<code>R199&nbsp;&nbsp;'date dernière compilation</code>, <code>R240&nbsp;&nbsp;'Date du programme</code>) ; R255 si
+aucun ne correspond. Ce registre remplace R255 partout : barre d'état, vérification, enregistrement (révision
+inchangée, incrément automatique, archives), rapport des modifications, cartouches.</li>
 </ul>
 <h3>3) Compilation</h3>
 <p>Un programme de GME est compilé <b>sur la machine</b> : menu 4.4 Contrôle MTC, F6 Compiler, F7 Charger, F8 Départ
@@ -1509,6 +1514,11 @@ it is then checked as a list of declarations, without separators or R255.</li>
 <code>ASSIGNMEASJOB('MJobA',0;L45)</code>. The number and type of the arguments are checked; a comma is accepted in place
 of the semicolon, as the GME compiler does.</li>
 <li><b>Calculations</b>: the functions <code>ABS</code> and <code>SIN</code> are recognised.</li>
+<li><b>Revision</b>: on a GME the revision is not always in R255. MTC Notepad takes the first declared
+<code>Rnnn</code> register whose comment contains "date" and "compilation", "programme" or "version"
+(<code>R199&nbsp;&nbsp;'date dernière compilation</code>, <code>R240&nbsp;&nbsp;'Date du programme</code>); R255 if
+none matches. That register replaces R255 everywhere: status bar, check, saving (unchanged revision, automatic
+increment, archives), change report, title blocks.</li>
 </ul>
 <h3>3) Compilation</h3>
 <p>A GME program is compiled <b>on the machine</b>: menu 4.4 MTC control, F6 Compile, F7 Load, F8 Start MTC. MTC

@@ -10,6 +10,7 @@ from PyQt6.QtWidgets import QFileDialog, QMessageBox
 from grafcet_view import draw_title_block
 from toast import notify
 from translations import tr
+from mtc_parser import rev_register_of
 
 COMMENT_COLOR = "#2E7D32"
 TEXT_COLOR = "#000000"
@@ -47,7 +48,9 @@ def build_rows(sections, width):
 def title_info(main):
     path = getattr(main, "current_file_path", None) or ""
     plc = os.path.splitext(os.path.basename(path))[0] or "—"
-    rev = str(getattr(main, "current_rev_value", "") or "—")
+    from mtc_parser import Revision
+    get = getattr(main, "revision_reg", None)
+    rev = Revision(str(getattr(main, "current_rev_value", "") or "—"), get() if callable(get) else "R255")
     return plc, rev, datetime.date.today().strftime("%d/%m/%Y")
 
 
@@ -113,7 +116,7 @@ def paint_program(device, sections, info, font_family="Courier New", color=True)
             draw_title_block(painter, QRectF(0, height - block_h, width, block_h), [
                 (tr("graf.cart_plc"), plc, 24),
                 (tr("print.cart_doc"), tr("print.cart_program"), 22),
-                (tr("graf.cart_rev"), rev, 16),
+                (tr("graf.cart_rev", reg=rev_register_of(rev)), rev, 16),
                 (tr("graf.cart_date"), today, 14),
                 (tr("graf.cart_page"), f"{p + 1} / {len(pages)}", 10),
             ])

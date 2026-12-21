@@ -8,6 +8,7 @@ import printing
 from grafcet_view import GrafcetDialog
 from mtc_tools import machine_sheets, write_workbook
 from translations import tr
+from mtc_parser import rev_register_of
 
 LABEL_KEYS = ("sheet_info", "col_item", "col_value", "plc", "rev", "date", "sheet_io", "col_card", "col_addr",
               "col_var", "col_comment", "col_free", "free", "yes", "sheet_mnemo", "col_type", "col_restr",
@@ -15,8 +16,9 @@ LABEL_KEYS = ("sheet_info", "col_item", "col_value", "plc", "rev", "date", "shee
               "no_anom", "sev_error", "sev_warning", "sev_info")
 
 
-def labels():
-    return {k: tr(f"dm.{k}") for k in LABEL_KEYS}
+def labels(reg="R255"):
+    """reg : registre de révision du programme (R255 ; R199, R240… sur un GME), cité par le libellé « rev »."""
+    return {k: tr(f"dm.{k}", reg=reg) for k in LABEL_KEYS}
 
 
 def problem_rows(main):
@@ -65,7 +67,7 @@ def export_dossier(main):
     if c_xlsx.isChecked():
         path = os.path.join(folder, f"{plc}_dossier_machine.xlsx")
         try:
-            write_workbook(path, machine_sheets(texts, labels(), info, problem_rows(main)))
+            write_workbook(path, machine_sheets(texts, labels(rev_register_of(info[1])), info, problem_rows(main)))
             done.append(path)
         except Exception as exc:
             errors.append(f"{path} : {exc}")

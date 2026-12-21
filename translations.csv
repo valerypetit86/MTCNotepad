@@ -149,7 +149,7 @@ v30.missing;Le dossier {path} est introuvable.;The folder {path} was not found.;
 set.group_folder;Dossier de travail;Working folder;Arbetsmapp
 set.default_folder_help;Fichier > Ouvrir commence dans ce dossier (vide : emplacement habituel de Windows) :;File > Open starts in this folder (empty: Windows default location):;Arkiv > Öppna startar i den här mappen (tom: Windows standardplats):
 set.pick_default;Choisir le dossier de travail par défaut;Choose the default working folder;Välj standardarbetsmapp
-save.rev_title;Révision R255 inchangée;R255 revision unchanged;R255-revisionen är oförändrad
+save.rev_title;Révision {reg} inchangée;{reg} revision unchanged;{reg}-revisionen är oförändrad
 save.rev_unchanged;Le fichier a été modifié mais la révision n'a pas changé ({rev}).\n\nEnregistrer quand même ?;The file was modified but the revision did not change ({rev}).\n\nSave anyway?;Filen har ändrats men revisionen är oförändrad ({rev}).\n\nSpara ändå?
 save.resplit;Repère DECLARATIONS pris en compte : onglets redécoupés.;DECLARATIONS marker applied: tabs re-split.;DECLARATIONS-markören har tillämpats: flikarna delades om.
 set.chk_warn_rev;Prévenir si R255 n'a pas changé à l'enregistrement;Warn if R255 is unchanged when saving;Varna om R255 är oförändrad vid sparning
@@ -171,8 +171,8 @@ chk.paren_extra;Parenthèse fermante en trop;Extra closing parenthesis;Överflö
 chk.paren_open;Parenthèse non fermée;Unclosed parenthesis;Oavslutad parentes
 chk.dup;Déclaration en double : {name} (déjà déclarée ligne {first});Duplicate declaration: {name} (already declared on line {first});Dubbel deklaration: {name} (redan deklarerad på rad {first})
 chk.undeclared;Variable non déclarée : {name} ({count}×);Undeclared variable: {name} ({count}×);Ej deklarerad variabel: {name} ({count}×)
-chk.no_r255;R255 introuvable;R255 not found;R255 saknas
-chk.bad_r255;R255 : format attendu JJMMAA ou JJMMAA.NNN (valeur actuelle : {value});R255: expected format DDMMYY or DDMMYY.NNN (current value: {value});R255: förväntat format DDMMÅÅ eller DDMMÅÅ.NNN (aktuellt värde: {value})
+chk.no_r255;{reg} introuvable;{reg} not found;{reg} saknas
+chk.bad_r255;{reg} : format attendu JJMMAA ou JJMMAA.NNN (valeur actuelle : {value});{reg}: expected format DDMMYY or DDMMYY.NNN (current value: {value});{reg}: förväntat format DDMMÅÅ eller DDMMÅÅ.NNN (aktuellt värde: {value})
 chk.item;{icon}  {tab}, ligne {line} : {msg};{icon}  {tab}, line {line}: {msg};{icon}  {tab}, rad {line}: {msg}
 chk.status_ok;✔ Aucun problème;✔ No problems;✔ Inga problem
 chk.tip;{errors} erreur(s), {warnings} avertissement(s), {infos} information(s) – cliquer pour afficher la liste;{errors} error(s), {warnings} warning(s), {infos} information item(s) – click to show the list;{errors} fel, {warnings} varning(ar), {infos} information – klicka för att visa listan
@@ -363,7 +363,7 @@ tip.close_file;Ferme le fichier en cours sans quitter le programme (Ctrl+W);Clos
 close.none;Aucun fichier ouvert.;No file is open.;Ingen fil är öppen.
 close.done;Fichier fermé.;File closed.;Filen är stängd.
 save.exists_title;Archive déjà existante;Archive already exists;Arkivet finns redan
-save.exists;L'archive « {archive} » existe déjà.\n\nLa révision R255 de l'ancienne version (déjà numérotée) impose ce nom d'archive. Que faire ?;"The archive ""{archive}"" already exists.\n\nThe R255 revision of the old version (already numbered) dictates this archive name. What do you want to do?";"Arkivet ""{archive}"" finns redan.\n\nR255-revisionen för den gamla versionen (redan numrerad) bestämmer arkivnamnet. Vad vill du göra?"
+save.exists;L'archive « {archive} » existe déjà.\n\nLa révision {reg} de l'ancienne version (déjà numérotée) impose ce nom d'archive. Que faire ?;"The archive ""{archive}"" already exists.\n\nThe {reg} revision of the old version (already numbered) dictates this archive name. What do you want to do?";"Arkivet ""{archive}"" finns redan.\n\n{reg}-revisionen för den gamla versionen (redan numrerad) bestämmer arkivnamnet. Vad vill du göra?"
 save.exists_replace;Remplacer l'archive;Replace the archive;Ersätt arkivet
 save.exists_skip;Enregistrer sans archiver;Save without archiving;Spara utan att arkivera
 act.outline_mark;Repère de plan : titre (R);Outline marker: title (R);Översiktsmarkering: rubrik (R)
@@ -377,7 +377,7 @@ outline.new_section;NOUVELLE SECTION;NEW SECTION;NY SEKTION
 graf.cart_plc;Automate;PLC;Styrsystem
 graf.cart_grafcet;Grafcet;Grafcet;Grafcet
 graf.cart_decl;Déclaration;Declaration;Deklaration
-graf.cart_rev;Révision R255;Revision R255;Revision R255
+graf.cart_rev;Révision {reg};Revision {reg};Revision {reg}
 graf.cart_date;Date;Date;Datum
 graf.cart_page;Page;Page;Sida
 graf.cart_nodecl;non déclarée;not declared;ej deklarerad
@@ -438,7 +438,7 @@ dm.sheet_info;Informations;Information;Information
 dm.col_item;Élément;Item;Post
 dm.col_value;Valeur;Value;Värde
 dm.plc;Automate;PLC;Styrsystem
-dm.rev;Révision R255;Revision R255;Revision R255
+dm.rev;Révision {reg};Revision {reg};Revision {reg}
 dm.date;Date;Date;Datum
 dm.sheet_io;Entrées-Sorties;Inputs-Outputs;Ingångar-Utgångar
 dm.col_card;Carte;Card;Kort
@@ -462,7 +462,7 @@ chg.col_detail;Détail;Detail;Detalj
 chg.xlsx;Exporter en Excel...;Export to Excel...;Exportera till Excel...
 chg.sheet;Modifications;Changes;Ändringar
 chg.note;Ce rapport n'écrit rien dans l'historique : copiez-le ou exportez-le, puis rédigez l'historique vous-même.;This report writes nothing into the history: copy or export it, then write the history yourself.;Rapporten skriver inget i historiken: kopiera eller exportera den och skriv historiken själv.
-chg.kind_rev;Révision R255;R255 revision;R255-revision
+chg.kind_rev;Révision {reg};{reg} revision;{reg}-revision
 chg.kind_var_added;Variable ajoutée;Variable added;Variabel tillagd
 chg.kind_var_removed;Variable supprimée;Variable removed;Variabel borttagen
 chg.kind_var_changed;Variable modifiée;Variable changed;Variabel ändrad
@@ -574,7 +574,7 @@ set.chk_oneline;Grafcets : conditions de passage sur une seule ligne;Grafcets: t
 set.chk_v30;Proposer « Envoyer vers V30_root » quand le programme correspond à la version du disque;"Offer ""Send to V30_root"" when the program matches the disk version";"Erbjud ""Skicka till V30_root"" när programmet motsvarar versionen på disk"
 cmp.prev_change;Modification précédente;Previous change;Föregående ändring
 cmp.next_change;Modification suivante;Next change;Nästa ändring
-rev.goto_tip;Double-clic : aller à la ligne R255;Double-click: go to the R255 line;Dubbelklick: gå till R255-raden
+rev.goto_tip;Double-clic : aller à la ligne {reg};Double-click: go to the {reg} line;Dubbelklick: gå till {reg}-raden
 plan.act_bi;Plans de câblage BI (MTC80/86)…;BI wiring plans (MTC80/86)…;BI-kopplingsplaner (MTC80/86)…
 plan.tip_bi;Classeur Excel : une feuille par carte d'entrées déclarée (broches z / b / d, noms des variables) et les étiquettes;Excel workbook: one sheet per declared input board (z / b / d pins, variable names) and the labels;Excel-arbetsbok: ett blad per deklarerat ingångskort och etiketterna
 plan.act_bo;Plans de câblage BO (MTC80/86)…;BO wiring plans (MTC80/86)…;BO-kopplingsplaner (MTC80/86)…
@@ -957,7 +957,7 @@ tip.notes;Bloc-notes rattaché au numéro du MTC ouvert, enregistré automatique
 tb.notes;Notes;Notes;Anteckn.
 set.chk_auto_rev;Incrémenter R255 automatiquement (JJMMAA.xxx) s'il est daté du jour et non modifié;Increment R255 automatically (DDMMYY.xxx) if dated today and unchanged;Öka R255 automatiskt (DDMMÅÅ.xxx) om den är daterad i dag och oförändrad
 set.chk_auto_rev_tip;À l'enregistrement, si R255 n'a pas été changé et porte la date du jour (JJMMAA ou JJMMAA.xxx), son complément passe à .001 puis .002, etc.;When saving, if R255 was not changed and carries today's date (DDMMYY or DDMMYY.xxx), its suffix becomes .001, then .002, etc.;Vid sparning, om R255 inte ändrats och har dagens datum (DDMMÅÅ eller DDMMÅÅ.xxx), blir tillägget .001, sedan .002 osv.
-rev.auto_incremented;R255 incrémenté automatiquement : {rev};R255 incremented automatically: {rev};R255 ökad automatiskt: {rev}
+rev.auto_incremented;{reg} incrémenté automatiquement : {rev};{reg} incremented automatically: {rev};{reg} ökad automatiskt: {rev}
 p86.archive_ask;Archiver l'original avant d'enregistrer ?\n\nArchive : {archive}\nFichier : {file};Archive the original before saving?\n\nArchive: {archive}\nFile: {file};Arkivera originalet före sparning?\n\nArkiv: {archive}\nFil: {file}
 p86.archived;Original archivé : {archive};Original archived: {archive};Original arkiverat: {archive}
 graf.oneline;Conditions sur une ligne;Conditions on one line;Villkor på en rad

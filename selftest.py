@@ -1490,6 +1490,30 @@ def t_gme():
     got = keys(check_mtc([GME_DEC, "", ""], gme=True, decl_only=True))
     if got:
         raise AssertionError(f"GME : fichier de déclarations seul signalé : {got}")
+    # registre de révision d'un GME : trouvé par le commentaire de sa déclaration (R199, R240…)
+    import re
+    from translations import tr
+    from mtc_parser import revision_register, extract_revision
+    prog199 = GME_PROG.replace("R255\t\t'Revision\r\n", "R199\t\t'Date dernière compilation\r\nR255\t\tCompteur\r\n") \
+                      .replace("L0\tR255=010126", "L0\tR199=211226\r\n\tR255=7")
+    if revision_register(prog199, gme=True) != "R199" or extract_revision(prog199, "R199")[1] != "211226":
+        raise AssertionError("GME : registre de révision R199 non trouvé")
+    if revision_register(prog199, gme=False) != "R255":
+        raise AssertionError("GME : registre de révision changé pour un programme ordinaire")
+    if revision_register(GME_PROG.replace("'Revision", "'Date du programme").replace("R255", "R240"), gme=True) != "R240":
+        raise AssertionError("GME : registre de révision R240 (« Date du programme ») non trouvé")
+    if revision_register(GME_PROG, gme=True) != "R255":
+        raise AssertionError("GME : registre de révision par défaut")
+    h2, d2, p2 = split_sections(prog199, gme=True)
+    probs = check_mtc([h2, d2, p2], gme=True, include_texts=inc, rev_pattern=re.compile(r'\d{6}(?:\.\d{3})?'))
+    if any(x["key"] in ("chk.no_r255", "chk.bad_r255") for x in probs):
+        raise AssertionError("GME : révision R199 signalée")
+    bad199 = prog199.replace("R199=211226", "R199=2112")
+    probs = check_mtc(list(split_sections(bad199, gme=True)), gme=True, include_texts=inc,
+                      rev_pattern=re.compile(r'\d{6}(?:\.\d{3})?'))
+    hit = [x for x in probs if x["key"] == "chk.bad_r255"]
+    if not hit or hit[0]["args"].get("reg") != "R199" or "R199" not in tr(hit[0]["key"], **hit[0]["args"]):
+        raise AssertionError(f"GME : mauvaise révision R199 non signalée : {[x['key'] for x in probs]}")
     # lecture depuis le disque : $include cherché sans tenir compte de la casse
     with tempfile.TemporaryDirectory() as tmp:
         folder = os.path.join(tmp, "GME2")

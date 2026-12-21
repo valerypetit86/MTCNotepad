@@ -2,6 +2,7 @@
 import html
 
 from translations import tr
+from mtc_parser import rev_register_of
 
 MONO = "font-family:'Courier New',monospace; font-size:8pt;"
 OLD_BG = "#FDE7E7"
@@ -94,7 +95,7 @@ def build_sheet(old_texts, new_texts, info, ref_name):
         "<table border='1' cellspacing='0' cellpadding='5' width='100%'><tr>"
         f"<td><small>{esc(tr('graf.cart_plc'))}</small><br><b>{esc(plc)}</b></td>"
         f"<td><small>{esc(tr('sheet.ref'))}</small><br><b>{esc(ref_name)}</b></td>"
-        f"<td><small>{esc(tr('graf.cart_rev'))}</small><br><b>{esc(rev)}</b></td>"
+        f"<td><small>{esc(tr('graf.cart_rev', reg=rev_register_of(rev)))}</small><br><b>{esc(rev)}</b></td>"
         f"<td><small>{esc(tr('graf.cart_date'))}</small><br><b>{esc(today)}</b></td>"
         f"<td><small>{esc(tr('sheet.tester'))}</small><br>&nbsp;</td>"
         f"<td><small>{esc(tr('sheet.visa'))}</small><br>&nbsp;</td></tr></table>")

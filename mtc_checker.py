@@ -25,7 +25,7 @@ Les règles reprennent le manuel PL/MTC (v1.0) :
 import re
 from fnmatch import fnmatchcase
 
-from mtc_parser import extract_r255_revision
+from mtc_parser import extract_revision, revision_register
 
 LINE_SPLIT = re.compile(r'\r\n|\r|\n')
 RE_IDENT = re.compile(r'[A-Za-z0-9_$]+')
@@ -914,20 +914,23 @@ def check_mtc(texts, exclusions=(), rev_pattern=None, check_unused=True, gme=Fal
             problems.append(_problem("info", rec["tab"], rec["line"], rec["col"], rec["len"],
                                      key, name=rec["disp"]))
 
-    # --- R255 ---
-    rev_text, val = extract_r255_revision("\n".join(texts))
+    # --- R255 (sur un GME : registre de révision trouvé par son commentaire, voir revision_register) ---
+    full = "\n".join(texts)
+    reg = revision_register(full, gme)
+    rev_text, val = extract_revision(full, reg)
+    rx_rev = RE_R255_LINE if reg == "R255" else re.compile(r'\b' + re.escape(reg) + r'\s*[=–\-]', re.IGNORECASE)
     if decl_only:
         pass
     elif rev_text == "N/A":
-        problems.append(_problem("warning", 0, 0, 0, 0, "chk.no_r255"))
+        problems.append(_problem("warning", 0, 0, 0, 0, "chk.no_r255", reg=reg))
     elif rev_pattern is not None and rev_pattern.fullmatch(val) is None:
         tab, n, col, length = 0, 0, 0, 0
         for t in range(3):
-            hit = next(((i, m) for i, l in enumerate(lines[t]) for m in [RE_R255_LINE.search(l)] if m), None)
+            hit = next(((i, m) for i, l in enumerate(lines[t]) for m in [rx_rev.search(l)] if m), None)
             if hit:
                 tab, n, col, length = t, hit[0], hit[1].start(), hit[1].end() - hit[1].start()
                 break
-        problems.append(_problem("warning", tab, n, col, length, "chk.bad_r255", value=val))
+        problems.append(_problem("warning", tab, n, col, length, "chk.bad_r255", value=val, reg=reg))
 
     rank = {"error": 0, "warning": 1, "info": 2}
     problems.sort(key=lambda p: (rank[p["sev"]], p["tab"], p["line"], p["col"]))

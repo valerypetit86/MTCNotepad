@@ -52,9 +52,14 @@ class ChangeReportDialog(QDialog):
         self.rebuild()
 
     # ------------------------------------------------------------------
+    def _rev_reg(self):
+        """Registre de révision du programme (R255 ; R199, R240… sur un GME)."""
+        get = getattr(self.main, "revision_reg", None)
+        return get() if callable(get) else "R255"
+
     def rebuild(self):
         new_texts = self.main.program_texts()
-        self.rows = change_report(self.old_texts, new_texts)
+        self.rows = change_report(self.old_texts, new_texts, self._rev_reg())
         self.html, n_prog, n_decl = build_sheet(self.old_texts, new_texts, title_info(self.main), self.ref_name)
         self.view.setHtml(self.html)
         self.head.setText(tr("chg.intro2", ref=self.ref_name, prog=n_prog, decl=n_decl))
@@ -115,7 +120,7 @@ class ChangeReportDialog(QDialog):
         if not path.lower().endswith(".xlsx"):
             path += ".xlsx"
         try:
-            rows = [[tr(f"chg.kind_{k}"), item, detail] for k, item, detail in self.rows]
+            rows = [[tr(f"chg.kind_{k}", reg=self._rev_reg()), item, detail] for k, item, detail in self.rows]
             write_xlsx(path, tr("chg.sheet"), [tr("chg.col_kind"), tr("chg.col_item"), tr("chg.col_detail")],
                        rows, (24, 18, 90), center=(0, 1),
                        header_text="&L" + base.replace("&", "&&") + "&C" + tr("chg.title").replace("&", "&&")
