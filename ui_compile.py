@@ -58,10 +58,14 @@ class CompileMixin:
         return menu
 
     def export_io_plans(self, kind):
-        """Outils > Plans de câblage BI / BO : classeur Excel, une feuille par carte (BI 34-37 ; BO 132-134) et,
-        pour les entrées, la feuille d'étiquettes. Jamais enregistré à côté d'un programme du réseau."""
+        """Outils > Plans de câblage BI / BO (MTC80/86) : classeur Excel, une feuille par carte déclarée et, pour les
+        entrées, la feuille d'étiquettes. Jamais enregistré à côté d'un programme du réseau."""
         import io_plans
+        import mtc_series
         from toast import notify
+        if mtc_series.series_of(self.current_file_path or "") == "90":
+            QMessageBox.information(self, tr(f"plan.act_{kind.lower()}").rstrip(".…"), tr("plan.mtc90"))
+            return
         texts = self.program_texts()
         names = io_plans.io_names(texts, kind)
         if not io_plans.cards_found(names, kind):

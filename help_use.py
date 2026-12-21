@@ -600,14 +600,14 @@ plus).</li>
 Excel prêt à imprimer, construit d'après les déclarations du programme (même présentation que les classeurs
 « MTC-BI » / « MTC-BO » du service, sans macro).</p>
 <ul>
-<li><b>Une feuille par carte</b> : BI34 à BI37 pour les entrées, 132BO à 134BO pour les sorties (les autres adresses
-ne sont pas traitées). Le connecteur est dessiné en colonnes <b>z / b / d</b>, broches 32 à 2 ; chaque case donne le
+<li><b>Une feuille par carte déclarée</b> (BI34, 136BO…), dans la présentation de la feuille « exemple ». Le connecteur est dessiné en colonnes <b>z / b / d</b>, broches 32 à 2 ; chaque case donne le
 n° d'entrée ou de sortie et le <b>nom de la variable</b> déclarée à cette adresse.</li>
 <li>Une entrée ou une sortie <b>libre</b> (non déclarée) laisse sa case vide.</li>
 <li>Les colonnes <b>Connexion interne / externe</b> et <b>Câble/Fil</b>, les cavaliers d'adresse et les réglages
 DEBOUNCE / NAMUR des cartes d'entrées se remplissent à la main.</li>
-<li>Classeur BI : feuille <b>Afficheur</b>, étiquettes des cartes 31 à 37 (8 lignes × 4 colonnes de noms : index 0-7,
-8-15, 16-23, 24-31), imprimées à taille réelle.</li>
+<li>Classeur BI : feuille <b>Afficheur</b>, une étiquette par carte d'entrées (8 lignes × 4 colonnes de noms : index
+0-7, 8-15, 16-23, 24-31), imprimées à taille réelle.</li>
+<li>Réservé aux MTC80 / MTC86 : rien n'est créé pour un programme MTC90.</li>
 <li>Le fichier est enregistré sur ce PC (jamais sur le réseau).</li>
 </ul>
 """),
@@ -1518,14 +1518,14 @@ whole table with its headings.</li>
 workbook built from the program declarations (same layout as the department's “MTC-BI” / “MTC-BO” workbooks,
 without macro).</p>
 <ul>
-<li><b>One sheet per board</b>: BI34 to BI37 for inputs, 132BO to 134BO for outputs (other addresses are not
-processed). The connector is drawn in <b>z / b / d</b> columns, pins 32 to 2; each box gives the input or output
+<li><b>One sheet per declared board</b> (BI34, 136BO…), in the layout of the “exemple” sheet. The connector is drawn in <b>z / b / d</b> columns, pins 32 to 2; each box gives the input or output
 number and the <b>name of the variable</b> declared at that address.</li>
 <li>A <b>free</b> (undeclared) input or output leaves its box empty.</li>
 <li>The <b>Internal / external connection</b> and <b>Cable/Wire</b> columns, the address straps and the DEBOUNCE /
 NAMUR settings of input boards are filled in by hand.</li>
-<li>BI workbook: <b>Afficheur</b> sheet, labels of boards 31 to 37 (8 rows × 4 columns of names: index 0-7, 8-15,
+<li>BI workbook: <b>Afficheur</b> sheet, one label per input board (8 rows × 4 columns of names: index 0-7, 8-15,
 16-23, 24-31), printed at actual size.</li>
+<li>MTC80 / MTC86 only: nothing is created for an MTC90 program.</li>
 <li>The file is saved on this PC (never on the network).</li>
 </ul>
 """),

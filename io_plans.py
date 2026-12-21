@@ -2,8 +2,9 @@
 
 Reprend ce que font les scripts Excel du service (MTC_BI, MTC-BO) sans modèle ni macro : une feuille par carte,
 copie de la feuille « exemple » (mise en page dans io_plan_data.py), titre de la carte et nom de chaque E/S dans
-sa case « Variable ». Cartes traitées comme les scripts : BI 34 à 37, BO 132 à 134. Une E/S libre (non déclarée)
-laisse sa case vide. Classeur BI : feuille « Afficheur » (étiquettes 4 × 8 noms, blocs fixes 31 à 37)."""
+sa case « Variable ». Toutes les cartes déclarées sont traitées (les scripts se limitaient à BI 34-37 et BO
+132-134). Une E/S libre (non déclarée) laisse sa case vide. Classeur BI : feuille « Afficheur » (étiquettes 4 × 8
+noms, un bloc par carte d'entrées déclarée)."""
 import re
 import zipfile
 from xml.sax.saxutils import escape
@@ -11,9 +12,6 @@ from xml.sax.saxutils import escape
 import io_plan_data as D
 from mtc_tools import RE_IO_ADDR, variable_table
 
-BI_CARDS = (34, 35, 36, 37)
-BO_CARDS = (132, 133, 134)
-LABEL_CARDS = (31, 32, 33, 34, 35, 36, 37)       # étiquettes : blocs fixes, comme le modèle
 SCHEME_RGB = {"tx1": "000000", "dk1": "000000", "lt1": "FFFFFF", "bg1": "FFFFFF", "accent1": "4472C4"}
 
 
@@ -32,9 +30,8 @@ def io_names(texts, kind):
 
 
 def cards_found(names, kind):
-    """Cartes traitées présentes dans le programme, dans l'ordre des scripts."""
-    present = {card for card, _i in names}
-    return [c for c in (BI_CARDS if kind == "BI" else BO_CARDS) if c in present]
+    """Cartes déclarées (adresse de carte), par adresse croissante."""
+    return sorted({card for card, _i in names})
 
 
 def card_title(card, kind):
@@ -179,8 +176,8 @@ LABEL_TITLE_FILL = '<fill><patternFill patternType="solid"><fgColor rgb="FFD9E1F
 LABEL_W, LABEL_GAP = 10.5, 1.5              # largeur d'une colonne de noms, écart entre deux blocs
 
 
-def label_sheet(styles, names):
-    """Feuille « Afficheur » : un bloc par carte 31 à 37 (3 par bande), titre « Entrée en NN BI », 8 lignes × 4
+def label_sheet(styles, names, cards):
+    """Feuille « Afficheur » : un bloc par carte d'entrées (3 par bande), titre « Entrée en NN BI », 8 lignes × 4
     colonnes de noms (index 0-7, 8-15, 16-23, 24-31). A4 paysage à taille réelle, 2 bandes par page.
     Retourne (cellules, colonnes, lignes, fusions, sauts de page)."""
     font = '<font><sz val="11"/><color theme="1"/><name val="Segoe UI"/><family val="2"/></font>'
@@ -192,7 +189,7 @@ def label_sheet(styles, names):
         return f'<border>{side("left", l)}{side("right", r)}{side("top", t)}{side("bottom", b)}<diagonal/></border>'
     title = styles.add((title_font, LABEL_TITLE_FILL, border("thin", "thin", "thin", "thin"), {"vertical": "center"}, "0"))
     cells, cols, rows, merges = {}, [], {}, []
-    for k, card in enumerate(LABEL_CARDS):
+    for k, card in enumerate(cards):
         band, pos = divmod(k, 3)
         top = 3 + band * 12                     # titre ; noms sur les lignes top+2 à top+9
         first = 1 + pos * 5                     # 4 colonnes de noms + 1 colonne d'écart
@@ -211,7 +208,8 @@ def label_sheet(styles, names):
         first = 1 + pos * 5
         cols.append((first, first + 3, LABEL_W, False))
         cols.append((first + 4, first + 4, LABEL_GAP, False))
-    return cells, cols, rows, merges, [2 + 2 * 12]
+    bands = (len(cards) + 2) // 3
+    return cells, cols, rows, merges, [2 + b * 12 for b in range(2, bands, 2)]
 
 
 def write_plans(path, texts, kind):
@@ -227,7 +225,7 @@ def write_plans(path, texts, kind):
         sheets.append((card_title(card, kind), _sheet_xml(cells, lay["cols"], lay["rows"], lay["merges"], True,
                                                           drawing=kind == "BI"), kind == "BI"))
     if kind == "BI":
-        cells, cols, rows, merges, breaks = label_sheet(styles, names)
+        cells, cols, rows, merges, breaks = label_sheet(styles, names, cards)
         sheets.append(("Afficheur", _sheet_xml(cells, cols, rows, merges, True, fit=False, row_breaks=breaks), False))
     _write_package(path, sheets, styles)
     return [card_title(c, kind) for c in cards]

@@ -1185,7 +1185,7 @@ def t_free_card():
 
 def t_io_plans():
     """1.15.5 : Outils > Plans de câblage BI / BO (MTC80/86), comme les scripts MTC_BI / MTC-BO : une feuille par
-    carte traitée (BI 34-37, BO 132-134), titre, nom de chaque E/S à sa broche, E/S libre vide, étiquettes BI."""
+    carte déclarée, titre, nom de chaque E/S à sa broche, E/S libre vide, une étiquette par carte BI."""
     import re, tempfile, zipfile
     import io_plans
     decl = ("SQ128\t34/BI/27\t'a'\nSQ7\t34/BI/00\t'b'\nSQ1\t33/BI/00\t'hors liste'\n"
@@ -1193,31 +1193,29 @@ def t_io_plans():
     texts = ["//\n", decl, "//\nSQ7\tYV1\n"]
     with tempfile.TemporaryDirectory() as d:
         bi = os.path.join(d, "bi.xlsx")
-        if io_plans.write_plans(bi, texts, "BI") != ["BI34"]:
+        if io_plans.write_plans(bi, texts, "BI") != ["BI33", "BI34"]:
             raise AssertionError("plans BI : cartes")
         with zipfile.ZipFile(bi) as z:
             wb = z.read("xl/workbook.xml").decode()
-            s1 = z.read("xl/worksheets/sheet1.xml").decode()
-            s2 = z.read("xl/worksheets/sheet2.xml").decode()
+            s1 = z.read("xl/worksheets/sheet2.xml").decode()
+            s2 = z.read("xl/worksheets/sheet3.xml").decode()
             if "xl/drawings/drawing1.xml" not in z.namelist():
                 raise AssertionError("plans BI : tracé des cavaliers absent")
         cell = lambda xml, ref: (re.search(rf'<c r="{ref}"[^>]*>(?:<is><t[^>]*>([^<]*)</t></is>|<v>([^<]*)</v>)', xml)
                                  or [None, None, None])
-        if re.findall(r'<sheet name="([^"]+)"', wb) != ["BI34", "Afficheur"] or cell(s1, "O2")[1] != "BI34" \
+        if re.findall(r'<sheet name="([^"]+)"', wb) != ["BI33", "BI34", "Afficheur"] or cell(s1, "O2")[1] != "BI34" \
                 or cell(s1, "B21")[1] != "SQ128" or cell(s1, "B36")[1] != "SQ7" or cell(s1, "F21")[1]:
             raise AssertionError("plans BI : titre ou noms aux broches")
-        if "Entrée en 34 BI" not in s2 or "SQ128" not in s2 or "C2" in s1 + s2 and "Internal" in s1 + s2:
+        if "Entrée en 33 BI" not in s2 or "Entrée en 34 BI" not in s2 or "Entrée en 31 BI" in s2 or "SQ128" not in s2 or "C2" in s1 + s2 and "Internal" in s1 + s2:
             raise AssertionError("plans BI : étiquettes")
         bo = os.path.join(d, "bo.xlsx")
-        if io_plans.write_plans(bo, texts, "BO") != ["132BO"]:
+        if io_plans.write_plans(bo, texts, "BO") != ["132BO", "135BO"]:
             raise AssertionError("plans BO : cartes")
         with zipfile.ZipFile(bo) as z:
             s1 = z.read("xl/worksheets/sheet1.xml").decode()
         if cell(s1, "F11")[1] != "132BO" or cell(s1, "J15")[1] != "YV1" or cell(s1, "B18")[1] != "YV2/YV3" \
                 or cell(s1, "B2")[1] != "N° sortie":
             raise AssertionError("plans BO : titre, en-têtes ou noms aux broches")
-    if io_plans.write_plans(os.path.join(tempfile.gettempdir(), "x.xlsx"), ["//\n", "SQ1\t33/BI/00\n", "//\n"], "BI"):
-        raise AssertionError("plans BI : carte hors liste traitée")
 
 
 def t_dos_dirname():
