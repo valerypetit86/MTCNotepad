@@ -574,6 +574,14 @@ set.chk_v30;Proposer « Envoyer vers V30_root » quand le programme correspond �
 cmp.prev_change;Modification précédente;Previous change;Föregående ändring
 cmp.next_change;Modification suivante;Next change;Nästa ändring
 rev.goto_tip;Double-clic : aller à la ligne R255;Double-click: go to the R255 line;Dubbelklick: gå till R255-raden
+plan.act_bi;Plans de câblage BI (MTC80/86)…;BI wiring plans (MTC80/86)…;BI-kopplingsplaner (MTC80/86)…
+plan.tip_bi;Classeur Excel : une feuille par carte d'entrées BI34 à BI37 (broches z / b / d, noms des variables) et les étiquettes 31 à 37;Excel workbook: one sheet per input board BI34 to BI37 (z / b / d pins, variable names) and the labels 31 to 37;Excel-arbetsbok: ett blad per ingångskort BI34 till BI37 och etiketterna 31 till 37
+plan.act_bo;Plans de câblage BO (MTC80/86)…;BO wiring plans (MTC80/86)…;BO-kopplingsplaner (MTC80/86)…
+plan.tip_bo;Classeur Excel : une feuille par carte de sorties 132BO à 134BO (broches z / b / d, noms des variables);Excel workbook: one sheet per output board 132BO to 134BO (z / b / d pins, variable names);Excel-arbetsbok: ett blad per utgångskort 132BO till 134BO
+plan.none_bi;Aucune carte d'entrées BI34 à BI37 (adresses 34/BI/… à 37/BI/…) dans les déclarations.;No input board BI34 to BI37 (addresses 34/BI/… to 37/BI/…) in the declarations.;Inget ingångskort BI34 till BI37 i deklarationerna.
+plan.none_bo;Aucune carte de sorties 132BO à 134BO (adresses 132/BO/… à 134/BO/…) dans les déclarations.;No output board 132BO to 134BO (addresses 132/BO/… to 134/BO/…) in the declarations.;Inget utgångskort 132BO till 134BO i deklarationerna.
+plan.network;Choisir un dossier sur ce PC : rien n'est enregistré sur le réseau.;Choose a folder on this PC: nothing is saved on the network.;Välj en mapp på den här datorn: inget sparas i nätverket.
+plan.saved;Enregistré : {name} ({cards});Saved: {name} ({cards});Sparad: {name} ({cards})
 toast.saved;Enregistré : {name};Saved: {name};Sparad: {name}
 toast.saved_pages;PDF enregistré : {name} ({n} page(s));PDF saved: {name} ({n} page(s));PDF sparad: {name} ({n} sida/sidor)
 toast.open_folder;Ouvrir le dossier;Open folder;Öppna mappen

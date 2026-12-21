@@ -5,6 +5,9 @@
 - Séparations affichées : les adresses libres sont aussi listées, chacune à sa place dans sa carte (après l'adresse déclarée qui la précède). Auparavant, elles n'apparaissaient pas dans ce mode.
 - Export Excel : les séparations affichées sont conservées (titre en gras sur fond gris, sur toute la largeur).
 
+### Outils
+- **Plans de câblage BI / BO (MTC80/86)** : classeur Excel prêt à imprimer, construit d'après les déclarations, avec la présentation des classeurs « MTC-BI » / « MTC-BO » du service et sans macro. Une feuille par carte, comme les scripts Excel : BI34 à BI37, 132BO à 134BO. Connecteur z / b / d avec le nom de chaque E/S à sa broche ; une E/S libre laisse sa case vide. Classeur BI : feuille « Afficheur » (étiquettes des cartes 31 à 37, 8 × 4 noms, taille réelle). Enregistrement sur ce PC uniquement.
+
 ### Relevé des valeurs SA / R
 - **Ctrl+C** copie les cellules sélectionnées ; après Ctrl+A, tout le tableau avec ses titres.
 

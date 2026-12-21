@@ -1183,6 +1183,43 @@ def t_free_card():
             raise AssertionError("export Excel : séparations absentes")
 
 
+def t_io_plans():
+    """1.15.5 : Outils > Plans de câblage BI / BO (MTC80/86), comme les scripts MTC_BI / MTC-BO : une feuille par
+    carte traitée (BI 34-37, BO 132-134), titre, nom de chaque E/S à sa broche, E/S libre vide, étiquettes BI."""
+    import re, tempfile, zipfile
+    import io_plans
+    decl = ("SQ128\t34/BI/27\t'a'\nSQ7\t34/BI/00\t'b'\nSQ1\t33/BI/00\t'hors liste'\n"
+            "YV1\t132/BO/00\t'v'\nYV2/YV3\t132/BO/05\t'v'\nHL1\t135/BO/00\t'hors liste'\n")
+    texts = ["//\n", decl, "//\nSQ7\tYV1\n"]
+    with tempfile.TemporaryDirectory() as d:
+        bi = os.path.join(d, "bi.xlsx")
+        if io_plans.write_plans(bi, texts, "BI") != ["BI34"]:
+            raise AssertionError("plans BI : cartes")
+        with zipfile.ZipFile(bi) as z:
+            wb = z.read("xl/workbook.xml").decode()
+            s1 = z.read("xl/worksheets/sheet1.xml").decode()
+            s2 = z.read("xl/worksheets/sheet2.xml").decode()
+            if "xl/drawings/drawing1.xml" not in z.namelist():
+                raise AssertionError("plans BI : tracé des cavaliers absent")
+        cell = lambda xml, ref: (re.search(rf'<c r="{ref}"[^>]*>(?:<is><t[^>]*>([^<]*)</t></is>|<v>([^<]*)</v>)', xml)
+                                 or [None, None, None])
+        if re.findall(r'<sheet name="([^"]+)"', wb) != ["BI34", "Afficheur"] or cell(s1, "O2")[1] != "BI34" \
+                or cell(s1, "B21")[1] != "SQ128" or cell(s1, "B36")[1] != "SQ7" or cell(s1, "F21")[1]:
+            raise AssertionError("plans BI : titre ou noms aux broches")
+        if "Entrée en 34 BI" not in s2 or "SQ128" not in s2 or "C2" in s1 + s2 and "Internal" in s1 + s2:
+            raise AssertionError("plans BI : étiquettes")
+        bo = os.path.join(d, "bo.xlsx")
+        if io_plans.write_plans(bo, texts, "BO") != ["132BO"]:
+            raise AssertionError("plans BO : cartes")
+        with zipfile.ZipFile(bo) as z:
+            s1 = z.read("xl/worksheets/sheet1.xml").decode()
+        if cell(s1, "F11")[1] != "132BO" or cell(s1, "J15")[1] != "YV1" or cell(s1, "B18")[1] != "YV2/YV3" \
+                or cell(s1, "B2")[1] != "N° sortie":
+            raise AssertionError("plans BO : titre, en-têtes ou noms aux broches")
+    if io_plans.write_plans(os.path.join(tempfile.gettempdir(), "x.xlsx"), ["//\n", "SQ1\t33/BI/00\n", "//\n"], "BI"):
+        raise AssertionError("plans BI : carte hors liste traitée")
+
+
 def t_dos_dirname():
     """1.15.1 : dossier au nom non DOS (« MTC515 - Copie ») vu par les outils en 8.3 (MTC515-C), comme DOSBox."""
     import tempfile
@@ -1379,7 +1416,7 @@ def t_batch_0311():
 
 LOGIC_TESTS = [("imports", t_imports), ("traductions", t_translations), ("lecture/écriture", t_parser_roundtrip),
                ("contrôles", t_checker), ("outils", t_tools), ("grafcets", t_grafcet), ("ouverture par numéro", t_locate), ("association .mtc", t_assoc),
-               ("rechercher/remplacer", t_replace_core), ("rapport de modifications", t_change_report), ("fiche de tests", t_line_map_sheet), ("alignement", t_alignment), ("placement des conditions", t_place_conditions), ("forçage en transition", t_forcing_bar), ("grafcet complet", t_grafcet_coverage), ("lot du 04/11", t_batch_0411), ("1.14.0 : MTC90, séries, EPROM", t_batch_1140), ("1.14.2 : historique des compilations", t_compile_history), ("1.15.0 : compilation d'une archive", t_archive_compile), ("1.15.0 : étape 0 de fin", t_step0_end), ("MTC90 : 24 sorties SIO", t_mtc90_sio24), ("1.15.1 : dossier au nom non DOS", t_dos_dirname), ("1.15.2 : forçage en branche", t_forcing_branch), ("1.15.3 : double espace", t_double_space), ("1.15.5 : adresses libres par carte, export des séparations", t_free_card),
+               ("rechercher/remplacer", t_replace_core), ("rapport de modifications", t_change_report), ("fiche de tests", t_line_map_sheet), ("alignement", t_alignment), ("placement des conditions", t_place_conditions), ("forçage en transition", t_forcing_bar), ("grafcet complet", t_grafcet_coverage), ("lot du 04/11", t_batch_0411), ("1.14.0 : MTC90, séries, EPROM", t_batch_1140), ("1.14.2 : historique des compilations", t_compile_history), ("1.15.0 : compilation d'une archive", t_archive_compile), ("1.15.0 : étape 0 de fin", t_step0_end), ("MTC90 : 24 sorties SIO", t_mtc90_sio24), ("1.15.1 : dossier au nom non DOS", t_dos_dirname), ("1.15.2 : forçage en branche", t_forcing_branch), ("1.15.3 : double espace", t_double_space), ("1.15.5 : adresses libres par carte, export des séparations", t_free_card), ("1.15.5 : plans de câblage BI / BO", t_io_plans),
                ("aide", t_help), ("envoi vers V30_root", t_v30_send), ("dossier utilisateur", t_user_dir_recovery), ("compilation sans DOSBox", t_compile), ("éditeur PL/M (.P86)", t_p86),
                ("fichiers du projet", t_project_files), ("menu de l'exec", t_exec_menu), ("menus de l'exec (MTC358)", t_exec_menus_358), ("équations (recherche)", t_equations), ("opérateurs et flags", t_spaced_and_flags), ("bloc-notes", t_notes), ("R255 automatique", t_next_revision), ("grafcet : divergences", t_grafcet_divergence), ("grafcet : conditions lisibles", t_grafcet_receptivity), ("grafcet : alignement, transitions, coudes", t_grafcet_layout_rules), ("contrôles de logique", t_logic_checks), ("lot du 02/11", t_batch_0211), ("injection MTC90", t_inject), ("compilation ratée : .HEX remis", t_compile_restore), ("EPROM (barre d'état)", t_eprom), ("lot du 03/11", t_batch_0311),
                ("fichiers du dossier tests", t_user_files)]
