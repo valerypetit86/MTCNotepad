@@ -1191,6 +1191,9 @@ def t_io_plans():
     decl = ("SQ128\t34/BI/27\t'a'\nSQ7\t34/BI/00\t'b'\nSQ1\t33/BI/00\t'hors liste'\n"
             "YV1\t132/BO/00\t'v'\nYV2/YV3\t132/BO/05\t'v'\nHL1\t135/BO/00\t'hors liste'\n")
     texts = ["//\n", decl, "//\nSQ7\tYV1\n"]
+    odd = ["//\n", "S1\t1/BI/03\nS2\t7/BI/04\nS3\t34/BI/5\nS4\t1234/BI/01\nK1\t6/BO/02\n", "//\n"]
+    if io_plans.io_names(odd, "BI") or io_plans.io_names(odd, "BO"):
+        raise AssertionError("plans : adresse hors format xx/BI/xx ou xxx/BI/xx traitée")
     with tempfile.TemporaryDirectory() as d:
         bi = os.path.join(d, "bi.xlsx")
         if io_plans.write_plans(bi, texts, "BI") != ["BI33", "BI34"]:

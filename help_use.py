@@ -600,7 +600,9 @@ plus).</li>
 Excel prêt à imprimer, construit d'après les déclarations du programme (même présentation que les classeurs
 « MTC-BI » / « MTC-BO » du service, sans macro).</p>
 <ul>
-<li><b>Une feuille par carte déclarée</b> (BI34, 136BO…), dans la présentation de la feuille « exemple ». Le connecteur est dessiné en colonnes <b>z / b / d</b>, broches 32 à 2 ; chaque case donne le
+<li><b>Une feuille par carte déclarée</b> (BI34, 136BO…), dans la présentation de la feuille « exemple ». Seules les
+adresses au format <code>xx/BI/xx</code>, <code>xxx/BI/xx</code>, <code>xx/BO/xx</code> ou <code>xxx/BO/xx</code> sont
+prises en compte. Le connecteur est dessiné en colonnes <b>z / b / d</b>, broches 32 à 2 ; chaque case donne le
 n° d'entrée ou de sortie et le <b>nom de la variable</b> déclarée à cette adresse.</li>
 <li>Une entrée ou une sortie <b>libre</b> (non déclarée) laisse sa case vide.</li>
 <li>Les colonnes <b>Connexion interne / externe</b> et <b>Câble/Fil</b>, les cavaliers d'adresse et les réglages
@@ -1518,7 +1520,9 @@ whole table with its headings.</li>
 workbook built from the program declarations (same layout as the department's “MTC-BI” / “MTC-BO” workbooks,
 without macro).</p>
 <ul>
-<li><b>One sheet per declared board</b> (BI34, 136BO…), in the layout of the “exemple” sheet. The connector is drawn in <b>z / b / d</b> columns, pins 32 to 2; each box gives the input or output
+<li><b>One sheet per declared board</b> (BI34, 136BO…), in the layout of the “exemple” sheet. Only addresses in the
+<code>xx/BI/xx</code>, <code>xxx/BI/xx</code>, <code>xx/BO/xx</code> or <code>xxx/BO/xx</code> format are taken into
+account. The connector is drawn in <b>z / b / d</b> columns, pins 32 to 2; each box gives the input or output
 number and the <b>name of the variable</b> declared at that address.</li>
 <li>A <b>free</b> (undeclared) input or output leaves its box empty.</li>
 <li>The <b>Internal / external connection</b> and <b>Cable/Wire</b> columns, the address straps and the DEBOUNCE /

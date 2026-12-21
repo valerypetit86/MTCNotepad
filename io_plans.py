@@ -10,16 +10,21 @@ import zipfile
 from xml.sax.saxutils import escape
 
 import io_plan_data as D
-from mtc_tools import RE_IO_ADDR, variable_table
+from mtc_tools import variable_table
 
 SCHEME_RGB = {"tx1": "000000", "dk1": "000000", "lt1": "FFFFFF", "bg1": "FFFFFF", "accent1": "4472C4"}
 
 
+# adresses traitées : carte sur 2 ou 3 chiffres, index sur 2 chiffres (xx/BI/xx, xxx/BI/xx, xx/BO/xx, xxx/BO/xx)
+RE_PLAN_ADDR = re.compile(r"^(\d{2,3})/(BI|BO)/(\d{2})$", re.IGNORECASE)
+
+
 def io_names(texts, kind):
-    """{(carte, index): nom} des entrées (kind "BI") ou sorties ("BO") déclarées ; plusieurs noms : « A/B »."""
+    """{(carte, index): nom} des entrées (kind "BI") ou sorties ("BO") déclarées au format xx/BI/xx ou xxx/BI/xx
+    (BO de même) ; les autres formes (1/BI/3 d'un MTC90…) sont ignorées. Plusieurs noms : « A/B »."""
     out = {}
     for r in variable_table(texts):
-        m = RE_IO_ADDR.match(r["addr"] or "")
+        m = RE_PLAN_ADDR.match((r["addr"] or "").strip())
         if not m or m.group(2).upper() != kind:
             continue
         key = (int(m.group(1)), int(m.group(3)))
