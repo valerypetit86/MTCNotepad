@@ -22,7 +22,7 @@ from PyQt6.QtGui import (
 )
 from PyQt6.Qsci import QsciScintilla, QsciDocument, QsciAPIs
 
-from mtc_parser import parse_mtc_file, extract_r255_revision, save_mtc_file
+from mtc_parser import parse_mtc_file, extract_r255_revision, extract_revision, revision_register, save_mtc_file  # noqa: F401
 from mtc_lexer import MTCLexer
 from mtc_checker import check_mtc, declared_names, parse_declaration, cited_variables
 from help_view import HelpDialog

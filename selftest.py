@@ -1421,9 +1421,119 @@ def t_batch_0311():
         raise AssertionError(f"actions : ligne coupée au lieu de continuer {texts}")
 
 
+# 1.17.0 : programmes de GME (GME2, GME2+)
+GME_DEC = ("/ Fichier de declaration\r\n"
+           "MJ0\t2/MP/0\tMeasurement job trigger 0\r\n"
+           "DMJ0/LMJ0\t2/MP/16\tMeas job nr of triggers/completion flag 0\r\n"
+           "baudrate[baud=9600]\t4/CUSEQ/00\tdefault 9600\r\n"
+           "0T\t\tStep sequence 0\r\n"
+           "L45\t\tErrorflag GME adjustm.\r\n")
+GME_PROG = ("/GME2+ Programme de test\r\n/\r\n"
+            "//\t\t\t / DECLARATIONS\r\n"
+            "SQ1\t0/GIO/01\tDemande mesure\r\n"
+            "R255\t\t'Revision\r\n"
+            "$include TEST.DEC\r\n"
+            "USER:ASSIGNMEASJOB(S,N;L)\t\tAssign meas job\r\n"
+            "//\t\t\t / PROGRAM BEGINNING\r\n"
+            "L0\tR255=010126\r\n"
+            "\tASSIGNMEASJOB('Cal3_D1m',0;L45)\r\n"
+            "\tASSIGNMEASJOB('MJobB', 1, L45)\r\n"
+            "\t\\MJ0\r\n"
+            "\t0T1\r\n"
+            "0T1 & SQ1\tR255=ABS(R255)\r\n"
+            "\tDMJ0=4\r\n"
+            "\t0T0\r\n"
+            "//\r\n")
+
+
+def t_gme():
+    import mtc_gme
+    from mtc_checker import check_mtc
+    from mtc_parser import split_sections, parse_mtc_file
+    # détection : dossier GME…, dossier mtc86 prioritaire, en-tête
+    if not mtc_gme.is_gme(r"D:\SKF\GME\GME2+\GME021\GME021B\GME2\GME021B.MTC"):
+        raise AssertionError("GME : dossier GME non reconnu")
+    if mtc_gme.is_gme(r"C:\V30_root\mtc86\GME2\MTC352.MTC", GME_PROG):
+        raise AssertionError("GME : un programme d'un dossier mtc86 n'est pas un GME")
+    if not mtc_gme.is_gme(r"C:\Travail\M0000000.MTC", GME_PROG):
+        raise AssertionError("GME : « GME » dans l'en-tête non reconnu")
+    if mtc_gme.is_gme(r"C:\Travail\MTC352.MTC", SAMPLE):
+        raise AssertionError("GME : programme MTC ordinaire pris pour un GME")
+    if mtc_gme.is_gme(r"C:\Travail\MTC352.MTC", "/ Machine reliee au GME 024\n" + SAMPLE):
+        raise AssertionError("GME : programme MTC citant un GME dans son historique pris pour un GME")
+    # découpage : séparateurs suivis d'un commentaire, sans perte ; inchangé hors GME
+    h, d, p = split_sections(GME_PROG, gme=True)
+    if "".join((h, d, p)) != GME_PROG or not p.startswith("//\t\t\t / PROGRAM") or "$include" not in h:
+        raise AssertionError("GME : découpage des sections")
+    if split_sections(GME_PROG)[2]:
+        raise AssertionError("GME : découpage d'un programme ordinaire modifié")
+    texts = [h, d, p]
+    inc = [("TEST.DEC", GME_DEC)]
+    keys = lambda probs: sorted(x["key"] for x in probs if x["sev"] != "info")  # noqa: E731
+    got = keys(check_mtc(texts, gme=True, include_texts=inc))
+    if got:
+        raise AssertionError(f"GME : programme correct signalé : {got}")
+    # sans le fichier $include : avertissement à la ligne $include, variables inconnues
+    probs = check_mtc(texts, gme=True, include_texts=[("TEST.DEC", None)])
+    if "chk.gme_include_missing" not in keys(probs) or "chk.undeclared" not in keys(probs):
+        raise AssertionError(f"GME : fichier $include absent : {keys(probs)}")
+    # appel mal formé, mauvais type, fonction inconnue
+    bad = p.replace("ASSIGNMEASJOB('Cal3_D1m',0;L45)", "ASSIGNMEASJOB('Cal3_D1m';L45)") \
+           .replace("ASSIGNMEASJOB('MJobB', 1, L45)", "ASSIGNMEASJOB('MJobB', 1, R45)").replace("ABS(", "ABZ(")
+    got = keys(check_mtc([h, d, bad], gme=True, include_texts=inc))
+    for key in ("chk.routine_args", "chk.routine_argtype", "chk.routine_unknown"):
+        if key not in got:
+            raise AssertionError(f"GME : {key} non signalé : {got}")
+    # fichier de déclarations ouvert seul
+    if not mtc_gme.is_declaration_file(r"D:\GME2\TEST.DEC", GME_DEC) or mtc_gme.is_declaration_file(r"D:\GME2\T.MTC", GME_DEC):
+        raise AssertionError("GME : fichier de déclarations")
+    got = keys(check_mtc([GME_DEC, "", ""], gme=True, decl_only=True))
+    if got:
+        raise AssertionError(f"GME : fichier de déclarations seul signalé : {got}")
+    # registre de révision d'un GME : trouvé par le commentaire de sa déclaration (R199, R240…)
+    import re
+    from translations import tr
+    from mtc_parser import revision_register, extract_revision
+    prog199 = GME_PROG.replace("R255\t\t'Revision\r\n", "R199\t\t'Date dernière compilation\r\nR255\t\tCompteur\r\n") \
+                      .replace("L0\tR255=010126", "L0\tR199=211226\r\n\tR255=7")
+    if revision_register(prog199, gme=True) != "R199" or extract_revision(prog199, "R199")[1] != "211226":
+        raise AssertionError("GME : registre de révision R199 non trouvé")
+    if revision_register(prog199, gme=False) != "R255":
+        raise AssertionError("GME : registre de révision changé pour un programme ordinaire")
+    if revision_register(GME_PROG.replace("'Revision", "'Date du programme").replace("R255", "R240"), gme=True) != "R240":
+        raise AssertionError("GME : registre de révision R240 (« Date du programme ») non trouvé")
+    if revision_register(GME_PROG, gme=True) != "R255":
+        raise AssertionError("GME : registre de révision par défaut")
+    h2, d2, p2 = split_sections(prog199, gme=True)
+    probs = check_mtc([h2, d2, p2], gme=True, include_texts=inc, rev_pattern=re.compile(r'\d{6}(?:\.\d{3})?'))
+    if any(x["key"] in ("chk.no_r255", "chk.bad_r255") for x in probs):
+        raise AssertionError("GME : révision R199 signalée")
+    bad199 = prog199.replace("R199=211226", "R199=2112")
+    probs = check_mtc(list(split_sections(bad199, gme=True)), gme=True, include_texts=inc,
+                      rev_pattern=re.compile(r'\d{6}(?:\.\d{3})?'))
+    hit = [x for x in probs if x["key"] == "chk.bad_r255"]
+    if not hit or hit[0]["args"].get("reg") != "R199" or "R199" not in tr(hit[0]["key"], **hit[0]["args"]):
+        raise AssertionError(f"GME : mauvaise révision R199 non signalée : {[x['key'] for x in probs]}")
+    # lecture depuis le disque : $include cherché sans tenir compte de la casse
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = os.path.join(tmp, "GME2")
+        os.makedirs(folder)
+        path = os.path.join(folder, "TEST.MTC")
+        with open(path, "wb") as f:
+            f.write(GME_PROG.encode("cp1252"))
+        with open(os.path.join(folder, "test.dec"), "wb") as f:
+            f.write(GME_DEC.encode("cp1252"))
+        data = parse_mtc_file(path)
+        if not data["gme"] or not data["programme"].startswith("//\t\t\t / PROGRAM"):
+            raise AssertionError("GME : ouverture du fichier")
+        read = mtc_gme.read_includes(path, [data["history"], data["declarations"], data["programme"]])
+        if read != [("TEST.DEC", GME_DEC)]:
+            raise AssertionError(f"GME : lecture du fichier $include : {read}")
+
+
 LOGIC_TESTS = [("imports", t_imports), ("traductions", t_translations), ("lecture/écriture", t_parser_roundtrip),
                ("contrôles", t_checker), ("outils", t_tools), ("grafcets", t_grafcet), ("ouverture par numéro", t_locate), ("association .mtc", t_assoc),
-               ("rechercher/remplacer", t_replace_core), ("rapport de modifications", t_change_report), ("fiche de tests", t_line_map_sheet), ("alignement", t_alignment), ("placement des conditions", t_place_conditions), ("forçage en transition", t_forcing_bar), ("grafcet complet", t_grafcet_coverage), ("lot du 04/11", t_batch_0411), ("1.14.0 : MTC90, séries, EPROM", t_batch_1140), ("1.14.2 : historique des compilations", t_compile_history), ("1.15.0 : compilation d'une archive", t_archive_compile), ("1.15.0 : étape 0 de fin", t_step0_end), ("MTC90 : 24 sorties SIO", t_mtc90_sio24), ("1.15.1 : dossier au nom non DOS", t_dos_dirname), ("1.15.2 : forçage en branche", t_forcing_branch), ("1.15.3 : double espace", t_double_space), ("1.16.0 : adresses libres par carte, export des séparations", t_free_card), ("1.16.0 : plans de câblage BI / BO", t_io_plans),
+               ("rechercher/remplacer", t_replace_core), ("rapport de modifications", t_change_report), ("fiche de tests", t_line_map_sheet), ("alignement", t_alignment), ("placement des conditions", t_place_conditions), ("forçage en transition", t_forcing_bar), ("grafcet complet", t_grafcet_coverage), ("lot du 04/11", t_batch_0411), ("1.14.0 : MTC90, séries, EPROM", t_batch_1140), ("1.14.2 : historique des compilations", t_compile_history), ("1.15.0 : compilation d'une archive", t_archive_compile), ("1.15.0 : étape 0 de fin", t_step0_end), ("MTC90 : 24 sorties SIO", t_mtc90_sio24), ("1.15.1 : dossier au nom non DOS", t_dos_dirname), ("1.15.2 : forçage en branche", t_forcing_branch), ("1.15.3 : double espace", t_double_space), ("1.16.0 : adresses libres par carte, export des séparations", t_free_card), ("1.16.0 : plans de câblage BI / BO", t_io_plans), ("1.17.0 : programmes de GME", t_gme),
                ("aide", t_help), ("envoi vers V30_root", t_v30_send), ("dossier utilisateur", t_user_dir_recovery), ("compilation sans DOSBox", t_compile), ("éditeur PL/M (.P86)", t_p86),
                ("fichiers du projet", t_project_files), ("menu de l'exec", t_exec_menu), ("menus de l'exec (MTC358)", t_exec_menus_358), ("équations (recherche)", t_equations), ("opérateurs et flags", t_spaced_and_flags), ("bloc-notes", t_notes), ("R255 automatique", t_next_revision), ("grafcet : divergences", t_grafcet_divergence), ("grafcet : conditions lisibles", t_grafcet_receptivity), ("grafcet : alignement, transitions, coudes", t_grafcet_layout_rules), ("contrôles de logique", t_logic_checks), ("lot du 02/11", t_batch_0211), ("injection MTC90", t_inject), ("compilation ratée : .HEX remis", t_compile_restore), ("EPROM (barre d'état)", t_eprom), ("lot du 03/11", t_batch_0311),
                ("fichiers du dossier tests", t_user_files)]

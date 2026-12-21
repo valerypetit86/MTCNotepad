@@ -3,6 +3,7 @@ import re
 import codecs
 
 from translations import tr
+import mtc_gme
 
 # Ligne ne contenant que "//" (suivie éventuellement d'espaces / tabulations)
 RE_SEPARATOR = re.compile(r'^//[ \t]*\r?$', re.MULTILINE)
@@ -15,18 +16,64 @@ DEFAULT_ORDER = ["history", "declarations", "programme"]
 FRENCH_LETTERS = set("àâäçéèêëîïôöùûüÿÀÇÉÈ")
 
 
-def extract_r255_revision(content):
+DEFAULT_REV_REGISTER = "R255"
+# GME (1.17.0) : le registre de révision est celui dont le commentaire de déclaration cite une date et la compilation,
+# le programme ou la version (« date dernière compilation » R199, « Date du programme » R240 sur MGIL7,
+# « Date du la derniere version du programme » R255 sur GME021B).
+REV_COMMENT_WORDS = ("compil", "program", "version")
+RE_REV_DECL = re.compile(r'^(R\d+)(?:/\S*)?(?:\[[^\]]*\])?[ \t]+(\S.*)$', re.IGNORECASE)
+
+
+class Revision(str):
+    """Valeur de révision (texte) qui connaît son registre (R255, ou R199 / R240 sur un GME) : reg."""
+    def __new__(cls, value, reg=DEFAULT_REV_REGISTER):
+        obj = super().__new__(cls, value)
+        obj.reg = reg
+        return obj
+
+
+def rev_register_of(value):
+    """Registre d'une valeur de révision (Revision) ; R255 pour un texte ordinaire."""
+    return getattr(value, "reg", DEFAULT_REV_REGISTER)
+
+
+def _fold(text):
+    """Minuscules sans accents : « Dernière » -> « derniere »."""
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", text) if not unicodedata.combining(c)).lower()
+
+
+def is_revision_comment(comment):
+    folded = _fold(comment)
+    return "date" in folded and any(w in folded for w in REV_COMMENT_WORDS)
+
+
+def revision_register(content, gme=False):
+    """Registre qui porte la révision : R255, sauf sur un GME, où c'est le premier registre Rnnn déclaré (historique
+    et déclarations, pas le programme) dont le commentaire contient « date » et « compil… », « program… » ou
+    « version ». R255 si aucun ne correspond."""
+    if not gme or not content:
+        return DEFAULT_REV_REGISTER
+    head = "".join(split_sections(content, True)[:2])
+    for line in re.split(r'\r\n|\r|\n', head):
+        m = RE_REV_DECL.match(line)
+        if m and is_revision_comment(m.group(2)):
+            return m.group(1).upper()
+    return DEFAULT_REV_REGISTER
+
+
+def extract_revision(content, reg=DEFAULT_REV_REGISTER):
     """
-    Analyse un texte MTC et extrait la révision R255 au format 'R255 = xxxxx'.
-    Seule la valeur est conservée : le commentaire éventuel qui la suit est ignoré.
+    Analyse un texte MTC et extrait la révision au format 'R255 = xxxxx' (reg : registre de révision, R255 par
+    défaut ; R199, R240… sur un GME). Seule la valeur est conservée : le commentaire éventuel qui la suit est ignoré.
     """
-    rev_match = re.search(r'\bR255\s*([=–\-])\s*([^\r\n]+)', content, re.IGNORECASE)
+    rev_match = re.search(r'\b' + re.escape(reg) + r'\s*([=–\-])\s*([^\r\n]+)', content, re.IGNORECASE)
     if rev_match:
         sep = rev_match.group(1)
         raw_val = rev_match.group(2).strip()
         m = re.match(r'\d+(?:\.\d+)?', raw_val) or re.match(r'\S+', raw_val)
         val = m.group(0) if m else raw_val
-        return f"R255 {sep} {val}", val
+        return f"{reg} {sep} {val}", val
     else:
         rev_fallback = re.search(r'\b(R\d+[-]?\d+)\b', content)
         if rev_fallback:
@@ -35,6 +82,11 @@ def extract_r255_revision(content):
             val = parts[1] if len(parts) > 1 else val_full
             return val_full, val
     return "N/A", ""
+
+
+def extract_r255_revision(content):
+    """Révision portée par R255 (programmes MTC80 / MTC86 / MTC90) : voir extract_revision."""
+    return extract_revision(content, DEFAULT_REV_REGISTER)
 
 
 def detect_eol(content):
@@ -94,7 +146,7 @@ def decode_content(raw, forced=None):
     return best[1], best[2]
 
 
-def split_sections(content):
+def split_sections(content, gme=False):
     """
     Découpe le contenu SANS PERTE en trois sections consécutives :
       - historique    : du début (premier '//') jusqu'à la balise DECLARATIONS
@@ -103,8 +155,13 @@ def split_sections(content):
                         second '//' (vide si la balise est absente)
       - programme     : à partir du second '//'
     history + declarations + programme == content
+    gme : programme de GME, dont les séparateurs peuvent être suivis d'un commentaire
+    (« //<TAB><TAB><TAB> / PROGRAM BEGINNING »).
     """
-    separators = [m.start() for m in RE_SEPARATOR.finditer(content)]
+    if gme:
+        separators = mtc_gme.separators(content)
+    else:
+        separators = [m.start() for m in RE_SEPARATOR.finditer(content)]
 
     pos_prog = separators[1] if len(separators) >= 2 else -1
     limit = pos_prog if pos_prog != -1 else len(content)
@@ -145,8 +202,10 @@ def parse_mtc_file(file_path, forced_encoding=None):
     if "\x00" in content:
         raise IOError(tr("err.null_bytes"))
 
-    revision_value, _ = extract_r255_revision(content)
-    history, declarations, programme = split_sections(content)
+    gme = mtc_gme.is_gme(file_path, content)
+    rev_reg = revision_register(content, gme)
+    revision_value, _ = extract_revision(content, rev_reg)
+    history, declarations, programme = split_sections(content, gme)
 
     # Sécurité : la découpe ne doit jamais perdre un seul caractère
     if history + declarations + programme != content:
@@ -162,6 +221,8 @@ def parse_mtc_file(file_path, forced_encoding=None):
         'bom': has_bom,
         'eol': detect_eol(content),
         'encoding': encoding,
+        'gme': gme,
+        'rev_reg': rev_reg,
     }
 
 

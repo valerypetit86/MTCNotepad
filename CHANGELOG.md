@@ -1,3 +1,22 @@
+## 1.17.0 - 2026-12-21
+
+### Programmes de GME (GME2, GME2+)
+- **Reconnaissance** : programme rangé dans un dossier dont le nom commence par `GME` (`D:\GME2`, `…\GME2+\GME021\…`), ou dont le commentaire d'en-tête cite « GME » et qui déclare des adresses `GIO` / `MP` ou contient `$include` (un programme MTC qui cite seulement un GME dans son historique n'est pas concerné). Un dossier `mtc80` / `mtc86` / `mtc90` reste prioritaire.
+- **Découpage** : séparateurs `//` suivis d'un commentaire (`//<TAB><TAB><TAB> / DECLARATIONS`, GME2) reconnus ; auparavant tout le programme arrivait dans l'onglet Historique (MGIL7.MTC).
+- **`$include`** : le fichier de déclarations appelé (`GME021B.DEC`, extension quelconque) est lu dans le dossier du programme, sans tenir compte de la casse ; ses variables, séquences, adresses et routines `USER:` sont connues de la vérification. Fichier introuvable : avertissement sur la ligne `$include`. Auparavant : 72 variables signalées non déclarées dans GME021B.MTC.
+- **Routines** : une routine `USER:Nom(...)` appelée sans préfixe (`ASSIGNMEASJOB('MJobA',0;L45)`) est contrôlée (nombre et type des arguments) ; libellés entre apostrophes ignorés ; virgule acceptée à la place du point-virgule (`ASSIGNMEASJOB('Jeu', 0, L50)` compilé sans erreur sur MGIL7).
+- **Calculs** : fonctions `ABS` et `SIN` reconnues.
+- **Registre de révision** : sur un GME, premier registre `Rnnn` déclaré dont le commentaire contient « date » et « compil… », « program… » ou « version » (sans tenir compte des accents ni de la casse) ; R255 si aucun. Relevé : R199 « date dernière compilation », R240 « Date du programme » (MGIL7), R255 « Date du la derniere version du programme » (GME021B). Ce registre remplace R255 partout : barre d'état et double-clic, vérification, révision inchangée et incrément automatique à l'enregistrement, nom des archives, rapport des modifications, cartouches (programme, grafcets, fiche d'essai, dossier machine). Programmes MTC80 / MTC86 / MTC90 : R255 comme avant.
+- **Déclarations** : adresses à type long (`2/MP/16`, `4/CUSEQ/00`) ; réglages de liaison série entre crochets (`[baud=9600]`) non signalés.
+- **Fichier de déclarations ouvert seul** (programme GME sans séparateur et dont l'extension n'est pas `.MTC`) : ni séparateurs, ni R255, ni variables inutilisées.
+- Contrôles du menu de l'exec MTC86 non appliqués aux GME.
+- **Compilation** : non proposée (compilée sur la machine, menu 4.4, F6) ; « Compiler… » n'est pas affiché dans le menu Outils.
+- Aide : page « Programmes de GME ».
+- Vérifié sur GME021B.MTC + GME021B.DEC et SAMPLE.MTC (GME2+), MGIL7.MTC (GME2) : plus aucune erreur ni avertissement dû au format GME.
+
+### Tests
+- Test « 1.17.0 : programmes de GME » (détection, découpage, `$include`, appels, fichier de déclarations seul, registre de révision R199 / R240).
+
 ## 1.16.0 - 2026-12-21
 
 ### Table des mnémoniques

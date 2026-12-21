@@ -27,6 +27,7 @@ from PyQt6.QtGui import QPainterPath, QFontMetrics, QKeySequence, QShortcut
 
 from grafcet_place import place_conditions
 from toast import notify
+from mtc_parser import rev_register_of
 
 
 def draw_title_block(painter, rect, cells, label_pt=7, value_pt=11):
@@ -1384,7 +1385,9 @@ class GrafcetDialog(QDialog):
         main = self.parent()
         path = getattr(main, "current_file_path", None) or ""
         plc = os.path.splitext(os.path.basename(path))[0] or "—"
-        rev = str(getattr(main, "current_rev_value", "") or "—")
+        from mtc_parser import Revision
+        get = getattr(main, "revision_reg", None)
+        rev = Revision(str(getattr(main, "current_rev_value", "") or "—"), get() if callable(get) else "R255")
         return plc, rev, datetime.date.today().strftime("%d/%m/%Y")
 
     def export_pdf(self):
@@ -1475,7 +1478,7 @@ class GrafcetDialog(QDialog):
                     (tr("graf.cart_plc"), plc, 20),
                     (tr("graf.cart_grafcet"), f"{seq}T" if seq is not None else "", 8),
                     (tr("graf.cart_decl"), decl, 38),
-                    (tr("graf.cart_rev"), rev, 14),
+                    (tr("graf.cart_rev", reg=rev_register_of(rev)), rev, 14),
                     (tr("graf.cart_date"), today, 11),
                     (tr("graf.cart_page"), f"{i + 1} / {len(self._scenes)}", 9),
                 ]

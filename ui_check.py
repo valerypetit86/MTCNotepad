@@ -347,6 +347,27 @@ class CheckMixin:
                 editor.SendScintilla(QsciScintilla.SCI_SETINDICATORCURRENT, ind)
                 editor.SendScintilla(QsciScintilla.SCI_INDICATORCLEARRANGE, 0, size)
 
+    def gme_check_args(self, texts):
+        """1.17.0 : programme de GME (dossier GME…, ou « GME » dans l'en-tête) : séparateurs commentés, fichier
+        $include lu dans le dossier du programme (relu seulement s'il a changé), fichier de déclarations seul."""
+        import mtc_gme
+        path = self.current_file_path
+        if not mtc_gme.is_gme(path, texts[0] if texts else ""):
+            return {}
+        names = mtc_gme.includes(texts)
+        key = [path]
+        for name in names:
+            found = mtc_gme.find_include(path, name)
+            try:
+                key.append((name, found, os.path.getmtime(found) if found else None))
+            except OSError:
+                key.append((name, found, None))
+        cache = getattr(self, "_gme_include_cache", None)
+        if cache is None or cache[0] != key:
+            self._gme_include_cache = (key, mtc_gme.read_includes(path, texts))
+        return {"gme": True, "include_texts": self._gme_include_cache[1],
+                "decl_only": mtc_gme.is_declaration_file(path, "".join(texts))}
+
     def run_check(self):
         """Analyse le code en cours, souligne les anomalies et met à jour la liste."""
         self.check_timer.stop()
@@ -359,7 +380,8 @@ class CheckMixin:
             return
 
         texts = [ed.text() for ed in self.editors_top]
-        self.problems = check_mtc(texts, self.exclusion_words(), RE_REV_FORMAT, self.check_unused)
+        gme_args = self.gme_check_args(texts)
+        self.problems = check_mtc(texts, self.exclusion_words(), RE_REV_FORMAT, self.check_unused, **gme_args)
         # 1.14.0 : écritures et capacités propres à la série (dossier mtc80 / mtc86 / mtc90)
         try:
             import mtc_series
@@ -399,14 +421,15 @@ class CheckMixin:
                 self.problems.sort(key=lambda p: (rank[p["sev"]], p["tab"], p["line"], p["col"]))
             except Exception:
                 pass
-        try:                                   # groupes /' du menu de l'exec (titres, fermeture, place)
-            import exec_menu
-            groups, outside, marks = exec_menu.analyse(texts)
-            self.problems += exec_menu.problem_list(groups, outside, marks)
-            rank = {"error": 0, "warning": 1, "info": 2}
-            self.problems.sort(key=lambda p: (rank[p["sev"]], p["tab"], p["line"], p["col"]))
-        except Exception:
-            pass
+        if not gme_args:                       # GME : pas de menu de l'exec MTC86
+            try:                               # groupes /' du menu de l'exec (titres, fermeture, place)
+                import exec_menu
+                groups, outside, marks = exec_menu.analyse(texts)
+                self.problems += exec_menu.problem_list(groups, outside, marks)
+                rank = {"error": 0, "warning": 1, "info": 2}
+                self.problems.sort(key=lambda p: (rank[p["sev"]], p["tab"], p["line"], p["col"]))
+            except Exception:
+                pass
         dlg = getattr(self, "_grafcet_dlg", None)
         if dlg is not None and dlg.isVisible():
             dlg.refresh()                      # le grafcet suit le programme (zoom et position conservés)

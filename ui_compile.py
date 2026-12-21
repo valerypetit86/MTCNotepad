@@ -110,7 +110,20 @@ class CompileMixin:
         pour un fichier du réseau (J:, \\serveur\…) : la compilation écrit le .HEX et les listings à côté du .MTC, et
         les dossiers du réseau ne sont jamais modifiés. Les outils sont pris dans V30_root (fenêtre Compiler)."""
         path = path if path is not None else self.current_file_path
-        return bool(path) and not is_network_path(path)
+        return bool(path) and not is_network_path(path) and not self.is_gme_program(path)
+
+    def is_gme_program(self, path=None):
+        """1.17.0 : programme de GME, compilé sur la machine elle-même (menu 4.4, F6) : pas de compilation ici."""
+        import mtc_gme
+        path = path if path is not None else self.current_file_path
+        head = ""
+        editors = getattr(self, "editors_top", None)
+        if editors and path == self.current_file_path:
+            try:
+                head = editors[0].text()
+            except (RuntimeError, AttributeError):
+                head = ""
+        return mtc_gme.is_gme(path, head)
 
     def update_compile_action(self):
         """Compiler : affiché pour tout programme ouvert depuis ce PC, masqué pour un fichier du réseau."""
@@ -131,6 +144,9 @@ class CompileMixin:
         path = self.current_file_path
         if not path:
             QMessageBox.information(self, tr("bld.title_short"), tr("bld.no_file"))
+            return
+        if self.is_gme_program(path):
+            QMessageBox.information(self, tr("bld.title_short"), tr("bld.gme"))
             return
         if not self.compile_allowed(path):
             QMessageBox.information(self, tr("bld.title_short"), tr("bld.network"))
