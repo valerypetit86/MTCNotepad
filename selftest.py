@@ -1886,6 +1886,14 @@ def gui_smoke():
     names = [e.get("name") or e.get("title") for e in ents]
     if names != ["FLAGS", "L105", "DT8/LT8"] or ents[2]["counts"] != (1, 1):
         raise AssertionError(f"mnémoniques : {names} {[e.get('counts') for e in ents]}")
+    # 1.15.5 : séparations affichées, adresses libres comprises, placées dans leur carte
+    t3 = ["//\n", "/ ENTREES\nSQ1\t32/BI/05\t'a'\nSQ2\t32/BI/08\t'b'\n/ SORTIES\nYV1\t128/BO/02\t'c'\n", "SQ1\tYV1\n"]
+    seq = [e["title"] if e["kind"] == "sep" else e["addr"] + ("*" if e["free"] else "")
+           for e in tools_view.mnemonic_entries(t3, _mt.variable_table(t3, True, True, "86"), {}, True)]
+    if seq[:8] != ["ENTREES", "32/BI/00*", "32/BI/01*", "32/BI/02*", "32/BI/03*", "32/BI/04*", "32/BI/05", "32/BI/06*"] \
+            or seq[seq.index("SORTIES") - 1] != "32/BI/31*" or seq[seq.index("SORTIES") + 3] != "128/BO/02" \
+            or len(seq) != 2 + 32 + 32:
+        raise AssertionError(f"mnémoniques : adresses libres avec séparations {seq}")
     import grafcet_view as _gv
     if _gv.best_page_layout(2000, 300, 210, 297)[0] is not True or _gv.best_page_layout(300, 2000, 210, 297)[0]:
         raise AssertionError("impression des grafcets : orientation de la page")

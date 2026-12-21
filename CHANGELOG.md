@@ -2,6 +2,7 @@
 
 ### Table des mnémoniques
 - Adresses libres BI / BO : de **/00** à la fin de chaque carte. MTC80 / MTC86 : /31 (32 E/S) ; MTC90 : /23 pour les cartes 0, 1, 6, 7 (24 E/S) ; série inconnue : fin du groupe de 8 entamé. Auparavant, seulement entre le premier et le dernier bit déclaré.
+- Séparations affichées : les adresses libres sont aussi listées, chacune à sa place dans sa carte (après l'adresse déclarée qui la précède). Auparavant, elles n'apparaissaient pas dans ce mode.
 - Export Excel : les séparations affichées sont conservées (titre en gras sur fond gris, sur toute la largeur).
 
 ### Relevé des valeurs SA / R

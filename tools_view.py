@@ -104,7 +104,42 @@ def mnemonic_entries(texts, rows, counts, separators=False):
             result.append({"kind": "sep", "title": h, "tab": tab, "line": n})
         result.append(e)
         prev = (tab, line)
-    return result
+    return _place_free(result, [e for e in out if e["free"]])
+
+
+def _place_free(result, free):
+    """Mode séparations (ordre du fichier) : chaque adresse libre BI / BO juste après l'adresse déclarée de la même
+    carte qui la précède ; avant le premier bit déclaré de la carte : juste avant celui-ci."""
+    from mtc_tools import RE_IO_ADDR
+    if not free:
+        return result
+
+    def card_bit(e):
+        m = RE_IO_ADDR.match(e.get("addr") or "")
+        return ((int(m.group(1)), m.group(2).upper()), int(m.group(3))) if m else (None, None)
+    declared = {}
+    for e in result:
+        if e["kind"] == "var":
+            card, bit = card_bit(e)
+            if card is not None:
+                declared.setdefault(card, []).append((bit, id(e)))
+    before, after = {}, {}
+    for f in sorted(free, key=lambda f: card_bit(f)[1]):
+        card, bit = card_bit(f)
+        bits = sorted(declared.get(card, []))
+        if not bits:
+            continue
+        lower = [k for b, k in bits if b < bit]
+        if lower:
+            after.setdefault(max((b, k) for b, k in bits if b < bit)[1], []).append(f)
+        else:
+            before.setdefault(bits[0][1], []).append(f)
+    placed = []
+    for e in result:
+        placed += before.get(id(e), [])
+        placed.append(e)
+        placed += after.get(id(e), [])
+    return placed
 
 
 ADDR_TYPES = ("BI", "BO", "TM")             # types dont l'adresse est affichée (xx/BI/yy, xx/BO/yy, xx/TM/yy)

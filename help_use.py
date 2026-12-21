@@ -544,7 +544,7 @@ la fin de la carte : <b>/31</b> en MTC80 / MTC86 (32 E/S), <b>/23</b> en MTC90 (
 groupe de 8 entamé. <br><b>Exemple (MTC86) :</b> 32/BI/05 et 32/BI/08 déclarés → 32/BI/00 à 04, 06, 07 et 09 à 31.
 Utile pour trouver une entrée ou une sortie disponible.</li>
 <li><b>Séparations</b> : affiche les déclarations dans l'ordre du programme, avec les titres de la partie
-déclarations.</li>
+déclarations. Les adresses libres y figurent aussi, à leur place dans leur carte.</li>
 </ul>
 <h3>2) Raccordement</h3>
 <p>La colonne <b>Raccordement</b> indique où se branche chaque entrée / sortie :</p>
@@ -1449,7 +1449,8 @@ drawing.</p>
 end of the board: <b>/31</b> on MTC80 / MTC86 (32 I/O), <b>/23</b> on MTC90 (24 I/O); unknown series: end of the
 started group of 8. <br><b>Example (MTC86):</b> 32/BI/05 and 32/BI/08 declared → 32/BI/00 to 04, 06, 07 and 09 to 31.
 Useful to find a spare input or output.</li>
-<li><b>Separators</b>: shows the declarations in program order, with the titles of the declarations part.</li>
+<li><b>Separators</b>: shows the declarations in program order, with the titles of the declarations part. Free
+addresses are shown too, at their place in their board.</li>
 </ul>
 <h3>2) Connection</h3>
 <p>The <b>Connection</b> column shows where each input / output is connected:</p>
