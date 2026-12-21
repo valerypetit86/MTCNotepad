@@ -1,4 +1,4 @@
-## 1.15.5 - 2026-12-21
+## 1.16.0 - 2026-12-21
 
 ### Table des mnémoniques
 - Adresses libres BI / BO : de **/00** à la fin de chaque carte. MTC80 / MTC86 : /31 (32 E/S) ; MTC90 : /23 pour les cartes 0, 1, 6, 7 (24 E/S) ; série inconnue : fin du groupe de 8 entamé. Auparavant, seulement entre le premier et le dernier bit déclaré.
