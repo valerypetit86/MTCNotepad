@@ -1,6 +1,6 @@
 """Fenêtres associées à mtc_tools : table des mnémoniques et plan du programme."""
 from PyQt6.QtCore import Qt, QTimer
-from PyQt6.QtGui import QBrush, QColor, QFont
+from PyQt6.QtGui import QBrush, QColor, QFont, QKeySequence, QShortcut
 from PyQt6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLineEdit, QPushButton, QLabel, QTableWidget,
     QTableWidgetItem, QAbstractItemView, QFileDialog, QMessageBox, QTreeWidget, QTreeWidgetItem,
@@ -104,7 +104,42 @@ def mnemonic_entries(texts, rows, counts, separators=False):
             result.append({"kind": "sep", "title": h, "tab": tab, "line": n})
         result.append(e)
         prev = (tab, line)
-    return result
+    return _place_free(result, [e for e in out if e["free"]])
+
+
+def _place_free(result, free):
+    """Mode séparations (ordre du fichier) : chaque adresse libre BI / BO juste après l'adresse déclarée de la même
+    carte qui la précède ; avant le premier bit déclaré de la carte : juste avant celui-ci."""
+    from mtc_tools import RE_IO_ADDR
+    if not free:
+        return result
+
+    def card_bit(e):
+        m = RE_IO_ADDR.match(e.get("addr") or "")
+        return ((int(m.group(1)), m.group(2).upper()), int(m.group(3))) if m else (None, None)
+    declared = {}
+    for e in result:
+        if e["kind"] == "var":
+            card, bit = card_bit(e)
+            if card is not None:
+                declared.setdefault(card, []).append((bit, id(e)))
+    before, after = {}, {}
+    for f in sorted(free, key=lambda f: card_bit(f)[1]):
+        card, bit = card_bit(f)
+        bits = sorted(declared.get(card, []))
+        if not bits:
+            continue
+        lower = [k for b, k in bits if b < bit]
+        if lower:
+            after.setdefault(max((b, k) for b, k in bits if b < bit)[1], []).append(f)
+        else:
+            before.setdefault(bits[0][1], []).append(f)
+    placed = []
+    for e in result:
+        placed += before.get(id(e), [])
+        placed.append(e)
+        placed += after.get(id(e), [])
+    return placed
 
 
 ADDR_TYPES = ("BI", "BO", "TM")             # types dont l'adresse est affichée (xx/BI/yy, xx/BO/yy, xx/TM/yy)
@@ -233,16 +268,17 @@ class MnemonicsDialog(QDialog):
 
     def refresh(self):
         texts = self._get_texts()
-        self._rows = variable_table(texts, self.chk_free.isChecked())
-        self._counts = Usage(texts).counts()
-        self._entries = mnemonic_entries(texts, self._rows, self._counts, self.chk_sep.isChecked())
-        editable = bool(self._edit_field) and self._can_edit()
-        t = self.table
         try:
             import mtc_series
             series = mtc_series.series_of(self._get_path() or "")
         except Exception:
             series = None
+        # adresses libres BI / BO : de /00 à la fin de la carte (MTC80/86 : /31, MTC90 : /23 ; sinon groupe de 8 entamé)
+        self._rows = variable_table(texts, self.chk_free.isChecked(), full_card=True, series=series)
+        self._counts = Usage(texts).counts()
+        self._entries = mnemonic_entries(texts, self._rows, self._counts, self.chk_sep.isChecked())
+        editable = bool(self._edit_field) and self._can_edit()
+        t = self.table
         self._filling = True
         t.setSortingEnabled(False)
         t.clearSpans()
@@ -478,12 +514,13 @@ class MnemonicsDialog(QDialog):
         if r and r["name"] and not r["free"]:
             self._show_refs(r["names"][0])
 
-    def visible_entries(self):
-        """Variables affichées (filtre, type et adresses libres pris en compte), dans l'ordre du tableau."""
+    def visible_entries(self, separators=False):
+        """Variables affichées (filtre, type et adresses libres pris en compte), dans l'ordre du tableau ; avec
+        `separators`, lignes de séparation affichées comprises (une séparation vide est déjà masquée)."""
         out = []
         for i in range(self.table.rowCount()):
             e = self._entry_at(i)
-            if e is not None and e["kind"] == "var" and not self.table.isRowHidden(i):
+            if e is not None and (e["kind"] == "var" or separators) and not self.table.isRowHidden(i):
                 out.append(e)
         return out
 
@@ -501,7 +538,10 @@ class MnemonicsDialog(QDialog):
             series = mtc_series.series_of(self._get_path() or "")
         except Exception:
             series = None
-        for e in self.visible_entries():
+        for e in self.visible_entries(separators=self.chk_sep.isChecked()):
+            if e["kind"] == "sep":
+                rows.append({"title": e["title"]})        # séparation affichée : conservée dans l'export
+                continue
             if e["free"]:
                 rows.append([e["addr"], "", e["type"], "", "", "", tr("mnem.free"), self._wire(series, e)])
                 continue
@@ -632,6 +672,10 @@ class ReadingDialog(QDialog):
         for col, w in enumerate((130, 110, 400)):
             self.table.setColumnWidth(col, w)
         self.table.itemChanged.connect(self._edited)
+        # Ctrl+C : copie des cellules sélectionnées (Ctrl+A puis Ctrl+C : tout le tableau, avec les titres)
+        copy_key = QShortcut(QKeySequence(QKeySequence.StandardKey.Copy), self.table)
+        copy_key.setContext(Qt.ShortcutContext.WidgetShortcut)
+        copy_key.activated.connect(self.copy_selection)
         lay.addWidget(self.table, 1)
         self.status = QLabel("")
         self.status.setStyleSheet("color: #606060;")
@@ -668,6 +712,28 @@ class ReadingDialog(QDialog):
 
     def _table_rows(self):
         return [[self._values.get(r["name"], ""), r["name"], r["comment"]] for r in self._rows]
+
+    def selection_text(self):
+        """Cellules sélectionnées en texte tabulé (lignes et colonnes de la sélection, dans l'ordre du tableau) ;
+        tout le tableau sélectionné : avec la ligne de titres, comme le bouton Copier. None si rien de sélectionné."""
+        t = self.table
+        rows = sorted({ix.row() for ix in t.selectedIndexes() if 0 <= ix.row() < len(self._rows)})
+        cols = sorted({ix.column() for ix in t.selectedIndexes()})
+        if not rows or not cols:
+            return None
+        data = self._table_rows()
+        lines = []
+        if len(rows) == len(self._rows) and len(cols) == t.columnCount():
+            lines.append("\t".join([tr("read.col_value"), tr("read.col_var"), tr("read.col_comment")]))
+        lines += ["\t".join(data[r][c] for c in cols) for r in rows]
+        return "\n".join(lines)
+
+    def copy_selection(self):
+        text = self.selection_text()
+        if text is None:
+            return
+        QApplication.clipboard().setText(text)
+        self.status.setText(tr("read.copied", n=len({ix.row() for ix in self.table.selectedIndexes()})))
 
     def copy(self):
         lines = ["\t".join([tr("read.col_value"), tr("read.col_var"), tr("read.col_comment")])]

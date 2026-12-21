@@ -574,6 +574,15 @@ set.chk_v30;Proposer « Envoyer vers V30_root » quand le programme correspond �
 cmp.prev_change;Modification précédente;Previous change;Föregående ändring
 cmp.next_change;Modification suivante;Next change;Nästa ändring
 rev.goto_tip;Double-clic : aller à la ligne R255;Double-click: go to the R255 line;Dubbelklick: gå till R255-raden
+plan.act_bi;Plans de câblage BI (MTC80/86)…;BI wiring plans (MTC80/86)…;BI-kopplingsplaner (MTC80/86)…
+plan.tip_bi;Classeur Excel : une feuille par carte d'entrées déclarée (broches z / b / d, noms des variables) et les étiquettes;Excel workbook: one sheet per declared input board (z / b / d pins, variable names) and the labels;Excel-arbetsbok: ett blad per deklarerat ingångskort och etiketterna
+plan.act_bo;Plans de câblage BO (MTC80/86)…;BO wiring plans (MTC80/86)…;BO-kopplingsplaner (MTC80/86)…
+plan.tip_bo;Classeur Excel : une feuille par carte de sorties déclarée (broches z / b / d, noms des variables);Excel workbook: one sheet per declared output board (z / b / d pins, variable names);Excel-arbetsbok: ett blad per deklarerat utgångskort
+plan.none_bi;Aucune entrée BI (adresse xx/BI/yy) dans les déclarations.;No BI input (address xx/BI/yy) in the declarations.;Ingen BI-ingång (adress xx/BI/yy) i deklarationerna.
+plan.none_bo;Aucune sortie BO (adresse xx/BO/yy) dans les déclarations.;No BO output (address xx/BO/yy) in the declarations.;Ingen BO-utgång (adress xx/BO/yy) i deklarationerna.
+plan.network;Choisir un dossier sur ce PC : rien n'est enregistré sur le réseau.;Choose a folder on this PC: nothing is saved on the network.;Välj en mapp på den här datorn: inget sparas i nätverket.
+plan.mtc90;Ces plans concernent les cartes MTC80 / MTC86 (connecteur z / b / d, 32 E/S) : programme MTC90, rien n'est créé.;These plans are for MTC80 / MTC86 boards (z / b / d connector, 32 I/O): MTC90 program, nothing is created.;Planerna gäller MTC80 / MTC86-kort: MTC90-program, inget skapas.
+plan.saved;Enregistré : {name} ({cards});Saved: {name} ({cards});Sparad: {name} ({cards})
 toast.saved;Enregistré : {name};Saved: {name};Sparad: {name}
 toast.saved_pages;PDF enregistré : {name} ({n} page(s));PDF saved: {name} ({n} page(s));PDF sparad: {name} ({n} sida/sidor)
 toast.open_folder;Ouvrir le dossier;Open folder;Öppna mappen

@@ -48,7 +48,47 @@ class CompileMixin:
         menu.addSeparator()
         menu.addAction(self.action_compile_root)
         self.create_p86_actions(menu)              # sources PL/M (.P86) : ui_p86.py
+        menu.addSeparator()
+        for kind in ("BI", "BO"):                 # plans de câblage des cartes MTC80/86 (io_plans.py)
+            act = QAction(tr(f"plan.act_{kind.lower()}"), self)
+            act.setToolTip(tr(f"plan.tip_{kind.lower()}"))
+            act.triggered.connect(lambda _c=False, k=kind: self.export_io_plans(k))
+            menu.addAction(act)
+            setattr(self, f"action_plan_{kind.lower()}", act)
         return menu
+
+    def export_io_plans(self, kind):
+        """Outils > Plans de câblage BI / BO (MTC80/86) : classeur Excel, une feuille par carte déclarée et, pour les
+        entrées, la feuille d'étiquettes. Jamais enregistré à côté d'un programme du réseau."""
+        import io_plans
+        import mtc_series
+        from toast import notify
+        if mtc_series.series_of(self.current_file_path or "") == "90":
+            QMessageBox.information(self, tr(f"plan.act_{kind.lower()}").rstrip(".…"), tr("plan.mtc90"))
+            return
+        texts = self.program_texts()
+        names = io_plans.io_names(texts, kind)
+        if not io_plans.cards_found(names, kind):
+            QMessageBox.information(self, tr(f"plan.act_{kind.lower()}").rstrip(".…"), tr(f"plan.none_{kind.lower()}"))
+            return
+        src = self.current_file_path or ""
+        stem = os.path.splitext(os.path.basename(src))[0] or "MTC"
+        folder = os.path.dirname(src) if src and not is_network_path(src) else os.path.expanduser("~/Documents")
+        path, _f = QFileDialog.getSaveFileName(self, tr(f"plan.act_{kind.lower()}").rstrip(".…"),
+                                               os.path.join(folder, f"{stem}_plans_{kind}.xlsx"), "Excel (*.xlsx)")
+        if not path:
+            return
+        if not path.lower().endswith(".xlsx"):
+            path += ".xlsx"
+        if is_network_path(path):
+            QMessageBox.warning(self, tr("common.warning"), tr("plan.network"))
+            return
+        try:
+            cards = io_plans.write_plans(path, texts, kind)
+        except OSError:
+            QMessageBox.warning(self, tr("common.warning"), tr("graf.export_error", path=path))
+            return
+        notify(self, tr("plan.saved", name=os.path.basename(path), cards=", ".join(cards)), path)
 
     def in_compile_root(self, path=None):
         """True si le fichier est dans V30_root (dossier choisi pour la compilation ou C:\\V30_root)."""

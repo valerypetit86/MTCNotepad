@@ -1,3 +1,16 @@
+## 1.15.5 - 2026-12-21
+
+### Table des mnémoniques
+- Adresses libres BI / BO : de **/00** à la fin de chaque carte. MTC80 / MTC86 : /31 (32 E/S) ; MTC90 : /23 pour les cartes 0, 1, 6, 7 (24 E/S) ; série inconnue : fin du groupe de 8 entamé. Auparavant, seulement entre le premier et le dernier bit déclaré.
+- Séparations affichées : les adresses libres sont aussi listées, chacune à sa place dans sa carte (après l'adresse déclarée qui la précède). Auparavant, elles n'apparaissaient pas dans ce mode.
+- Export Excel : les séparations affichées sont conservées (titre en gras sur fond gris, sur toute la largeur).
+
+### Outils
+- **Plans de câblage BI / BO (MTC80/86)** : classeur Excel prêt à imprimer, construit d'après les déclarations, avec la présentation des classeurs « MTC-BI » / « MTC-BO » du service et sans macro. Une feuille par carte déclarée, adresses au format xx/BI/xx, xxx/BI/xx, xx/BO/xx ou xxx/BO/xx (les scripts Excel se limitaient à BI34–BI37 et 132BO–134BO), dans la présentation de la feuille « exemple ». Connecteur z / b / d avec le nom de chaque E/S à sa broche ; une E/S libre laisse sa case vide ; un nom trop long pour sa case passe à la taille de police inférieure jusqu'à ce qu'il tienne. Classeur BI : feuille « Afficheur » (une étiquette par carte d'entrées, 8 × 4 noms, taille réelle). Réservé aux MTC80 / MTC86. Enregistrement sur ce PC uniquement.
+
+### Relevé des valeurs SA / R
+- **Ctrl+C** copie les cellules sélectionnées ; après Ctrl+A, tout le tableau avec ses titres.
+
 ## 1.15.4 - 2026-12-10
 
 ### Grafcets

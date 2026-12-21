@@ -2,8 +2,8 @@ import os
 import sys
 
 APP_NAME = "MTC Notepad"
-__version__ = "1.15.4"
-BUILD_DATE = "2026-12-10"
+__version__ = "1.15.5"
+BUILD_DATE = "2026-12-21"
 COMPANY = "SKF"
 DEPARTMENT = "Service méthode"
 AUTHOR = "Valery Petit"

@@ -108,9 +108,23 @@ def machine_sheets(texts, labels, info, problems=None):
 RE_IO_ADDR = re.compile(r'^(\d+)/(BI|BO)/(\d+)$', re.IGNORECASE)
 
 
-def free_addresses(rows):
+def card_last_bit(module, kind, top, series=None):
+    """Dernier bit d'une carte d'E/S : MTC80/86, toujours 32 E/S -> /31 ; MTC90, cartes connues (24 E/S) -> /23 ;
+    sinon (série inconnue) fin du groupe de 8 entamé par le dernier bit déclaré (/11 -> /15, /05 -> /07)."""
+    if series in ("80", "86"):
+        return max(31, top)
+    if series == "90":
+        from mtc_series import MTC90_IO
+        last = MTC90_IO.get((str(module), kind))
+        if last is not None:
+            return max(last, top)
+    return top // 8 * 8 + 7
+
+
+def free_addresses(rows, full_card=False, series=None):
     """Adresses BI / BO non déclarées situées entre deux bits déclarés d'un même module :
-    [{name:'', addr, type, free:True, ...}]. Ex. 32/BI/05 et 32/BI/08 déclarés -> 32/BI/06 et 32/BI/07."""
+    [{name:'', addr, type, free:True, ...}]. Ex. 32/BI/05 et 32/BI/08 déclarés -> 32/BI/06 et 32/BI/07.
+    `full_card` (table des mnémoniques) : de /00 à la fin de la carte (card_last_bit)."""
     groups = {}
     for r in rows:
         m = RE_IO_ADDR.match(r["addr"])
@@ -120,16 +134,21 @@ def free_addresses(rows):
             g["width"] = max(g["width"], len(m.group(3)))
     free = []
     for (module, kind), g in groups.items():
-        for bit in range(min(g["bits"]), max(g["bits"]) + 1):
+        if full_card:
+            first, last, width = 0, card_last_bit(module, kind, max(g["bits"]), series), max(g["width"], 2)
+        else:
+            first, last, width = min(g["bits"]), max(g["bits"]), g["width"]
+        for bit in range(first, last + 1):
             if bit not in g["bits"]:
-                free.append({"name": "", "names": [], "addr": f"{module}/{kind}/{bit:0{g['width']}d}",
+                free.append({"name": "", "names": [], "addr": f"{module}/{kind}/{bit:0{width}d}",
                              "type": kind, "restr": "", "comment": "", "tab": None, "line": None, "free": True})
     return free
 
 
-def variable_table(texts, with_free=False):
+def variable_table(texts, with_free=False, full_card=False, series=None):
     """Toutes les variables déclarées, triées par adresse :
-    [{name, names, addr, type, restr, comment, tab, line}] (+ adresses libres BI / BO si with_free)."""
+    [{name, names, addr, type, restr, comment, tab, line}] (+ adresses libres BI / BO si with_free ;
+    avec full_card, de /00 à la fin de chaque carte)."""
     rows = []
     for tab, text in declaration_texts(texts):
         for n, raw in enumerate(LINE_SPLIT.split(text)):
@@ -143,7 +162,7 @@ def variable_table(texts, with_free=False):
                              "restr": ",".join(d["restr"]), "comment": d["comment"],
                              "tab": tab, "line": n})
     if with_free:
-        rows += free_addresses(rows)
+        rows += free_addresses(rows, full_card, series)
     rows.sort(key=lambda r: address_key(r["addr"], r["name"]))
     return rows
 
@@ -454,7 +473,8 @@ def write_xlsx(path, sheet, headers, rows, widths, center=(), header_text="", fo
 def write_workbook(path, sheets):
     """Écrit un classeur .xlsx de plusieurs feuilles (sans dépendance externe).
     sheets = [{name, headers, rows, widths, center, header_text, footer_text, landscape}] ;
-    `center` : indices des colonnes centrées ; A4, en-têtes répétés à l'impression."""
+    `center` : indices des colonnes centrées ; A4, en-têtes répétés à l'impression.
+    Une ligne {"title": texte} est une ligne de séparation : texte en gras sur fond gris, cellules fusionnées."""
     import zipfile
     from xml.sax.saxutils import escape
 
@@ -472,9 +492,17 @@ def write_workbook(path, sheets):
         n = len(headers)
         sheet_rows = ['<row r="1" ht="24" customHeight="1">' +
                       "".join(cell(f"{_col(i)}1", h, 1) for i, h in enumerate(headers)) + "</row>"]
+        merges = []
         for k, row in enumerate(rows, start=2):
-            cells = "".join(cell(f"{_col(i)}{k}", v, 3 if i in center else 2) for i, v in enumerate(row))
+            if isinstance(row, dict):                   # séparation : titre sur toute la largeur
+                cells = cell(f"A{k}", row.get("title", ""), 4) + "".join(cell(f"{_col(i)}{k}", "", 4)
+                                                                         for i in range(1, n))
+                if n > 1:
+                    merges.append(f'<mergeCell ref="A{k}:{_col(n - 1)}{k}"/>')
+            else:
+                cells = "".join(cell(f"{_col(i)}{k}", v, 3 if i in center else 2) for i, v in enumerate(row))
             sheet_rows.append(f'<row r="{k}" ht="21" customHeight="1">{cells}</row>')
+        merge_xml = f'<mergeCells count="{len(merges)}">{"".join(merges)}</mergeCells>' if merges else ""
         last_col = _col(n - 1)
         last = f"{last_col}{len(rows) + 1}"
         cols = "".join(f'<col min="{i + 1}" max="{i + 1}" width="{w}" customWidth="1"/>' for i, w in enumerate(widths))
@@ -492,7 +520,7 @@ def write_workbook(path, sheets):
             '<selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews>'
             '<sheetFormatPr defaultRowHeight="15"/>'
             f'<cols>{cols}</cols><sheetData>{"".join(sheet_rows)}</sheetData>'
-            f'<autoFilter ref="A1:{last}"/>'
+            f'<autoFilter ref="A1:{last}"/>{merge_xml}'
             '<pageMargins left="0.5" right="0.5" top="0.8" bottom="0.8" header="0.3" footer="0.3"/>'
             f'<pageSetup paperSize="9" orientation="{orient}" fitToWidth="1" fitToHeight="0"/>'
             f'{hf}</worksheet>')
@@ -505,19 +533,22 @@ def write_workbook(path, sheets):
         '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
         '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font>'
         '<font><b/><sz val="11"/><name val="Calibri"/></font></fonts>'
-        '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'
-        '<fill><patternFill patternType="solid"><fgColor rgb="FFD9E2F3"/><bgColor indexed="64"/></patternFill></fill></fills>'
+        '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'
+        '<fill><patternFill patternType="solid"><fgColor rgb="FFD9E2F3"/><bgColor indexed="64"/></patternFill></fill>'
+        '<fill><patternFill patternType="solid"><fgColor rgb="FFE4E8EE"/><bgColor indexed="64"/></patternFill></fill></fills>'
         '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>'
         '<border><left style="thin"><color auto="1"/></left><right style="thin"><color auto="1"/></right>'
         '<top style="thin"><color auto="1"/></top><bottom style="thin"><color auto="1"/></bottom><diagonal/></border></borders>'
         '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
-        '<cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
+        '<cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
         '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">'
         '<alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
         '<xf numFmtId="49" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1" applyNumberFormat="1">'
         '<alignment horizontal="left" vertical="center"/></xf>'
         '<xf numFmtId="49" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1" applyNumberFormat="1">'
-        '<alignment horizontal="center" vertical="center"/></xf></cellXfs>'
+        '<alignment horizontal="center" vertical="center"/></xf>'
+        '<xf numFmtId="49" fontId="1" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" '
+        'applyAlignment="1" applyNumberFormat="1"><alignment horizontal="left" vertical="center"/></xf></cellXfs>'
         '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>')
     sheet_tags = "".join(f'<sheet name="{escape(nm)}" sheetId="{i + 1}" r:id="rId{i + 1}"/>' for i, nm in enumerate(names))
     workbook = (

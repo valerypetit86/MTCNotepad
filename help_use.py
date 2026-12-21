@@ -539,10 +539,12 @@ cartes… ; étape au-delà de 99 (erreur) ;</li>
 <li>L'adresse n'est affichée que pour les entrées <b>BI</b> et les sorties <b>BO</b>.</li>
 <li>Les variables <b>jamais utilisées</b> dans le programme sont grisées.</li>
 <li>Le tri par nom est naturel : DT2 avant DT10.</li>
-<li><b>Adresses libres</b> : intercale, en gris, les adresses BI / BO non déclarées situées entre deux adresses déclarées.
-<br><b>Exemple :</b> 32/BI/06 entre 32/BI/05 et 32/BI/07. Utile pour trouver une entrée ou une sortie disponible.</li>
+<li><b>Adresses libres</b> : intercale, en gris, les adresses BI / BO non déclarées de chaque carte, de <b>/00</b> à
+la fin de la carte : <b>/31</b> en MTC80 / MTC86 (32 E/S), <b>/23</b> en MTC90 (24 E/S) ; série inconnue : fin du
+groupe de 8 entamé. <br><b>Exemple (MTC86) :</b> 32/BI/05 et 32/BI/08 déclarés → 32/BI/00 à 04, 06, 07 et 09 à 31.
+Utile pour trouver une entrée ou une sortie disponible.</li>
 <li><b>Séparations</b> : affiche les déclarations dans l'ordre du programme, avec les titres de la partie
-déclarations.</li>
+déclarations. Les adresses libres y figurent aussi, à leur place dans leur carte.</li>
 </ul>
 <h3>2) Raccordement</h3>
 <p>La colonne <b>Raccordement</b> indique où se branche chaque entrée / sortie :</p>
@@ -567,6 +569,7 @@ déclaration.</li>
 <li>En <a href="#edit">mode Édition</a>, le <b>nom</b>, l'<b>adresse</b> et le <b>commentaire</b> se modifient dans la table
 (clic sur la cellule sélectionnée, ou F2). La ligne est remplacée dans l'éditeur ; Ctrl+Z l'annule.</li>
 <li><b>Exporter Excel</b> : le tableau affiché (filtre et type en cours) en .xlsx prêt à imprimer.
+Si les <b>séparations</b> sont affichées, elles sont conservées (titre en gras sur fond gris).
 <b>Exporter CSV</b> : tout le tableau en texte. Pour un classeur complet : <a href="#dossier">Dossier machine</a>.</li>
 </ul>
 <h3>5) Menus de l'automate</h3>
@@ -588,7 +591,27 @@ plus).</li>
 <li>Les cases <b>SA</b> et <b>R</b> choisissent les familles affichées.</li>
 <li>La colonne « Valeur relevée » se saisit directement dans la fenêtre.</li>
 <li><b>Exporter Excel</b> : fichier .xlsx prêt à imprimer (en-tête répété, filtre, A4).</li>
-<li><b>Copier</b> : pour coller directement dans Excel.</li>
+<li><b>Copier</b> : pour coller directement dans Excel. <b>Ctrl+C</b> copie les cellules sélectionnées ; après
+<b>Ctrl+A</b>, tout le tableau avec ses titres.</li>
+</ul>
+"""),
+    ("ioplans", "Plans de câblage BI / BO (MTC80/86)", r"""
+<p><b>Outils &gt; Plans de câblage BI (MTC80/86)…</b> et <b>Outils &gt; Plans de câblage BO (MTC80/86)…</b> : classeur
+Excel prêt à imprimer, construit d'après les déclarations du programme (même présentation que les classeurs
+« MTC-BI » / « MTC-BO » du service, sans macro).</p>
+<ul>
+<li><b>Une feuille par carte déclarée</b> (BI34, 136BO…), dans la présentation de la feuille « exemple ». Seules les
+adresses au format <code>xx/BI/xx</code>, <code>xxx/BI/xx</code>, <code>xx/BO/xx</code> ou <code>xxx/BO/xx</code> sont
+prises en compte. Le connecteur est dessiné en colonnes <b>z / b / d</b>, broches 32 à 2 ; chaque case donne le
+n° d'entrée ou de sortie et le <b>nom de la variable</b> déclarée à cette adresse.</li>
+<li>Une entrée ou une sortie <b>libre</b> (non déclarée) laisse sa case vide. Un nom trop long pour sa case est écrit
+dans la taille de police inférieure, jusqu'à ce qu'il tienne (plans et étiquettes).</li>
+<li>Les colonnes <b>Connexion interne / externe</b> et <b>Câble/Fil</b>, les cavaliers d'adresse et les réglages
+DEBOUNCE / NAMUR des cartes d'entrées se remplissent à la main.</li>
+<li>Classeur BI : feuille <b>Afficheur</b>, une étiquette par carte d'entrées (8 lignes × 4 colonnes de noms : index
+0-7, 8-15, 16-23, 24-31), imprimées à taille réelle.</li>
+<li>Réservé aux MTC80 / MTC86 : rien n'est créé pour un programme MTC90.</li>
+<li>Le fichier est enregistré sur ce PC (jamais sur le réseau).</li>
 </ul>
 """),
     ("execmenu", "Menu de l'exec (registres)", r"""
@@ -1441,9 +1464,12 @@ drawing.</p>
 <li>The address is shown only for <b>BI</b> inputs and <b>BO</b> outputs.</li>
 <li>Variables <b>never used</b> in the program are greyed out.</li>
 <li>Sorting by name is natural: DT2 before DT10.</li>
-<li><b>Free addresses</b>: inserts, in grey, the undeclared BI / BO addresses lying between two declared addresses.
-<br><b>Example:</b> 32/BI/06 between 32/BI/05 and 32/BI/07. Useful to find a spare input or output.</li>
-<li><b>Separators</b>: shows the declarations in program order, with the titles of the declarations part.</li>
+<li><b>Free addresses</b>: inserts, in grey, the undeclared BI / BO addresses of each board, from <b>/00</b> to the
+end of the board: <b>/31</b> on MTC80 / MTC86 (32 I/O), <b>/23</b> on MTC90 (24 I/O); unknown series: end of the
+started group of 8. <br><b>Example (MTC86):</b> 32/BI/05 and 32/BI/08 declared → 32/BI/00 to 04, 06, 07 and 09 to 31.
+Useful to find a spare input or output.</li>
+<li><b>Separators</b>: shows the declarations in program order, with the titles of the declarations part. Free
+addresses are shown too, at their place in their board.</li>
 </ul>
 <h3>2) Connection</h3>
 <p>The <b>Connection</b> column shows where each input / output is connected:</p>
@@ -1465,7 +1491,8 @@ drawing.</p>
 <li><b>Right-click</b>: copy the name, the comment or the declaration line; references; go to declaration.</li>
 <li>In <a href="#edit">Edit mode</a>, the <b>name</b>, <b>address</b> and <b>comment</b> can be edited in the table (click
 on the selected cell, or F2). The line is replaced in the editor; Ctrl+Z undoes it.</li>
-<li><b>Export Excel</b>: the displayed table (current filter and type) as a print-ready .xlsx. <b>Export CSV</b>: the
+<li><b>Export Excel</b>: the displayed table (current filter and type) as a print-ready .xlsx. If the <b>separators</b> are shown,
+they are kept (bold title on a grey background). <b>Export CSV</b>: the
 whole table as text. For a complete workbook: <a href="#dossier">Machine file</a>.</li>
 </ul>
 <h3>5) Controller menus</h3>
@@ -1485,7 +1512,27 @@ whole table as text. For a complete workbook: <a href="#dossier">Machine file</a
 <li>The <b>SA</b> and <b>R</b> boxes choose the families shown.</li>
 <li>The “Value read” column can be filled in directly in the window.</li>
 <li><b>Export Excel</b>: print-ready .xlsx file (repeated header, filter, A4).</li>
-<li><b>Copy</b>: to paste directly into Excel.</li>
+<li><b>Copy</b>: to paste directly into Excel. <b>Ctrl+C</b> copies the selected cells; after <b>Ctrl+A</b>, the
+whole table with its headings.</li>
+</ul>
+"""),
+    ("ioplans", "BI / BO wiring plans (MTC80/86)", r"""
+<p><b>Tools &gt; BI wiring plans (MTC80/86)…</b> and <b>Tools &gt; BO wiring plans (MTC80/86)…</b>: print-ready Excel
+workbook built from the program declarations (same layout as the department's “MTC-BI” / “MTC-BO” workbooks,
+without macro).</p>
+<ul>
+<li><b>One sheet per declared board</b> (BI34, 136BO…), in the layout of the “exemple” sheet. Only addresses in the
+<code>xx/BI/xx</code>, <code>xxx/BI/xx</code>, <code>xx/BO/xx</code> or <code>xxx/BO/xx</code> format are taken into
+account. The connector is drawn in <b>z / b / d</b> columns, pins 32 to 2; each box gives the input or output
+number and the <b>name of the variable</b> declared at that address.</li>
+<li>A <b>free</b> (undeclared) input or output leaves its box empty. A name too long for its box is written in the
+next smaller font size, until it fits (plans and labels).</li>
+<li>The <b>Internal / external connection</b> and <b>Cable/Wire</b> columns, the address straps and the DEBOUNCE /
+NAMUR settings of input boards are filled in by hand.</li>
+<li>BI workbook: <b>Afficheur</b> sheet, one label per input board (8 rows × 4 columns of names: index 0-7, 8-15,
+16-23, 24-31), printed at actual size.</li>
+<li>MTC80 / MTC86 only: nothing is created for an MTC90 program.</li>
+<li>The file is saved on this PC (never on the network).</li>
 </ul>
 """),
     ("execmenu", "Exec menu (registers)", r"""
