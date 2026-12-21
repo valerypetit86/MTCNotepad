@@ -1514,6 +1514,14 @@ def t_gme():
     hit = [x for x in probs if x["key"] == "chk.bad_r255"]
     if not hit or hit[0]["args"].get("reg") != "R199" or "R199" not in tr(hit[0]["key"], **hit[0]["args"]):
         raise AssertionError(f"GME : mauvaise révision R199 non signalée : {[x['key'] for x in probs]}")
+    # 1.17.1 : table des mnémoniques, adresse des entrées / sorties GIO affichée (colonne adresse + colonne nom)
+    import mtc_tools
+    import tools_view
+    entries = {e["name"]: e for e in tools_view.mnemonic_entries(texts, mtc_tools.variable_table(texts), {}, False)
+               if e["kind"] == "var"}
+    sq1 = entries.get("SQ1")
+    if not sq1 or sq1["type"] != "GIO" or sq1["addr"] != "0/GIO/01" or sq1["type"] not in tools_view.ADDR_TYPES:
+        raise AssertionError(f"GME : adresse GIO dans la table des mnémoniques : {sq1}")
     # lecture depuis le disque : $include cherché sans tenir compte de la casse
     with tempfile.TemporaryDirectory() as tmp:
         folder = os.path.join(tmp, "GME2")
@@ -2061,7 +2069,7 @@ def gui_smoke():
     t2 = ["//\n", "DT8/LT8\t'tempo\nR450/LR450\t'reg\nR10\t'r\nDT1/LT1\t16/TM/00\t'tm\n", "//\nSQ1\tYV1\n"]
     types = {e["name"]: e["type"] for e in tools_view.mnemonic_entries(t2, _mt.variable_table(t2), {}, False)}
     if types != {"DT8/LT8": "DT/LT", "LR450/R450": "LR/R", "R10": "R", "DT1/LT1": "TM"} \
-            or tools_view.type_label("DT/LT") != "DT/LT" or tools_view.ADDR_TYPES != ("BI", "BO", "TM"):
+            or tools_view.type_label("DT/LT") != "DT/LT" or tools_view.ADDR_TYPES != ("BI", "BO", "TM", "GIO"):
         raise AssertionError(f"mnémoniques : types DT/LT, R/LR, R et TM séparés {types}")
     yv_line = next(i for i in range(win.editors_top[1].lines()) if win.editors_top[1].text(i).startswith("YV1"))
     if not win.edit_declaration_field(1, yv_line, "comment", "Vanne 1", "Vanne un") \

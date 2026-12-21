@@ -551,6 +551,8 @@ fichiers ») ; il est alors vérifié comme une liste de déclarations, sans sé
 <code>ASSIGNMEASJOB('MJobA',0;L45)</code>. Le nombre et le type des arguments sont contrôlés ; la virgule est acceptée à
 la place du point-virgule, comme le fait le compilateur du GME.</li>
 <li><b>Calculs</b> : les fonctions <code>ABS</code> et <code>SIN</code> sont reconnues.</li>
+<li><b>Entrées / sorties</b> : leurs adresses sont de la forme <code>0/GIO/01</code>. La table des mnémoniques les
+affiche dans la colonne Adresse, avec le nom à côté, comme les <code>BI</code> / <code>BO</code>.</li>
 <li><b>Révision</b> : sur un GME, la révision n'est pas toujours dans R255. MTC Notepad prend le premier registre
 <code>Rnnn</code> déclaré dont le commentaire contient « date » et « compilation », « programme » ou « version »
 (<code>R199&nbsp;&nbsp;'date dernière compilation</code>, <code>R240&nbsp;&nbsp;'Date du programme</code>) ; R255 si
@@ -1514,6 +1516,8 @@ it is then checked as a list of declarations, without separators or R255.</li>
 <code>ASSIGNMEASJOB('MJobA',0;L45)</code>. The number and type of the arguments are checked; a comma is accepted in place
 of the semicolon, as the GME compiler does.</li>
 <li><b>Calculations</b>: the functions <code>ABS</code> and <code>SIN</code> are recognised.</li>
+<li><b>Inputs / outputs</b>: their addresses look like <code>0/GIO/01</code>. The mnemonics table shows them in the
+Address column, with the name next to it, like <code>BI</code> / <code>BO</code>.</li>
 <li><b>Revision</b>: on a GME the revision is not always in R255. MTC Notepad takes the first declared
 <code>Rnnn</code> register whose comment contains "date" and "compilation", "programme" or "version"
 (<code>R199&nbsp;&nbsp;'date dernière compilation</code>, <code>R240&nbsp;&nbsp;'Date du programme</code>); R255 if

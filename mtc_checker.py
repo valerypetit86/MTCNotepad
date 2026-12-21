@@ -143,7 +143,9 @@ def parse_declaration(line):
     fields = [x.strip() for x in re.split(r"\t+", rest, maxsplit=1)] if "\t" in rest else rest.split(None, 1)
     addr = fields[0] if fields else ""
     comment = fields[1].lstrip("' ").strip() if len(fields) > 1 else ""
-    if addr and not re.match(r"^[0-9A-Za-z:_$-]+/[A-Za-z]{2}/\d+|^\d+/[A-Za-z]{2}/\d+|^(REGISTER|LOGICAL)\b", addr, re.I):
+    # 1.17.1 : entrées / sorties des GME (0/GIO/01)
+    if addr and not re.match(r"^[0-9A-Za-z:_$-]+/[A-Za-z]{2}/\d+|^\d+/[A-Za-z]{2}/\d+|^\d+/GIO/\d+|^(REGISTER|LOGICAL)\b",
+                             addr, re.I):
         comment = rest.lstrip("' ").strip()          # pas d'adresse : tout le reste est le commentaire
         addr = ""
     restr = [x.strip() for m in re.finditer(r"\[([^\]]*)\]", parts[0]) for x in m.group(1).split(",") if x.strip()]

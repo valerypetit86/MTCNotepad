@@ -1,3 +1,10 @@
+## 1.17.1 - 2026-12-21
+
+### GME : entrées / sorties GIO
+- **Table des mnémoniques** : les entrées / sorties des GME (`0/GIO/01`) sont affichées avec leur adresse dans la colonne Adresse et leur nom dans la colonne Nom, comme les `BI` / `BO` ; auparavant l'adresse était rangée dans le commentaire (lecture des déclarations limitée aux types de 2 lettres). Aucune distinction entrée / sortie, pas de feuille d'E/S du dossier machine, pas de plans de câblage ni d'étiquettes pour ces cartes.
+- Vérifié sur MGIL7.MTC (40 E/S, carte 0) et GME021B.MTC (80 E/S, cartes 0 et 1).
+- Test « 1.17.0 : programmes de GME » complété.
+
 ## 1.17.0 - 2026-12-21
 
 ### Programmes de GME (GME2, GME2+)
