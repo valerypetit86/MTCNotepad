@@ -6,7 +6,7 @@
 - Export Excel : les séparations affichées sont conservées (titre en gras sur fond gris, sur toute la largeur).
 
 ### Outils
-- **Plans de câblage BI / BO (MTC80/86)** : classeur Excel prêt à imprimer, construit d'après les déclarations, avec la présentation des classeurs « MTC-BI » / « MTC-BO » du service et sans macro. Une feuille par carte déclarée, adresses au format xx/BI/xx, xxx/BI/xx, xx/BO/xx ou xxx/BO/xx (les scripts Excel se limitaient à BI34–BI37 et 132BO–134BO), dans la présentation de la feuille « exemple ». Connecteur z / b / d avec le nom de chaque E/S à sa broche ; une E/S libre laisse sa case vide. Classeur BI : feuille « Afficheur » (une étiquette par carte d'entrées, 8 × 4 noms, taille réelle). Réservé aux MTC80 / MTC86. Enregistrement sur ce PC uniquement.
+- **Plans de câblage BI / BO (MTC80/86)** : classeur Excel prêt à imprimer, construit d'après les déclarations, avec la présentation des classeurs « MTC-BI » / « MTC-BO » du service et sans macro. Une feuille par carte déclarée, adresses au format xx/BI/xx, xxx/BI/xx, xx/BO/xx ou xxx/BO/xx (les scripts Excel se limitaient à BI34–BI37 et 132BO–134BO), dans la présentation de la feuille « exemple ». Connecteur z / b / d avec le nom de chaque E/S à sa broche ; une E/S libre laisse sa case vide ; un nom trop long pour sa case passe à la taille de police inférieure jusqu'à ce qu'il tienne. Classeur BI : feuille « Afficheur » (une étiquette par carte d'entrées, 8 × 4 noms, taille réelle). Réservé aux MTC80 / MTC86. Enregistrement sur ce PC uniquement.
 
 ### Relevé des valeurs SA / R
 - **Ctrl+C** copie les cellules sélectionnées ; après Ctrl+A, tout le tableau avec ses titres.

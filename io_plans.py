@@ -39,6 +39,49 @@ def cards_found(names, kind):
     return sorted({card for card, _i in names})
 
 
+FONT_SIZES = (72, 48, 36, 28, 26, 24, 22, 20, 18, 16, 14, 12, 11, 10, 9, 8, 7, 6)   # tailles proposées par Excel
+SEGOE_FACTOR = 1.12          # Segoe UI (étiquettes) un peu plus large que Calibri
+
+
+def text_width_pt(text, size, factor=1.0):
+    """Largeur approchée d'un texte en points (métriques de Calibri)."""
+    widths = D.CALIBRI_WIDTHS
+    return sum(widths.get(ch, widths["M"]) for ch in text) * size / 1000 * factor
+
+
+def column_width_pt(width_chars):
+    """Largeur d'une colonne Excel (en caractères de Calibri 11) en points, marges de la cellule déduites."""
+    return int(width_chars * 7 + 5) * 0.75 - 4
+
+
+def fit_size(text, size, width_chars, factor=1.0):
+    """Taille de police de départ, ou la taille d'Excel immédiatement inférieure, jusqu'à ce que le texte tienne dans
+    la case (6 au minimum)."""
+    avail = column_width_pt(width_chars)
+    for s in (size,) + tuple(x for x in FONT_SIZES if x < size):
+        if text_width_pt(text, s, factor) <= avail:
+            return s
+    return FONT_SIZES[-1]
+
+
+def _resized(style, size):
+    font, fill, border, align, nf = style
+    return (re.sub(r'<sz val="[\d.]+"\s*/>', f'<sz val="{size:g}"/>', font), fill, border, align, nf)
+
+
+def _font_size(style):
+    m = re.search(r'<sz val="([\d.]+)"', style[0])
+    return float(m.group(1)) if m else 11.0
+
+
+def _col_width(lay, ref):
+    col = _col_num(_split(ref)[0])
+    for a, b, w, _h in lay["cols"]:
+        if a <= col <= b:
+            return w
+    return 8.43
+
+
 def card_title(card, kind):
     return f"BI{card}" if kind == "BI" else f"{card}BO"
 
@@ -170,8 +213,16 @@ def card_sheet(styles, kind, card, names):
         cells["O2"] = (cells.get("O2", (0, None))[0], title)
         for ref in ("B2", "F2", "J2"):
             cells[ref] = (cells[ref][0], "N° sortie")
+    base = {ref: s for ref, s, _v in lay["cells"]}
     for idx, ref in lay["io"]:
-        cells[ref] = (cells.get(ref, (0, None))[0], names.get((card, idx), ""))
+        name = names.get((card, idx), "")
+        st = lay["styles"][base[ref]] if ref in base else None
+        if name and st is not None:
+            size = _font_size(st)
+            fitted = fit_size(name, size, _col_width(lay, ref))
+            cells[ref] = (styles.add(_resized(st, fitted)) if fitted != size else cells[ref][0], name)
+        else:
+            cells[ref] = (cells.get(ref, (0, None))[0], name)
     return cells, lay
 
 
@@ -204,10 +255,13 @@ def label_sheet(styles, names, cards):
         rows[top] = 16.5
         for c in range(4):
             for r in range(8):
-                st = styles.add((font, none, border("medium" if c == 0 else "thin", "medium" if c == 3 else "thin",
-                                                    "medium" if r == 0 else "thin", "medium" if r == 7 else "thin"),
+                name = names.get((card, c * 8 + r), "")
+                size = fit_size(name, 11, LABEL_W, SEGOE_FACTOR) if name else 11
+                st = styles.add((re.sub(r'<sz val="11"/>', f'<sz val="{size:g}"/>', font), none,
+                                 border("medium" if c == 0 else "thin", "medium" if c == 3 else "thin",
+                                        "medium" if r == 0 else "thin", "medium" if r == 7 else "thin"),
                                  {"vertical": "center"}, "0"))
-                cells[f"{_col_name(first + c)}{top + 2 + r}"] = (st, names.get((card, c * 8 + r), ""))
+                cells[f"{_col_name(first + c)}{top + 2 + r}"] = (st, name)
                 rows[top + 2 + r] = 16.5
     for pos in range(3):
         first = 1 + pos * 5

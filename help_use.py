@@ -604,7 +604,8 @@ Excel prêt à imprimer, construit d'après les déclarations du programme (mêm
 adresses au format <code>xx/BI/xx</code>, <code>xxx/BI/xx</code>, <code>xx/BO/xx</code> ou <code>xxx/BO/xx</code> sont
 prises en compte. Le connecteur est dessiné en colonnes <b>z / b / d</b>, broches 32 à 2 ; chaque case donne le
 n° d'entrée ou de sortie et le <b>nom de la variable</b> déclarée à cette adresse.</li>
-<li>Une entrée ou une sortie <b>libre</b> (non déclarée) laisse sa case vide.</li>
+<li>Une entrée ou une sortie <b>libre</b> (non déclarée) laisse sa case vide. Un nom trop long pour sa case est écrit
+dans la taille de police inférieure, jusqu'à ce qu'il tienne (plans et étiquettes).</li>
 <li>Les colonnes <b>Connexion interne / externe</b> et <b>Câble/Fil</b>, les cavaliers d'adresse et les réglages
 DEBOUNCE / NAMUR des cartes d'entrées se remplissent à la main.</li>
 <li>Classeur BI : feuille <b>Afficheur</b>, une étiquette par carte d'entrées (8 lignes × 4 colonnes de noms : index
@@ -1524,7 +1525,8 @@ without macro).</p>
 <code>xx/BI/xx</code>, <code>xxx/BI/xx</code>, <code>xx/BO/xx</code> or <code>xxx/BO/xx</code> format are taken into
 account. The connector is drawn in <b>z / b / d</b> columns, pins 32 to 2; each box gives the input or output
 number and the <b>name of the variable</b> declared at that address.</li>
-<li>A <b>free</b> (undeclared) input or output leaves its box empty.</li>
+<li>A <b>free</b> (undeclared) input or output leaves its box empty. A name too long for its box is written in the
+next smaller font size, until it fits (plans and labels).</li>
 <li>The <b>Internal / external connection</b> and <b>Cable/Wire</b> columns, the address straps and the DEBOUNCE /
 NAMUR settings of input boards are filled in by hand.</li>
 <li>BI workbook: <b>Afficheur</b> sheet, one label per input board (8 rows × 4 columns of names: index 0-7, 8-15,
