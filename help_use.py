@@ -539,8 +539,10 @@ cartes… ; étape au-delà de 99 (erreur) ;</li>
 <li>L'adresse n'est affichée que pour les entrées <b>BI</b> et les sorties <b>BO</b>.</li>
 <li>Les variables <b>jamais utilisées</b> dans le programme sont grisées.</li>
 <li>Le tri par nom est naturel : DT2 avant DT10.</li>
-<li><b>Adresses libres</b> : intercale, en gris, les adresses BI / BO non déclarées situées entre deux adresses déclarées.
-<br><b>Exemple :</b> 32/BI/06 entre 32/BI/05 et 32/BI/07. Utile pour trouver une entrée ou une sortie disponible.</li>
+<li><b>Adresses libres</b> : intercale, en gris, les adresses BI / BO non déclarées de chaque carte, de <b>/00</b> à
+la fin de la carte : <b>/31</b> en MTC80 / MTC86 (32 E/S), <b>/23</b> en MTC90 (24 E/S) ; série inconnue : fin du
+groupe de 8 entamé. <br><b>Exemple (MTC86) :</b> 32/BI/05 et 32/BI/08 déclarés → 32/BI/00 à 04, 06, 07 et 09 à 31.
+Utile pour trouver une entrée ou une sortie disponible.</li>
 <li><b>Séparations</b> : affiche les déclarations dans l'ordre du programme, avec les titres de la partie
 déclarations.</li>
 </ul>
@@ -567,6 +569,7 @@ déclaration.</li>
 <li>En <a href="#edit">mode Édition</a>, le <b>nom</b>, l'<b>adresse</b> et le <b>commentaire</b> se modifient dans la table
 (clic sur la cellule sélectionnée, ou F2). La ligne est remplacée dans l'éditeur ; Ctrl+Z l'annule.</li>
 <li><b>Exporter Excel</b> : le tableau affiché (filtre et type en cours) en .xlsx prêt à imprimer.
+Si les <b>séparations</b> sont affichées, elles sont conservées (titre en gras sur fond gris).
 <b>Exporter CSV</b> : tout le tableau en texte. Pour un classeur complet : <a href="#dossier">Dossier machine</a>.</li>
 </ul>
 <h3>5) Menus de l'automate</h3>
@@ -588,7 +591,8 @@ plus).</li>
 <li>Les cases <b>SA</b> et <b>R</b> choisissent les familles affichées.</li>
 <li>La colonne « Valeur relevée » se saisit directement dans la fenêtre.</li>
 <li><b>Exporter Excel</b> : fichier .xlsx prêt à imprimer (en-tête répété, filtre, A4).</li>
-<li><b>Copier</b> : pour coller directement dans Excel.</li>
+<li><b>Copier</b> : pour coller directement dans Excel. <b>Ctrl+C</b> copie les cellules sélectionnées ; après
+<b>Ctrl+A</b>, tout le tableau avec ses titres.</li>
 </ul>
 """),
     ("execmenu", "Menu de l'exec (registres)", r"""
@@ -1441,8 +1445,10 @@ drawing.</p>
 <li>The address is shown only for <b>BI</b> inputs and <b>BO</b> outputs.</li>
 <li>Variables <b>never used</b> in the program are greyed out.</li>
 <li>Sorting by name is natural: DT2 before DT10.</li>
-<li><b>Free addresses</b>: inserts, in grey, the undeclared BI / BO addresses lying between two declared addresses.
-<br><b>Example:</b> 32/BI/06 between 32/BI/05 and 32/BI/07. Useful to find a spare input or output.</li>
+<li><b>Free addresses</b>: inserts, in grey, the undeclared BI / BO addresses of each board, from <b>/00</b> to the
+end of the board: <b>/31</b> on MTC80 / MTC86 (32 I/O), <b>/23</b> on MTC90 (24 I/O); unknown series: end of the
+started group of 8. <br><b>Example (MTC86):</b> 32/BI/05 and 32/BI/08 declared → 32/BI/00 to 04, 06, 07 and 09 to 31.
+Useful to find a spare input or output.</li>
 <li><b>Separators</b>: shows the declarations in program order, with the titles of the declarations part.</li>
 </ul>
 <h3>2) Connection</h3>
@@ -1465,7 +1471,8 @@ drawing.</p>
 <li><b>Right-click</b>: copy the name, the comment or the declaration line; references; go to declaration.</li>
 <li>In <a href="#edit">Edit mode</a>, the <b>name</b>, <b>address</b> and <b>comment</b> can be edited in the table (click
 on the selected cell, or F2). The line is replaced in the editor; Ctrl+Z undoes it.</li>
-<li><b>Export Excel</b>: the displayed table (current filter and type) as a print-ready .xlsx. <b>Export CSV</b>: the
+<li><b>Export Excel</b>: the displayed table (current filter and type) as a print-ready .xlsx. If the <b>separators</b> are shown,
+they are kept (bold title on a grey background). <b>Export CSV</b>: the
 whole table as text. For a complete workbook: <a href="#dossier">Machine file</a>.</li>
 </ul>
 <h3>5) Controller menus</h3>
@@ -1485,7 +1492,8 @@ whole table as text. For a complete workbook: <a href="#dossier">Machine file</a
 <li>The <b>SA</b> and <b>R</b> boxes choose the families shown.</li>
 <li>The “Value read” column can be filled in directly in the window.</li>
 <li><b>Export Excel</b>: print-ready .xlsx file (repeated header, filter, A4).</li>
-<li><b>Copy</b>: to paste directly into Excel.</li>
+<li><b>Copy</b>: to paste directly into Excel. <b>Ctrl+C</b> copies the selected cells; after <b>Ctrl+A</b>, the
+whole table with its headings.</li>
 </ul>
 """),
     ("execmenu", "Exec menu (registers)", r"""

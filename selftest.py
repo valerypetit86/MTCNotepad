@@ -1152,6 +1152,37 @@ def t_double_space():
         raise AssertionError(f"double espace : {got}")
 
 
+def t_free_card():
+    """1.15.5 : table des mnémoniques, adresses libres BI / BO de /00 à la fin de la carte (MTC80/86 : /31,
+    MTC90 : /23, série inconnue : groupe de 8 entamé) ; séparations conservées dans l'export Excel."""
+    import tempfile, zipfile
+    import mtc_tools as t
+    rows = [{"name": "SQ1", "addr": "32/BI/05"}, {"name": "SQ2", "addr": "32/BI/08"}, {"name": "S9", "addr": "1/BI/03"}]
+
+    def span(series):
+        out = {}
+        for r in t.free_addresses(rows, True, series):
+            card, bit = r["addr"].rsplit("/", 1)
+            out.setdefault(card, []).append(bit)
+        return {k: (v[0], v[-1], len(v)) for k, v in out.items()}
+    got = {s: span(s) for s in ("86", "90", None)}
+    want = {"86": {"32/BI": ("00", "31", 30), "1/BI": ("00", "31", 31)},
+            "90": {"32/BI": ("00", "15", 14), "1/BI": ("00", "23", 23)},
+            None: {"32/BI": ("00", "15", 14), "1/BI": ("00", "07", 7)}}
+    if got != want:
+        raise AssertionError(f"adresses libres par carte : {got}")
+    if [r["addr"] for r in t.free_addresses(rows)] != ["32/BI/06", "32/BI/07"]:
+        raise AssertionError("adresses libres hors table des mnémoniques modifiées")
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, "sep.xlsx")
+        t.write_xlsx(path, "M", ["A", "B", "C"], [{"title": "ENTREES"}, ["1", "x", "y"], {"title": "SORTIES"}],
+                     (10, 10, 10))
+        with zipfile.ZipFile(path) as z:
+            sheet = z.read("xl/worksheets/sheet1.xml").decode("utf-8")
+        if 'mergeCell ref="A2:C2"' not in sheet or 'mergeCell ref="A4:C4"' not in sheet or "ENTREES" not in sheet:
+            raise AssertionError("export Excel : séparations absentes")
+
+
 def t_dos_dirname():
     """1.15.1 : dossier au nom non DOS (« MTC515 - Copie ») vu par les outils en 8.3 (MTC515-C), comme DOSBox."""
     import tempfile
@@ -1348,7 +1379,7 @@ def t_batch_0311():
 
 LOGIC_TESTS = [("imports", t_imports), ("traductions", t_translations), ("lecture/écriture", t_parser_roundtrip),
                ("contrôles", t_checker), ("outils", t_tools), ("grafcets", t_grafcet), ("ouverture par numéro", t_locate), ("association .mtc", t_assoc),
-               ("rechercher/remplacer", t_replace_core), ("rapport de modifications", t_change_report), ("fiche de tests", t_line_map_sheet), ("alignement", t_alignment), ("placement des conditions", t_place_conditions), ("forçage en transition", t_forcing_bar), ("grafcet complet", t_grafcet_coverage), ("lot du 04/11", t_batch_0411), ("1.14.0 : MTC90, séries, EPROM", t_batch_1140), ("1.14.2 : historique des compilations", t_compile_history), ("1.15.0 : compilation d'une archive", t_archive_compile), ("1.15.0 : étape 0 de fin", t_step0_end), ("MTC90 : 24 sorties SIO", t_mtc90_sio24), ("1.15.1 : dossier au nom non DOS", t_dos_dirname), ("1.15.2 : forçage en branche", t_forcing_branch), ("1.15.3 : double espace", t_double_space),
+               ("rechercher/remplacer", t_replace_core), ("rapport de modifications", t_change_report), ("fiche de tests", t_line_map_sheet), ("alignement", t_alignment), ("placement des conditions", t_place_conditions), ("forçage en transition", t_forcing_bar), ("grafcet complet", t_grafcet_coverage), ("lot du 04/11", t_batch_0411), ("1.14.0 : MTC90, séries, EPROM", t_batch_1140), ("1.14.2 : historique des compilations", t_compile_history), ("1.15.0 : compilation d'une archive", t_archive_compile), ("1.15.0 : étape 0 de fin", t_step0_end), ("MTC90 : 24 sorties SIO", t_mtc90_sio24), ("1.15.1 : dossier au nom non DOS", t_dos_dirname), ("1.15.2 : forçage en branche", t_forcing_branch), ("1.15.3 : double espace", t_double_space), ("1.15.5 : adresses libres par carte, export des séparations", t_free_card),
                ("aide", t_help), ("envoi vers V30_root", t_v30_send), ("dossier utilisateur", t_user_dir_recovery), ("compilation sans DOSBox", t_compile), ("éditeur PL/M (.P86)", t_p86),
                ("fichiers du projet", t_project_files), ("menu de l'exec", t_exec_menu), ("menus de l'exec (MTC358)", t_exec_menus_358), ("équations (recherche)", t_equations), ("opérateurs et flags", t_spaced_and_flags), ("bloc-notes", t_notes), ("R255 automatique", t_next_revision), ("grafcet : divergences", t_grafcet_divergence), ("grafcet : conditions lisibles", t_grafcet_receptivity), ("grafcet : alignement, transitions, coudes", t_grafcet_layout_rules), ("contrôles de logique", t_logic_checks), ("lot du 02/11", t_batch_0211), ("injection MTC90", t_inject), ("compilation ratée : .HEX remis", t_compile_restore), ("EPROM (barre d'état)", t_eprom), ("lot du 03/11", t_batch_0311),
                ("fichiers du dossier tests", t_user_files)]
@@ -1552,6 +1583,35 @@ def _grafcet_print(win, tmp):
         del w
         if os.path.getsize(path) < 1000:
             raise AssertionError("impression grafcet : document vide")
+    dlg.hide()
+
+
+def _readings_copy(win):
+    """1.15.5 : relevé SA / R, Ctrl+A puis Ctrl+C copie tout le tableau (avec titres) ; une sélection partielle,
+    ses seules cellules."""
+    from PyQt6.QtWidgets import QApplication
+    from PyQt6.QtTest import QTest
+    from PyQt6.QtCore import Qt
+    from translations import tr
+    win.show_readings()
+    dlg = win._readings_dlg
+    t = dlg.table
+    if not dlg._rows:
+        dlg.hide()
+        return
+    QApplication.clipboard().setText("")
+    t.setFocus()
+    t.selectAll()
+    QTest.keyClick(t, Qt.Key.Key_C, Qt.KeyboardModifier.ControlModifier)
+    QApplication.processEvents()
+    text = QApplication.clipboard().text()
+    lines = text.split("\n")
+    if not text or lines[0].split("\t")[0] != tr("read.col_value") or len(lines) != len(dlg._rows) + 1:
+        raise AssertionError(f"relevé : Ctrl+A / Ctrl+C n'a pas copié le tableau ({len(lines)} lignes)")
+    t.clearSelection()
+    t.setCurrentCell(0, 1)
+    if dlg.selection_text() != dlg._rows[0]["name"]:
+        raise AssertionError(f"relevé : copie d'une cellule {dlg.selection_text()!r}")
     dlg.hide()
 
 
@@ -1784,6 +1844,7 @@ def gui_smoke():
         ("bouton Comparer : bulle d'invitation", lambda: _compare_hint(win)),
         ("grafcet : commentaire d'étape", lambda: _step_comment(win)),
         ("grafcet : bouton Imprimer", lambda: _grafcet_print(win, tmp)),
+        ("relevé SA / R : Ctrl+C", lambda: _readings_copy(win)),
         ("Enregistrer actif après sortie du mode Édition", lambda: _save_after_edit(win)),
         ("historique des compilations (fenêtre)", lambda: _compile_history_window(win)),
         ("alignement et filtre", lambda: (win.apply_alignment(), win.apply_filter(), win.update_change_counter())),
