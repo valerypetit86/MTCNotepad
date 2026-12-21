@@ -1153,7 +1153,7 @@ def t_double_space():
 
 
 def t_free_card():
-    """1.15.5 : table des mnémoniques, adresses libres BI / BO de /00 à la fin de la carte (MTC80/86 : /31,
+    """1.16.0 : table des mnémoniques, adresses libres BI / BO de /00 à la fin de la carte (MTC80/86 : /31,
     MTC90 : /23, série inconnue : groupe de 8 entamé) ; séparations conservées dans l'export Excel."""
     import tempfile, zipfile
     import mtc_tools as t
@@ -1184,7 +1184,7 @@ def t_free_card():
 
 
 def t_io_plans():
-    """1.15.5 : Outils > Plans de câblage BI / BO (MTC80/86), comme les scripts MTC_BI / MTC-BO : une feuille par
+    """1.16.0 : Outils > Plans de câblage BI / BO (MTC80/86), comme les scripts MTC_BI / MTC-BO : une feuille par
     carte déclarée, titre, nom de chaque E/S à sa broche, E/S libre vide, une étiquette par carte BI."""
     import re, tempfile, zipfile
     import io_plans
@@ -1423,7 +1423,7 @@ def t_batch_0311():
 
 LOGIC_TESTS = [("imports", t_imports), ("traductions", t_translations), ("lecture/écriture", t_parser_roundtrip),
                ("contrôles", t_checker), ("outils", t_tools), ("grafcets", t_grafcet), ("ouverture par numéro", t_locate), ("association .mtc", t_assoc),
-               ("rechercher/remplacer", t_replace_core), ("rapport de modifications", t_change_report), ("fiche de tests", t_line_map_sheet), ("alignement", t_alignment), ("placement des conditions", t_place_conditions), ("forçage en transition", t_forcing_bar), ("grafcet complet", t_grafcet_coverage), ("lot du 04/11", t_batch_0411), ("1.14.0 : MTC90, séries, EPROM", t_batch_1140), ("1.14.2 : historique des compilations", t_compile_history), ("1.15.0 : compilation d'une archive", t_archive_compile), ("1.15.0 : étape 0 de fin", t_step0_end), ("MTC90 : 24 sorties SIO", t_mtc90_sio24), ("1.15.1 : dossier au nom non DOS", t_dos_dirname), ("1.15.2 : forçage en branche", t_forcing_branch), ("1.15.3 : double espace", t_double_space), ("1.15.5 : adresses libres par carte, export des séparations", t_free_card), ("1.15.5 : plans de câblage BI / BO", t_io_plans),
+               ("rechercher/remplacer", t_replace_core), ("rapport de modifications", t_change_report), ("fiche de tests", t_line_map_sheet), ("alignement", t_alignment), ("placement des conditions", t_place_conditions), ("forçage en transition", t_forcing_bar), ("grafcet complet", t_grafcet_coverage), ("lot du 04/11", t_batch_0411), ("1.14.0 : MTC90, séries, EPROM", t_batch_1140), ("1.14.2 : historique des compilations", t_compile_history), ("1.15.0 : compilation d'une archive", t_archive_compile), ("1.15.0 : étape 0 de fin", t_step0_end), ("MTC90 : 24 sorties SIO", t_mtc90_sio24), ("1.15.1 : dossier au nom non DOS", t_dos_dirname), ("1.15.2 : forçage en branche", t_forcing_branch), ("1.15.3 : double espace", t_double_space), ("1.16.0 : adresses libres par carte, export des séparations", t_free_card), ("1.16.0 : plans de câblage BI / BO", t_io_plans),
                ("aide", t_help), ("envoi vers V30_root", t_v30_send), ("dossier utilisateur", t_user_dir_recovery), ("compilation sans DOSBox", t_compile), ("éditeur PL/M (.P86)", t_p86),
                ("fichiers du projet", t_project_files), ("menu de l'exec", t_exec_menu), ("menus de l'exec (MTC358)", t_exec_menus_358), ("équations (recherche)", t_equations), ("opérateurs et flags", t_spaced_and_flags), ("bloc-notes", t_notes), ("R255 automatique", t_next_revision), ("grafcet : divergences", t_grafcet_divergence), ("grafcet : conditions lisibles", t_grafcet_receptivity), ("grafcet : alignement, transitions, coudes", t_grafcet_layout_rules), ("contrôles de logique", t_logic_checks), ("lot du 02/11", t_batch_0211), ("injection MTC90", t_inject), ("compilation ratée : .HEX remis", t_compile_restore), ("EPROM (barre d'état)", t_eprom), ("lot du 03/11", t_batch_0311),
                ("fichiers du dossier tests", t_user_files)]
@@ -1631,7 +1631,7 @@ def _grafcet_print(win, tmp):
 
 
 def _readings_copy(win):
-    """1.15.5 : relevé SA / R, Ctrl+A puis Ctrl+C copie tout le tableau (avec titres) ; une sélection partielle,
+    """1.16.0 : relevé SA / R, Ctrl+A puis Ctrl+C copie tout le tableau (avec titres) ; une sélection partielle,
     ses seules cellules."""
     from PyQt6.QtWidgets import QApplication
     from PyQt6.QtTest import QTest
@@ -1930,7 +1930,7 @@ def gui_smoke():
     names = [e.get("name") or e.get("title") for e in ents]
     if names != ["FLAGS", "L105", "DT8/LT8"] or ents[2]["counts"] != (1, 1):
         raise AssertionError(f"mnémoniques : {names} {[e.get('counts') for e in ents]}")
-    # 1.15.5 : séparations affichées, adresses libres comprises, placées dans leur carte
+    # 1.16.0 : séparations affichées, adresses libres comprises, placées dans leur carte
     t3 = ["//\n", "/ ENTREES\nSQ1\t32/BI/05\t'a'\nSQ2\t32/BI/08\t'b'\n/ SORTIES\nYV1\t128/BO/02\t'c'\n", "SQ1\tYV1\n"]
     seq = [e["title"] if e["kind"] == "sep" else e["addr"] + ("*" if e["free"] else "")
            for e in tools_view.mnemonic_entries(t3, _mt.variable_table(t3, True, True, "86"), {}, True)]
