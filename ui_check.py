@@ -7,6 +7,7 @@ import html as _html
 from PyQt6.QtCore import QObject, QEvent, QPoint
 from PyQt6.QtGui import QFontMetrics, QTextDocument
 from PyQt6.QtWidgets import QStyledItemDelegate, QStyleOptionViewItem, QLayout
+from mtc_tools import occurrence_regex, occurrence_hits
 
 HL_ROLE = Qt.ItemDataRole.UserRole + 1          # ligne de résultat : mettre en gras la valeur cherchée
 SEP_ROLE = Qt.ItemDataRole.UserRole + 2         # premier élément d'un résultat : trait de séparation au-dessus
@@ -197,6 +198,9 @@ class _FlowLayout(QLayout):
         return y + line_h - rect.y()
 
 
+SEARCH_HISTORY_MAX = 20                       # recherches gardées dans la liste déroulante (session)
+
+
 class CheckMixin:
     # ------------------------------------------------------------------
     # Recherche d'occurrences
@@ -211,14 +215,24 @@ class CheckMixin:
         dock_layout.setContentsMargins(5, 5, 5, 5)
         
         search_layout = QHBoxLayout()
-        self.search_input = QLineEdit()
+        # 1.17.2 : liste déroulante des recherches de la session (SEARCH_HISTORY_MAX, la plus récente en haut) ;
+        # search_input reste le champ de saisie (QLineEdit de la liste)
+        self.search_box = QComboBox()
+        self.search_box.setEditable(True)
+        self.search_box.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)   # historique tenu par la recherche
+        self.search_box.setMaxVisibleItems(SEARCH_HISTORY_MAX)
+        self.search_box.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+        self.search_input = self.search_box.lineEdit()
         self.search_input.setPlaceholderText(tr("search.placeholder"))
-        self.search_input.returnPressed.connect(self.perform_occurrence_search)
+        # Entrée et le choix dans la liste peuvent envoyer plusieurs signaux : une seule recherche
+        self._search_pending = False
+        self.search_input.returnPressed.connect(self.request_occurrence_search)
+        self.search_box.activated.connect(lambda _i: self.request_occurrence_search())
         
         btn_search = QPushButton(tr("search.button"))
         btn_search.clicked.connect(self.perform_occurrence_search)
         
-        search_layout.addWidget(self.search_input)
+        search_layout.addWidget(self.search_box, 1)
         search_layout.addWidget(btn_search)
         dock_layout.addLayout(search_layout)
 
@@ -561,6 +575,35 @@ class CheckMixin:
         except Exception:
             pass
 
+    def request_occurrence_search(self):
+        """Entrée dans le champ ou choix dans l'historique : lance une seule recherche (signaux regroupés)."""
+        if self._search_pending:
+            return
+        self._search_pending = True
+
+        def run():
+            self._search_pending = False
+            self.perform_occurrence_search()
+        QTimer.singleShot(0, run)
+
+    def remember_search(self, query):
+        """Ajoute la recherche en tête de l'historique de la session (sans doublon, SEARCH_HISTORY_MAX au plus)."""
+        box = getattr(self, "search_box", None)
+        if box is None or not query:
+            return
+        blocked = box.blockSignals(True)
+        try:
+            i = box.findText(query, Qt.MatchFlag.MatchExactly | Qt.MatchFlag.MatchCaseSensitive)
+            if i >= 0:
+                box.removeItem(i)
+            box.insertItem(0, query)
+            while box.count() > SEARCH_HISTORY_MAX:
+                box.removeItem(box.count() - 1)
+            box.setCurrentIndex(0)
+            self.search_input.setText(query)
+        finally:
+            box.blockSignals(blocked)
+
     def perform_occurrence_search(self):
         query = self.search_input.text().strip()
         if not query:
@@ -572,13 +615,9 @@ class CheckMixin:
         if not query:
             QMessageBox.warning(self, tr("search.title"), tr("search.empty"))
             return
+        self.remember_search(query)
 
-        pattern = re.escape(query)
-        if self.chk_word.isChecked():
-            # « SMA1 » ne doit pas trouver « SMA11 »
-            pattern = r'(?<![A-Za-z0-9_])' + pattern + r'(?![A-Za-z0-9_])(?!:\d)'      # SA1 ≠ SA1:0
-        flags = 0 if self.chk_case.isChecked() else re.IGNORECASE
-        regex = re.compile(pattern, flags)
+        regex, by_step = occurrence_regex(query, self.chk_word.isChecked(), self.chk_case.isChecked())
         self._occ_regex = regex
 
         self.results_list.clear()
@@ -624,10 +663,8 @@ class CheckMixin:
             group = None
             shown_eq = {}                     # id(équation) -> {ligne: élément}
             n_entries = 0
-            for line_idx, line_text in enumerate(lines):
-                match = regex.search(line_text)
-                if not match:
-                    continue
+            for _step, line_idx, match in occurrence_hits(lines, regex, by_step):
+                line_text = lines[line_idx]
                 is_comment = line_text.lstrip().startswith("/")
                 if is_comment and self.chk_code_only.isChecked():
                     continue
@@ -643,7 +680,7 @@ class CheckMixin:
                 data = (tab_index, line_idx, match.start(), match.end() - match.start())
                 count += 1
                 eq = eqs.get(line_idx) if not is_comment else None
-                if tab_index == PROGRAM_TAB and (eq is None or id(eq) not in shown_eq):
+                if tab_index == PROGRAM_TAB and (eq is None or (_step, id(eq)) not in shown_eq):
                     add_gap(group, n_entries)            # Historique / Déclarations : lignes serrées
                 if eq is None:
                     shown = spaced_line(line_text) if tab_index == PROGRAM_TAB else line_text
@@ -653,7 +690,8 @@ class CheckMixin:
                     n_entries += 1
                     continue
                 # équation complète, écrite sur plusieurs lignes comme dans le programme, fond uniforme par équation
-                entry = shown_eq.get(id(eq))
+                eq_key = (_step, id(eq))              # séquence : une équation peut revenir sous chaque étape
+                entry = shown_eq.get(eq_key)
                 if entry is None:
                     pal = self.results_list.palette()      # mêmes blanc / gris que les lignes alternées habituelles
                     role = QPalette.ColorRole.AlternateBase if len(shown_eq) % 2 else QPalette.ColorRole.Base
@@ -672,7 +710,7 @@ class CheckMixin:
                             mark_sep(child, n_entries)
                         group.addChild(child)
                         children[n] = child
-                    entry = shown_eq[id(eq)] = children
+                    entry = shown_eq[eq_key] = children
                     n_entries += 1
                 child = entry.get(line_idx)
                 if child is not None:

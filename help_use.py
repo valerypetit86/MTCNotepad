@@ -259,6 +259,11 @@ l'autre.</p>
 automatiquement.</p>
 <ul>
 <li>La recherche porte sur les <b>trois onglets</b>. Les résultats sont rangés par onglet, avec leur nombre.</li>
+<li>Le champ est une <b>liste déroulante</b> : la flèche affiche les 20 dernières recherches de la session (la plus
+récente en haut) ; en choisir une relance la recherche.</li>
+<li><b>Séquence</b> : chercher <code>0T</code> trouve aussi toutes ses étapes. Les résultats sont classés par étape :
+<code>0T</code>, puis les lignes de <code>0T1</code>, puis celles de <code>0T2</code>, <code>0T3</code>… Une ligne qui
+cite deux étapes apparaît sous chacune.</li>
 <li>Colonnes : <b>Ligne</b>, <b>Usage</b> (<b>D</b> déclaration, <b>L</b> lue, <b>E</b> écrite, <b>C</b> commentaire ;
 nom complet en infobulle) et <b>Texte</b>.</li>
 <li><b>Double-clic</b> sur un résultat : saut à la ligne dans l'éditeur.</li>
@@ -1240,6 +1245,11 @@ line.</li>
 <p><b>Edit &gt; Find occurrences…</b> (Ctrl+F) opens the Search window. The selected text is taken automatically.</p>
 <ul>
 <li>The search covers the <b>three tabs</b>. Results are grouped by tab, with their count.</li>
+<li>The field is a <b>drop-down list</b>: the arrow shows the last 20 searches of the session (most recent at the top);
+choosing one runs it again.</li>
+<li><b>Sequence</b>: searching <code>0T</code> also finds all its steps. Results are sorted by step: <code>0T</code>, then
+the lines of <code>0T1</code>, then those of <code>0T2</code>, <code>0T3</code>… A line that names two steps appears under
+each.</li>
 <li>Columns: <b>Line</b>, <b>Use</b> (<b>D</b> declaration, <b>R</b> read, <b>W</b> written, <b>C</b> comment; full name in
 the tooltip) and <b>Text</b>.</li>
 <li><b>Double-click</b> on a result: jumps to the line in the editor.</li>

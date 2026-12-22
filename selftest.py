@@ -1569,9 +1569,28 @@ def t_own_declarations():
         raise AssertionError(f"rapport : révision de chaque version {rev}")
 
 
+
+def t_search_steps():
+    """1.17.2 : la recherche d'une séquence (0T) trouve aussi ses étapes, classées par étape."""
+    from mtc_tools import occurrence_regex, occurrence_hits
+    lines = ["0T\t\t'Sequence", "L0\t0T1", "0T1 & SQ1\t0T2", "\t\\0T1", "0T2\t10T1", "0T12\tYV1", "20T1\tX"]
+    regex, by_step = occurrence_regex("0T")
+    got = [(st, n) for st, n, _m in occurrence_hits(lines, regex, by_step)]
+    if not by_step or got != [(-1, 0), (1, 1), (1, 2), (1, 3), (2, 2), (2, 4), (12, 5)]:
+        raise AssertionError(f"recherche 0T : étapes et ordre {got}")
+    regex, by_step = occurrence_regex("0t")                    # minuscules : même résultat
+    if not by_step or len(occurrence_hits(lines, regex, by_step)) != 7:
+        raise AssertionError("recherche 0t : majuscules / minuscules")
+    regex, by_step = occurrence_regex("SQ1")
+    if by_step or [n for _s, n, _m in occurrence_hits(lines, regex, by_step)] != [2]:
+        raise AssertionError("recherche SQ1 : inchangée")
+    regex, _b = occurrence_regex("SA1")
+    if regex.search("SA1:0") or not regex.search("SA1 & X"):
+        raise AssertionError("recherche SA1 : SA1:0 exclu")
+
 LOGIC_TESTS = [("imports", t_imports), ("traductions", t_translations), ("lecture/écriture", t_parser_roundtrip),
                ("contrôles", t_checker), ("outils", t_tools), ("grafcets", t_grafcet), ("ouverture par numéro", t_locate), ("association .mtc", t_assoc),
-               ("rechercher/remplacer", t_replace_core), ("rapport de modifications", t_change_report), ("fiche de tests", t_line_map_sheet), ("alignement", t_alignment), ("placement des conditions", t_place_conditions), ("forçage en transition", t_forcing_bar), ("grafcet complet", t_grafcet_coverage), ("lot du 04/11", t_batch_0411), ("1.14.0 : MTC90, séries, EPROM", t_batch_1140), ("1.14.2 : historique des compilations", t_compile_history), ("1.15.0 : compilation d'une archive", t_archive_compile), ("1.15.0 : étape 0 de fin", t_step0_end), ("MTC90 : 24 sorties SIO", t_mtc90_sio24), ("1.15.1 : dossier au nom non DOS", t_dos_dirname), ("1.15.2 : forçage en branche", t_forcing_branch), ("1.15.3 : double espace", t_double_space), ("1.16.0 : adresses libres par carte, export des séparations", t_free_card), ("1.16.0 : plans de câblage BI / BO", t_io_plans), ("1.17.0 : programmes de GME", t_gme), ("1.17.1 : déclarations propres à chaque version", t_own_declarations),
+               ("rechercher/remplacer", t_replace_core), ("rapport de modifications", t_change_report), ("fiche de tests", t_line_map_sheet), ("alignement", t_alignment), ("placement des conditions", t_place_conditions), ("forçage en transition", t_forcing_bar), ("grafcet complet", t_grafcet_coverage), ("lot du 04/11", t_batch_0411), ("1.14.0 : MTC90, séries, EPROM", t_batch_1140), ("1.14.2 : historique des compilations", t_compile_history), ("1.15.0 : compilation d'une archive", t_archive_compile), ("1.15.0 : étape 0 de fin", t_step0_end), ("MTC90 : 24 sorties SIO", t_mtc90_sio24), ("1.15.1 : dossier au nom non DOS", t_dos_dirname), ("1.15.2 : forçage en branche", t_forcing_branch), ("1.15.3 : double espace", t_double_space), ("1.16.0 : adresses libres par carte, export des séparations", t_free_card), ("1.16.0 : plans de câblage BI / BO", t_io_plans), ("1.17.0 : programmes de GME", t_gme), ("1.17.1 : déclarations propres à chaque version", t_own_declarations), ("1.17.2 : recherche des étapes d'une séquence", t_search_steps),
                ("aide", t_help), ("envoi vers V30_root", t_v30_send), ("dossier utilisateur", t_user_dir_recovery), ("compilation sans DOSBox", t_compile), ("éditeur PL/M (.P86)", t_p86),
                ("fichiers du projet", t_project_files), ("menu de l'exec", t_exec_menu), ("menus de l'exec (MTC358)", t_exec_menus_358), ("équations (recherche)", t_equations), ("opérateurs et flags", t_spaced_and_flags), ("bloc-notes", t_notes), ("R255 automatique", t_next_revision), ("grafcet : divergences", t_grafcet_divergence), ("grafcet : conditions lisibles", t_grafcet_receptivity), ("grafcet : alignement, transitions, coudes", t_grafcet_layout_rules), ("contrôles de logique", t_logic_checks), ("lot du 02/11", t_batch_0211), ("injection MTC90", t_inject), ("compilation ratée : .HEX remis", t_compile_restore), ("EPROM (barre d'état)", t_eprom), ("lot du 03/11", t_batch_0311),
                ("fichiers du dossier tests", t_user_files)]
@@ -1954,6 +1973,34 @@ def _exec_screens(win):
 
 
 def _occurrences(win):
+    import re
+    win.search_input.setText("SQ1")
+    win.perform_occurrence_search()
+    # 1.17.2 : historique déroulant des recherches de la session, la plus récente en haut, sans doublon
+    win.search_input.setText("1T")
+    win.perform_occurrence_search()
+    win.search_input.setText("SQ1")
+    win.perform_occurrence_search()
+    box = win.search_box
+    if [box.itemText(i) for i in range(box.count())][:2] != ["SQ1", "1T"] or box.count() > 20:
+        raise AssertionError("recherche d'occurrences : historique des recherches")
+    # séquence : 1T, puis les lignes de 1T0, puis celles de 1T1 (programme)
+    win.search_input.setText("1T")
+    win.perform_occurrence_search()
+    tree = win.results_list
+    prog = [tree.topLevelItem(i) for i in range(tree.topLevelItemCount())][-1]
+    from PyQt6.QtCore import Qt as _Qt
+    steps = []
+    for j in range(prog.childCount()):
+        it = prog.child(j)
+        d = it.data(0, _Qt.ItemDataRole.UserRole)
+        if not it.text(1) or not d:
+            continue                                   # ligne d'équation sans la valeur cherchée
+        token = win.editors_top[d[0]].text(d[1])[d[2]:d[2] + d[3]]
+        m = re.fullmatch(r"1T(\d*)", token, re.I)
+        steps.append(int(m.group(1)) if m and m.group(1) else -1)
+    if not steps or steps != sorted(steps) or 0 not in steps or 1 not in steps:
+        raise AssertionError(f"recherche 1T : étapes classées attendues {steps}")
     win.search_input.setText("SQ1")
     win.perform_occurrence_search()
     tree = win.results_list

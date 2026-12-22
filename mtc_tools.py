@@ -641,3 +641,44 @@ def spaced_line(line):
     if len(parts) > 1 and parts[1].strip():
         parts[1] = code(parts[1])
     return lead + "\t".join(parts)
+
+
+# ----------------------------------------------------------------------
+# Recherche d'occurrences (1.17.2)
+# ----------------------------------------------------------------------
+RE_SEQ_QUERY = re.compile(r"^\d+T$", re.IGNORECASE)
+
+
+def occurrence_regex(query, whole_word=True, case=False):
+    """(regex, par_étape) de la recherche d'occurrences. 1.17.2 : une séquence (« 0T ») trouve aussi toutes ses
+    étapes (0T1, 0T2, \\0T3…), et les résultats sont alors classés par étape (par_étape True)."""
+    pattern = re.escape(query)
+    by_step = bool(RE_SEQ_QUERY.match(query))
+    if by_step:
+        pattern += r"(?P<step>\d+)?"
+    if whole_word:
+        # « SMA1 » ne doit pas trouver « SMA11 »
+        pattern = r'(?<![A-Za-z0-9_])' + pattern + r'(?![A-Za-z0-9_])(?!:\d)'      # SA1 ≠ SA1:0
+    return re.compile(pattern, 0 if case else re.IGNORECASE), by_step
+
+
+def occurrence_hits(lines, regex, by_step=False):
+    """[(étape, ligne, correspondance)] des lignes qui contiennent la recherche, dans l'ordre des lignes.
+    Recherche d'une séquence (by_step) : la séquence elle-même (0T, étape -1) puis chaque étape (0T1, 0T2…) ; une
+    ligne qui cite plusieurs étapes revient sous chacune."""
+    hits = []
+    for line_idx, line_text in enumerate(lines):
+        if not by_step:
+            match = regex.search(line_text)
+            if match:
+                hits.append((None, line_idx, match))
+            continue
+        seen = set()
+        for match in regex.finditer(line_text):
+            step = int(match.group("step")) if match.group("step") is not None else -1
+            if step not in seen:
+                seen.add(step)
+                hits.append((step, line_idx, match))
+    if by_step:
+        hits.sort(key=lambda h: (h[0], h[1]))
+    return hits
