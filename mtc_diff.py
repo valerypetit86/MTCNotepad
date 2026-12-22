@@ -53,14 +53,16 @@ def _fmt_trans(t):
     return f"{src} → {dst}" + (f"  [{rec}]" if rec else "")
 
 
-def change_report(old_texts, new_texts, reg="R255"):
+def change_report(old_texts, new_texts, reg="R255", old_reg=None):
     """Liste de (catégorie, élément, détail), triée : révision, variables, séquences.
-    reg : registre de révision (R255 ; sur un GME, R199, R240… : voir mtc_parser.revision_register)."""
+    reg : registre de révision (R255 ; sur un GME, R199, R240… : voir mtc_parser.revision_register) ; old_reg :
+    celui de la version de référence, lu dans ses propres déclarations (1.17.1), reg par défaut."""
     rows = []
-    old_rev = extract_revision(_full_text(old_texts), reg)[1]
+    old_reg = old_reg or reg
+    old_rev = extract_revision(_full_text(old_texts), old_reg)[1]
     new_rev = extract_revision(_full_text(new_texts), reg)[1]
-    if old_rev != new_rev:
-        rows.append((CAT_REV, reg, f"{old_rev} → {new_rev}"))
+    if old_rev != new_rev or old_reg != reg:
+        rows.append((CAT_REV, reg if old_reg == reg else f"{old_reg} → {reg}", f"{old_rev} → {new_rev}"))
 
     ov, nv = _vars(old_texts), _vars(new_texts)
     for key in sorted(nv.keys() - ov.keys()):

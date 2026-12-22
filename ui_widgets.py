@@ -289,7 +289,7 @@ class MTCCodeEditor(QsciScintilla):
             step = parse_step(word) if word else None
             if step:
                 word = f"{step[0]}T"      # étape kTm -> déclaration de la séquence kT
-            if word and self.main_window.goto_declaration(word):
+            if word and self.main_window.goto_declaration(word, self):
                 event.accept()
                 return
         super().mousePressEvent(event)
@@ -364,7 +364,7 @@ class MTCCodeEditor(QsciScintilla):
             step = parse_step(word) if word else None
             if step:
                 seq_name = f"{step[0]}T"
-                desc = self.main_window.find_variable_declaration(seq_name) or ""
+                desc = self.main_window.find_variable_declaration(seq_name, self) or ""
                 text = (f"<div style='white-space:pre'><b>{no_wrap_html(f'{step[0]}T{step[1]}')}</b>"
                         f"&nbsp;{no_wrap_html(tr('tip.step_is', n=step[1], seq=seq_name))}")
                 if desc:
@@ -373,12 +373,12 @@ class MTCCodeEditor(QsciScintilla):
                 self.show_persistent_tip(self.mapToGlobal(pos), text)
                 return
             if word and len(word) > 1:
-                tooltip_info = self.main_window.find_variable_declaration(word)
+                tooltip_info = self.main_window.find_variable_declaration(word, self)
                 if tooltip_info:
                     global_pos = self.mapToGlobal(pos)
                     # variables déclarées citées dans le commentaire : détails sous la description
                     cited = ""
-                    for cname, cinfo in self.main_window.find_cited_variables(word):
+                    for cname, cinfo in self.main_window.find_cited_variables(word, self):
                         detail = no_wrap_html(cname)
                         parts = [x for x in (cinfo["addr"],
                                              "[" + ",".join(cinfo["restr"]) + "]" if cinfo["restr"] else "") if x]
@@ -389,7 +389,10 @@ class MTCCodeEditor(QsciScintilla):
                         if cinfo["comment"]:
                             detail += f"&nbsp;:&nbsp;{no_wrap_html(cinfo['comment'])}"
                         cited += f"<br>&nbsp;&nbsp;&#8627;&nbsp;{detail}"
-                    if hasattr(self.main_window, "gem_usage_text"):      # utilisée par un écran / une routine PL/M
+                    # utilisée par un écran / une routine PL/M du dossier du programme affiché : pas pour un autre
+                    # programme comparé dans le volet Original
+                    other = self.is_original and getattr(self.main_window, "compare_path", None) is not None
+                    if hasattr(self.main_window, "gem_usage_text") and not other:
                         gem = self.main_window.gem_usage_text(word)
                         if gem:
                             cited += "<br>" + gem

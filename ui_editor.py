@@ -486,16 +486,25 @@ class EditorMixin:
         l'onglet Déclarations (et de l'onglet Historique seulement si la balise
         DECLARATIONS est absente). La première occurrence est conservée.
         """
+        index, positions, infos = self.scan_declarations(self.editors_top)
+        self._decl_pos = positions
+        self._decl_info = infos
+        return index
+
+    @staticmethod
+    def scan_declarations(editors):
+        """({nom: description}, {nom: (onglet, ligne)}, {nom: infos}) des déclarations des onglets `editors`
+        (programme affiché, ou programme comparé du volet Original)."""
         index = {}
         positions = {}
         infos = {}
-        if len(self.editors_top) >= 2:
+        if len(editors) >= 2:
             # L'historique n'est qu'un ensemble de commentaires : on ne l'analyse que si
             # l'onglet Déclarations est vide (fichier sans repère DECLARATIONS, où les
             # déclarations se trouvent encore dans l'onglet Historique).
-            tabs_to_scan = (1,) if self.editors_top[1].text().strip() else (1, 0)
+            tabs_to_scan = (1,) if editors[1].text().strip() else (1, 0)
             for tab in tabs_to_scan:
-                for line_no, line in enumerate(LINE_SPLIT.split(self.editors_top[tab].text())):
+                for line_no, line in enumerate(LINE_SPLIT.split(editors[tab].text())):
                     # Onglet Historique : une ligne commençant par « / » est un commentaire.
                     # Les autres lignes sont des déclarations (cas où le repère DECLARATIONS est absent).
                     if not line.strip() or line[0] in " \t./":
@@ -514,36 +523,55 @@ class EditorMixin:
                             index.setdefault(name.upper(), desc)
                         if info:
                             infos.setdefault(name.upper(), info)
-        self._decl_pos = positions
-        self._decl_info = infos
-        return index
+        return index, positions, infos
 
-    def goto_declaration(self, name):
-        """Va à la ligne où 'name' est déclarée. Retourne True si trouvée."""
+    def declarations_for(self, editor=None):
+        """(index, positions, infos) des déclarations du programme auquel appartient `editor` : celles du programme
+        comparé pour un éditeur du volet Original (1.17.1 : chaque programme a ses propres déclarations), sinon celles
+        du programme affiché."""
+        if editor is not None and getattr(editor, "is_original", False):
+            originals = list(getattr(self, "original_editors", []))
+            key = tuple((len(e.text()), hash(e.text())) for e in originals)
+            cache = getattr(self, "_orig_decl_cache", None)
+            if cache is None or cache[0] != key:
+                self._orig_decl_cache = (key, self.scan_declarations(originals))
+            return self._orig_decl_cache[1]
         if self._decl_index is None:
             self._decl_index = self.build_declaration_index()
-        pos = self._decl_pos.get(name.upper())
+        return self._decl_index, self._decl_pos, self._decl_info
+
+    def goto_declaration(self, name, editor=None):
+        """Va à la ligne où 'name' est déclarée. Retourne True si trouvée.
+        `editor` : éditeur d'où vient la demande ; dans le volet Original, la déclaration est cherchée et montrée
+        dans le programme comparé."""
+        _index, positions, _infos = self.declarations_for(editor)
+        pos = positions.get(name.upper())
         if pos is None:
             self.status_bar.showMessage(tr("goto.none", name=name), 5000)
             return False
         tab, line = pos
-        self.tabs.setCurrentIndex(tab)
-        editor = self.editors_top[tab]
-        col = max(0, editor.text(line).upper().find(name.upper()))
-        editor.setSelection(line, col, line, col + len(name))
-        editor.ensureLineVisible(line)
-        editor.setFocus()
+        if editor is not None and getattr(editor, "is_original", False):
+            self.original_tabs.setCurrentIndex(tab)
+            target = self.original_editors[tab]
+        else:
+            self.tabs.setCurrentIndex(tab)
+            target = self.editors_top[tab]
+        col = max(0, target.text(line).upper().find(name.upper()))
+        target.setSelection(line, col, line, col + len(name))
+        target.ensureLineVisible(line)
+        target.setFocus()
         return True
 
-    def declaration_line(self, name):
-        """Texte de la ligne de déclaration de `name` (sans fin de ligne), ou ""."""
-        if self._decl_index is None:
-            self._decl_index = self.build_declaration_index()
-        pos = self._decl_pos.get(name.upper())
+    def declaration_line(self, name, editor=None):
+        """Texte de la ligne de déclaration de `name` (sans fin de ligne), ou "" ; `editor` : voir goto_declaration."""
+        _index, positions, _infos = self.declarations_for(editor)
+        pos = positions.get(name.upper())
         if pos is None:
             return ""
         tab, line = pos
-        return self.editors_top[tab].text(line).rstrip("\r\n")
+        editors = self.original_editors if editor is not None and getattr(editor, "is_original", False) \
+            else self.editors_top
+        return editors[tab].text(line).rstrip("\r\n")
 
     def refresh_apis(self):
         """Met à jour les listes d'autocomplétion avec les variables déclarées."""
@@ -677,21 +705,19 @@ class EditorMixin:
         editor.setSelection(line, start, line, index)
         editor.replaceSelectedText(name)
 
-    def find_cited_variables(self, var_name):
-        """Variables déclarées citées dans le commentaire de var_name : [(nom, infos de déclaration)]."""
-        if self._decl_index is None:
-            self._decl_index = self.build_declaration_index()
-        info = self._decl_info.get(var_name.upper())
+    def find_cited_variables(self, var_name, editor=None):
+        """Variables déclarées citées dans le commentaire de var_name : [(nom, infos de déclaration)].
+        `editor` : voir goto_declaration."""
+        _index, _positions, decl_info = self.declarations_for(editor)
+        info = decl_info.get(var_name.upper())
         if not info or not info["comment"]:
             return []
-        names = cited_variables(info["comment"], self._decl_info.keys(), exclude=info["names"])
-        return [(n, self._decl_info[n]) for n in names]
+        names = cited_variables(info["comment"], decl_info.keys(), exclude=info["names"])
+        return [(n, decl_info[n]) for n in names]
 
-    def find_variable_declaration(self, var_name):
-        """Retourne la description d'une variable pour l'infobulle, ou None."""
-        if self._decl_index is None:
-            self._decl_index = self.build_declaration_index()
-        return self._decl_index.get(var_name.upper())
+    def find_variable_declaration(self, var_name, editor=None):
+        """Retourne la description d'une variable pour l'infobulle, ou None. `editor` : voir goto_declaration."""
+        return self.declarations_for(editor)[0].get(var_name.upper())
 
     def get_active_editor(self):
         index = self.tabs.currentIndex()
@@ -831,7 +857,7 @@ class EditorMixin:
             watched = word.upper() in getattr(self, "watch_words", [])
             acts["watch"] = menu.addAction(tr("ctx.unwatch" if watched else "ctx.watch", name=word))
             acts["copy_name"] = menu.addAction(tr("ctx.copy_name"))
-            decl_line = self.declaration_line(f"{step[0]}T" if step else word)
+            decl_line = self.declaration_line(f"{step[0]}T" if step else word, editor)
             acts["copy_decl"] = menu.addAction(tr("ctx.copy_decl"))
             acts["copy_decl"].setEnabled(bool(decl_line))
             if decl_line:
@@ -850,7 +876,7 @@ class EditorMixin:
         elif key == "select_all":
             editor.selectAll()
         elif key == "decl":
-            self.goto_declaration(f"{step[0]}T" if step else word)
+            self.goto_declaration(f"{step[0]}T" if step else word, editor)
         elif key == "refs":
             self.show_references(word)
         elif key == "graf":

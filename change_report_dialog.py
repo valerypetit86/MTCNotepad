@@ -57,9 +57,16 @@ class ChangeReportDialog(QDialog):
         get = getattr(self.main, "revision_reg", None)
         return get() if callable(get) else "R255"
 
+    def _old_rev_reg(self):
+        """Registre de révision de la version de référence, lu dans ses propres déclarations (1.17.1)."""
+        import mtc_gme
+        from mtc_parser import revision_register
+        full = "".join(self.old_texts)
+        return revision_register(full, mtc_gme.is_gme(getattr(self.main, "current_file_path", None), full))
+
     def rebuild(self):
         new_texts = self.main.program_texts()
-        self.rows = change_report(self.old_texts, new_texts, self._rev_reg())
+        self.rows = change_report(self.old_texts, new_texts, self._rev_reg(), self._old_rev_reg())
         self.html, n_prog, n_decl = build_sheet(self.old_texts, new_texts, title_info(self.main), self.ref_name)
         self.view.setHtml(self.html)
         self.head.setText(tr("chg.intro2", ref=self.ref_name, prog=n_prog, decl=n_decl))

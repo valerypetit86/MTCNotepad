@@ -853,6 +853,9 @@ comparer » à droite.</p>
 <li>Des lignes grises de remplissage alignent les deux volets. Elles ne sont jamais écrites dans le fichier. Le défilement
 est synchronisé.</li>
 <li>Un clic sur une ligne surligne en jaune la ligne correspondante dans l'autre volet.</li>
+<li>Chaque programme utilise <b>ses propres déclarations</b> : dans le volet de droite, l'infobulle d'une variable, le
+<b>Ctrl+clic</b> et le clic droit (« Aller à la déclaration », « Copier la déclaration ») donnent la déclaration du
+programme comparé, et le Ctrl+clic y saute dans le volet de droite.</li>
 <li>À droite des onglets : compteur « n / N » ; bouton <b>≠</b> (seulement les lignes modifiées, avec 2 lignes de
 contexte) ; <b>▲ ▼</b> (modification précédente / suivante).</li>
 </ul>
@@ -1806,6 +1809,9 @@ the right.</p>
 <li>Changed or deleted lines: pale red. A green line shows where lines were added.</li>
 <li>Grey filler lines align the two panes. They are never written to the file. Scrolling is synchronised.</li>
 <li>A click on a line highlights the matching line of the other pane in yellow.</li>
+<li>Each program uses <b>its own declarations</b>: in the right pane, a variable's tooltip, <b>Ctrl+click</b> and the
+right-click menu ("Go to declaration", "Copy declaration") give the declaration of the compared program, and Ctrl+click
+jumps to it in the right pane.</li>
 <li>Right of the tabs: “n / N” counter; <b>≠</b> button (only changed lines, with 2 lines of context); <b>▲ ▼</b>
 (previous / next change).</li>
 </ul>
