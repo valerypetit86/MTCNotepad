@@ -1982,6 +1982,13 @@ def _exec_screens(win):
 
 def _occurrences(win):
     import re
+    # 1.17.3 : le champ n'accepte que des majuscules ; la recherche (casse ignorée) trouve aussi les minuscules
+    win.search_input.setText("sequence de")
+    if win.search_input.text() != "SEQUENCE DE":
+        raise AssertionError(f"recherche : champ en majuscules {win.search_input.text()!r}")
+    win.perform_occurrence_search()
+    if win.results_list.topLevelItemCount() == 0:
+        raise AssertionError("recherche en majuscules : « Sequence de test » non trouvé")
     win.search_input.setText("SQ1")
     win.perform_occurrence_search()
     # 1.17.2 : historique déroulant des recherches de la session, la plus récente en haut, sans doublon

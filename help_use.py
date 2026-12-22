@@ -289,6 +289,8 @@ Les autres lignes sont en gris.</li>
 <ul>
 <li><b>Mot entier</b> : « SMA1 » ne trouve pas « SMA11 ».</li>
 <li><b>Respecter la casse</b> : majuscules et minuscules sont distinguées.</li>
+<li>Le champ de recherche n'accepte que des <b>majuscules</b> : ce qui est tapé (ou repris d'une sélection) y passe en
+majuscules. Sans « Respecter la casse », la recherche trouve aussi le texte écrit en minuscules.</li>
 <li><b>Hors commentaires</b> : masque les lignes de commentaire (en gris).</li>
 </ul>
 <h3>2) Références croisées</h3>
@@ -1274,6 +1276,8 @@ are grey.</li>
 <ul>
 <li><b>Whole word</b>: “SMA1” does not find “SMA11”.</li>
 <li><b>Match case</b>: upper and lower case are distinguished.</li>
+<li>The search field accepts <b>upper case</b> only: what is typed (or taken from a selection) is turned to upper case.
+Without "Match case", the search also finds text written in lower case.</li>
 <li><b>Outside comments</b>: hides comment lines (grey).</li>
 </ul>
 <h3>2) Cross references</h3>

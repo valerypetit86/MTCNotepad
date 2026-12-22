@@ -226,6 +226,8 @@ class CheckMixin:
         self.search_box.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self.search_input = self.search_box.lineEdit()
         self.search_input.setPlaceholderText(tr("search.placeholder"))
+        # 1.17.3 : le champ n'accepte que des majuscules (saisie, texte sélectionné repris, historique)
+        self.search_input.textChanged.connect(self._search_text_upper)
         # Entrée et le choix dans la liste peuvent envoyer plusieurs signaux : une seule recherche
         self._search_pending = False
         self.search_input.returnPressed.connect(self.request_occurrence_search)
@@ -576,6 +578,19 @@ class CheckMixin:
             self._occ_regex = None
         except Exception:
             pass
+
+    def _search_text_upper(self, text):
+        """Passe en majuscules le texte du champ de recherche, sans déplacer le curseur."""
+        upper = text.upper()
+        if upper == text:
+            return
+        pos = self.search_input.cursorPosition()
+        blocked = self.search_input.blockSignals(True)
+        try:
+            self.search_input.setText(upper)
+            self.search_input.setCursorPosition(min(pos, len(upper)))
+        finally:
+            self.search_input.blockSignals(blocked)
 
     def request_occurrence_search(self):
         """Entrée dans le champ ou choix dans l'historique : lance une seule recherche (signaux regroupés)."""
