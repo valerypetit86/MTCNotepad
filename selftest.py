@@ -1504,6 +1504,14 @@ def t_gme():
         raise AssertionError("GME : registre de révision R240 (« Date du programme ») non trouvé")
     if revision_register(GME_PROG, gme=True) != "R255":
         raise AssertionError("GME : registre de révision par défaut")
+    # 1.17.2 : l'exécutable n'embarque pas unicodedata (« No module named 'unicodedata' » à l'ouverture en 1.17.1)
+    import ast
+    for mod in ("mtc_parser.py", "mtc_gme.py", "mtc_checker.py", "mtc_tools.py", "mtc_diff.py"):
+        tree = ast.parse(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), mod), encoding="utf-8").read())
+        names = {a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names} \
+            | {n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}
+        if "unicodedata" in names:
+            raise AssertionError(f"{mod} : unicodedata n'est pas dans l'exécutable")
     h2, d2, p2 = split_sections(prog199, gme=True)
     probs = check_mtc([h2, d2, p2], gme=True, include_texts=inc, rev_pattern=re.compile(r'\d{6}(?:\.\d{3})?'))
     if any(x["key"] in ("chk.no_r255", "chk.bad_r255") for x in probs):

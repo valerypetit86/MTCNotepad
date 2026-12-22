@@ -37,10 +37,14 @@ def rev_register_of(value):
     return getattr(value, "reg", DEFAULT_REV_REGISTER)
 
 
+# Lettres accentuées -> lettre simple. Sans le module unicodedata, absent de l'exécutable (1.17.2 : « No module
+# named 'unicodedata' » à l'ouverture d'un programme de GME en 1.17.1).
+_ACCENTS = str.maketrans("àâäáãåçéèêëíìîïñóòôöõúùûüýÿœæ", "aaaaaaceeeeiiiinooooouuuuyy" + "oa")
+
+
 def _fold(text):
     """Minuscules sans accents : « Dernière » -> « derniere »."""
-    import unicodedata
-    return "".join(c for c in unicodedata.normalize("NFD", text) if not unicodedata.combining(c)).lower()
+    return text.lower().translate(_ACCENTS)
 
 
 def is_revision_comment(comment):
