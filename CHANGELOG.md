@@ -1,9 +1,9 @@
 ## 1.17.2 - 2026-12-22
 
 ### Recherche d'occurrences
-- **Séquence** : chercher `0T` trouve aussi toutes ses étapes (`0T1`, `0T2`, `\0T3`…, pas `10T1`), majuscules ou minuscules. Résultats classés par étape : `0T`, puis les lignes de `0T1`, puis celles de `0T2`… ; une ligne (ou une équation complète) qui cite deux étapes apparaît sous chacune. Auparavant, avec « Mot entier », `0T` ne trouvait pas les étapes.
+- **Séquence** : chercher `0T` trouve aussi toutes ses étapes (`0T1`, `0T2`, `\0T3`…, pas `10T1`), majuscules ou minuscules. Résultats classés par étape : `0T`, puis les lignes de `0T1`, puis celles de `0T2`… ; chaque étape a un bandeau titré avec son nombre d'occurrences (`0T1 (3)`), repris à l'impression ; une ligne (ou une équation complète) qui cite deux étapes apparaît sous chacune. Auparavant, avec « Mot entier », `0T` ne trouvait pas les étapes.
 - **Historique** : le champ de recherche devient une liste déroulante des 20 dernières recherches de la session, la plus récente en haut, sans doublon ; en choisir une relance la recherche. Entrée ne lance qu'une recherche.
-- Tests « 1.17.2 : recherche des étapes d'une séquence » (logique) et test d'interface « occurrences par onglet » complété (historique, ordre des étapes).
+- Tests « 1.17.2 : recherche des étapes d'une séquence » (logique) et test d'interface « occurrences par onglet » complété (historique, ordre et titres des étapes).
 
 ## 1.17.1 - 2026-12-21
 

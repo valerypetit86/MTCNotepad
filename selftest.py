@@ -2001,6 +2001,11 @@ def _occurrences(win):
         steps.append(int(m.group(1)) if m and m.group(1) else -1)
     if not steps or steps != sorted(steps) or 0 not in steps or 1 not in steps:
         raise AssertionError(f"recherche 1T : étapes classées attendues {steps}")
+    # un titre par étape au-dessus de ses lignes (« 1T0 (n) », « 1T1 (n) »), imprimé aussi
+    from ui_check import STEP_ROLE
+    heads = [prog.child(j).text(0) for j in range(prog.childCount()) if prog.child(j).data(0, STEP_ROLE)]
+    if [h.split(" ")[0] for h in heads] != ["1T0", "1T1"] or not all(re.fullmatch(r"1T\d \(\d+\)", h) for h in heads):
+        raise AssertionError(f"recherche 1T : titres des étapes {heads}")
     win.search_input.setText("SQ1")
     win.perform_occurrence_search()
     tree = win.results_list

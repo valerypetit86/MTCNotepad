@@ -11,6 +11,8 @@ from mtc_tools import occurrence_regex, occurrence_hits
 
 HL_ROLE = Qt.ItemDataRole.UserRole + 1          # ligne de résultat : mettre en gras la valeur cherchée
 SEP_ROLE = Qt.ItemDataRole.UserRole + 2         # premier élément d'un résultat : trait de séparation au-dessus
+STEP_ROLE = Qt.ItemDataRole.UserRole + 3        # 1.17.2 : titre d'une étape (recherche d'une séquence, « 0T1 (3) »)
+STEP_BG = QColor("#E8EDF5")                     # fond du titre d'une étape
 GRID_COLOR = QColor("#D6DBE3")                  # lignes des colonnes
 SEP_COLOR = QColor("#9AA7BD")                   # trait entre deux résultats
 
@@ -663,6 +665,7 @@ class CheckMixin:
             group = None
             shown_eq = {}                     # id(équation) -> {ligne: élément}
             n_entries = 0
+            step_head, step_count, last_step, just_headed = None, 0, object(), False
             for _step, line_idx, match in occurrence_hits(lines, regex, by_step):
                 line_text = lines[line_idx]
                 is_comment = line_text.lstrip().startswith("/")
@@ -677,15 +680,32 @@ class CheckMixin:
                     group.setFont(0, bold)
                     self.results_list.addTopLevelItem(group)
                     group.setFirstColumnSpanned(True)     # nom de l'onglet sur toute la largeur : jamais coupé
+                if by_step and _step != last_step:     # séquence : titre de l'étape au-dessus de ses lignes
+                    if step_head is not None:
+                        step_head.setText(0, f"{step_head.data(0, STEP_ROLE)} ({step_count})")
+                    last_step, step_count = _step, 0
+                    label = query.upper() + ("" if _step < 0 else str(_step))
+                    step_head = QTreeWidgetItem([label, "", ""])
+                    step_head.setData(0, STEP_ROLE, label)
+                    step_head.setFlags(Qt.ItemFlag.ItemIsEnabled)
+                    step_head.setFont(0, bold)
+                    for col in (0, 1, 2):
+                        step_head.setBackground(col, QBrush(STEP_BG))
+                        step_head.setData(col, SEP_ROLE, True)
+                    group.addChild(step_head)
+                    step_head.setFirstColumnSpanned(True)
+                    just_headed = True                 # pas de trait de plus sous le titre
                 data = (tab_index, line_idx, match.start(), match.end() - match.start())
                 count += 1
+                step_count += 1
                 eq = eqs.get(line_idx) if not is_comment else None
                 if tab_index == PROGRAM_TAB and (eq is None or (_step, id(eq)) not in shown_eq):
                     add_gap(group, n_entries)            # Historique / Déclarations : lignes serrées
                 if eq is None:
                     shown = spaced_line(line_text) if tab_index == PROGRAM_TAB else line_text
                     item = occurrence_item(line_idx, shown.strip().expandtabs(8), kind, data)
-                    mark_sep(item, n_entries)
+                    mark_sep(item, n_entries and not just_headed)
+                    just_headed = False
                     group.addChild(item)
                     n_entries += 1
                     continue
@@ -707,9 +727,10 @@ class CheckMixin:
                         for col in (0, 1, 2):
                             child.setBackground(col, shade)
                         if i_n == 0:
-                            mark_sep(child, n_entries)
+                            mark_sep(child, n_entries and not just_headed)
                         group.addChild(child)
                         children[n] = child
+                    just_headed = False
                     entry = shown_eq[eq_key] = children
                     n_entries += 1
                 child = entry.get(line_idx)
@@ -720,6 +741,8 @@ class CheckMixin:
                     child.setData(2, HL_ROLE, True)          # seule la valeur cherchée en gras
                     for col in (0, 1, 2):
                         child.setForeground(col, QBrush(QColor(KIND_COLORS[kind])))
+            if step_head is not None:
+                step_head.setText(0, f"{step_head.data(0, STEP_ROLE)} ({step_count})")
             if group is not None:
                 group.setText(0, f"{tab_names()[tab_index]} ({n_entries})")
                 group.setExpanded(True)
@@ -747,6 +770,10 @@ class CheckMixin:
             rows.append(f"<tr><td colspan='3' style='background:#DDDDDD; font-weight:bold; padding:3px'>{esc(g.text(0))}</td></tr>")
             for j in range(g.childCount()):
                 it = g.child(j)
+                if it.data(0, STEP_ROLE):            # titre d'une étape (recherche d'une séquence)
+                    rows.append(f"<tr><td colspan='3' style='background:{STEP_BG.name()}; font-weight:bold; "
+                                f"padding:2px'>{esc(it.text(0))}</td></tr>")
+                    continue
                 if it.flags() == Qt.ItemFlag.NoItemFlags:
                     rows.append("<tr><td colspan='3' style='font-size:3pt'>&nbsp;</td></tr>")
                     continue
