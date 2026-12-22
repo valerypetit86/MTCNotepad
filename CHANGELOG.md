@@ -1,3 +1,9 @@
+## 1.17.3 - 2026-12-22
+
+### Recherche d'occurrences
+- Le champ de recherche n'accepte que des **majuscules** : la saisie, le texte sélectionné repris et l'historique passent en majuscules, sans déplacer le curseur. Sans « Respecter la casse » (par défaut), la recherche trouve aussi le texte en minuscules.
+- Test d'interface « occurrences par onglet » complété.
+
 ## 1.17.2 - 2026-12-22
 
 ### Correction
