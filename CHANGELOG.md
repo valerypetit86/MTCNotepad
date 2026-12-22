@@ -1,3 +1,16 @@
+## 1.17.1 - 2026-12-21
+
+### GME : entrées / sorties GIO
+- **Table des mnémoniques** : les entrées / sorties des GME (`0/GIO/01`) sont affichées avec leur adresse dans la colonne Adresse et leur nom dans la colonne Nom, comme les `BI` / `BO` ; auparavant l'adresse était rangée dans le commentaire (lecture des déclarations limitée aux types de 2 lettres). Aucune distinction entrée / sortie, pas de feuille d'E/S du dossier machine, pas de plans de câblage ni d'étiquettes pour ces cartes.
+- Vérifié sur MGIL7.MTC (40 E/S, carte 0) et GME021B.MTC (80 E/S, cartes 0 et 1).
+- Test « 1.17.0 : programmes de GME » complété.
+
+### Comparaison : chaque programme a ses propres déclarations
+- **Volet Original** : l'infobulle d'une variable ou d'une étape (et des variables citées dans son commentaire), le Ctrl+clic et le clic droit « Aller à la déclaration » / « Copier la déclaration » utilisent les déclarations du programme comparé ; le Ctrl+clic y va dans le volet Original. Auparavant : déclarations du programme affiché. L'utilisation par un écran PL/M n'est plus indiquée pour un autre programme comparé (elle concerne le dossier du programme affiché).
+- **Fiche de tests** : les variables des lignes actuelles sont décrites par les déclarations actuelles, celles qui ne figurent que dans les anciennes lignes par les déclarations de la version de référence, sur le fond rose de la colonne « avant » ; une variable des deux versions dont la déclaration a changé a ses deux lignes. Auparavant : déclaration actuelle pour toutes.
+- **Rapport des modifications** : sur un GME, la révision de la version de référence est lue dans son propre registre (`R240 → R199`).
+- Tests « 1.17.1 : déclarations propres à chaque version » et « 1.17.1 : déclarations du volet Original » (interface).
+
 ## 1.17.0 - 2026-12-21
 
 ### Programmes de GME (GME2, GME2+)

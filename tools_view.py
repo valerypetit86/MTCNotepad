@@ -142,7 +142,8 @@ def _place_free(result, free):
     return placed
 
 
-ADDR_TYPES = ("BI", "BO", "TM")             # types dont l'adresse est affichée (xx/BI/yy, xx/BO/yy, xx/TM/yy)
+# types dont l'adresse est affichée (xx/BI/yy, xx/BO/yy, xx/TM/yy ; 1.17.1 : entrées / sorties des GME, x/GIO/yy)
+ADDR_TYPES = ("BI", "BO", "TM", "GIO")
 def type_group(typ):
     """Bouton de type d'une ligne : son type (« DT/LT » pour DT8/LT8, « R/LR » pour R450/LR450, « R », « TM »...)."""
     return typ
@@ -305,8 +306,8 @@ class MnemonicsDialog(QDialog):
             free = e["free"]
             rd, wr = e["counts"]
             unused = free or rd + wr == 0
-            # adresse : entrées / sorties logiques (BI, BO) et TM (xx/TM/yy) seulement
-            # BI, BO, TM : une colonne adresse et une colonne nom ; les autres (R10, L105, DT8/LT8…) : le nom tient
+            # adresse : entrées / sorties logiques (BI, BO, GIO des GME) et TM (xx/TM/yy) seulement
+            # BI, BO, TM, GIO : une colonne adresse et une colonne nom ; les autres (R10, L105, DT8/LT8…) : le nom tient
             # lieu d'adresse, dans la première colonne
             with_addr = e["type"] in ADDR_TYPES or free
             first = e["addr"] if with_addr else e["name"]
@@ -428,7 +429,7 @@ class MnemonicsDialog(QDialog):
         self._type_lay.addStretch(1)
 
     def update_name_column(self):
-        """Colonne « Nom » seulement s'il y a des BI, BO ou TM dans ce qui est affiché."""
+        """Colonne « Nom » seulement s'il y a des BI, BO, TM ou GIO dans ce qui est affiché."""
         shown = any(e["kind"] == "var" and (e["type"] in ADDR_TYPES or e["free"])
                     and (self._type is None or type_group(e["type"]) == self._type) for e in self._entries)
         self.table.setColumnHidden(1, not shown)

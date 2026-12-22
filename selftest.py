@@ -1514,6 +1514,14 @@ def t_gme():
     hit = [x for x in probs if x["key"] == "chk.bad_r255"]
     if not hit or hit[0]["args"].get("reg") != "R199" or "R199" not in tr(hit[0]["key"], **hit[0]["args"]):
         raise AssertionError(f"GME : mauvaise révision R199 non signalée : {[x['key'] for x in probs]}")
+    # 1.17.1 : table des mnémoniques, adresse des entrées / sorties GIO affichée (colonne adresse + colonne nom)
+    import mtc_tools
+    import tools_view
+    entries = {e["name"]: e for e in tools_view.mnemonic_entries(texts, mtc_tools.variable_table(texts), {}, False)
+               if e["kind"] == "var"}
+    sq1 = entries.get("SQ1")
+    if not sq1 or sq1["type"] != "GIO" or sq1["addr"] != "0/GIO/01" or sq1["type"] not in tools_view.ADDR_TYPES:
+        raise AssertionError(f"GME : adresse GIO dans la table des mnémoniques : {sq1}")
     # lecture depuis le disque : $include cherché sans tenir compte de la casse
     with tempfile.TemporaryDirectory() as tmp:
         folder = os.path.join(tmp, "GME2")
@@ -1531,9 +1539,39 @@ def t_gme():
             raise AssertionError(f"GME : lecture du fichier $include : {read}")
 
 
+
+def t_own_declarations():
+    """1.17.1 : en comparaison, chaque programme est décrit par ses propres déclarations."""
+    from test_sheet import build_sheet, OLD_BG
+    from mtc_diff import change_report
+    from mtc_parser import split_sections
+    old = list(split_sections(SAMPLE))
+    new = list(old)
+    new[1] = old[1].replace("'Capteur 2", "'Capteur 2 modifie").replace("'Capteur 1", "'Capteur 1 nouveau")
+    new[2] = old[2].replace("1T1\tSQ2\tYV1", "1T1\tSQ1\tYV1")
+    html, _n, _d = build_sheet(old, new, ("X", "010125", "01/01/2025"), "ref")
+    # SQ2 ne figure que dans l'ancienne ligne : ancienne déclaration, fond « avant » ; SQ1 : déclaration actuelle
+    if "Capteur 2 modifie" in html or f"<tr bgcolor='{OLD_BG}'><td style=" not in html \
+            or "Capteur 1 nouveau" not in html:
+        raise AssertionError("fiche de tests : déclarations de chaque version")
+    # SQ1 dans les deux versions avec une déclaration changée : ses deux lignes
+    new[2] = old[2].replace("1T1\tSQ2\tYV1", "1T1\tSQ1 & SQ2\tYV1")
+    old2 = list(old)
+    old2[2] = old[2].replace("1T1\tSQ2\tYV1", "1T1\tSQ1 & SQ2 & YV1\tYV1")
+    html, _n, _d = build_sheet(old2, new, ("X", "010125", "01/01/2025"), "ref")
+    if "Capteur 1 nouveau" not in html or ">Capteur 1<" not in html:
+        raise AssertionError("fiche de tests : déclaration changée montrée dans les deux versions")
+    # révision : chaque version lue dans son propre registre
+    o = [old[0], old[1], "L0\tR240=010125\n"]
+    n = [new[0], new[1], "L0\tR199=020125\n"]
+    rev = [r for r in change_report(o, n, "R199", "R240") if r[0] == "rev"]
+    if not rev or rev[0][1] != "R240 → R199" or rev[0][2] != "010125 → 020125":
+        raise AssertionError(f"rapport : révision de chaque version {rev}")
+
+
 LOGIC_TESTS = [("imports", t_imports), ("traductions", t_translations), ("lecture/écriture", t_parser_roundtrip),
                ("contrôles", t_checker), ("outils", t_tools), ("grafcets", t_grafcet), ("ouverture par numéro", t_locate), ("association .mtc", t_assoc),
-               ("rechercher/remplacer", t_replace_core), ("rapport de modifications", t_change_report), ("fiche de tests", t_line_map_sheet), ("alignement", t_alignment), ("placement des conditions", t_place_conditions), ("forçage en transition", t_forcing_bar), ("grafcet complet", t_grafcet_coverage), ("lot du 04/11", t_batch_0411), ("1.14.0 : MTC90, séries, EPROM", t_batch_1140), ("1.14.2 : historique des compilations", t_compile_history), ("1.15.0 : compilation d'une archive", t_archive_compile), ("1.15.0 : étape 0 de fin", t_step0_end), ("MTC90 : 24 sorties SIO", t_mtc90_sio24), ("1.15.1 : dossier au nom non DOS", t_dos_dirname), ("1.15.2 : forçage en branche", t_forcing_branch), ("1.15.3 : double espace", t_double_space), ("1.16.0 : adresses libres par carte, export des séparations", t_free_card), ("1.16.0 : plans de câblage BI / BO", t_io_plans), ("1.17.0 : programmes de GME", t_gme),
+               ("rechercher/remplacer", t_replace_core), ("rapport de modifications", t_change_report), ("fiche de tests", t_line_map_sheet), ("alignement", t_alignment), ("placement des conditions", t_place_conditions), ("forçage en transition", t_forcing_bar), ("grafcet complet", t_grafcet_coverage), ("lot du 04/11", t_batch_0411), ("1.14.0 : MTC90, séries, EPROM", t_batch_1140), ("1.14.2 : historique des compilations", t_compile_history), ("1.15.0 : compilation d'une archive", t_archive_compile), ("1.15.0 : étape 0 de fin", t_step0_end), ("MTC90 : 24 sorties SIO", t_mtc90_sio24), ("1.15.1 : dossier au nom non DOS", t_dos_dirname), ("1.15.2 : forçage en branche", t_forcing_branch), ("1.15.3 : double espace", t_double_space), ("1.16.0 : adresses libres par carte, export des séparations", t_free_card), ("1.16.0 : plans de câblage BI / BO", t_io_plans), ("1.17.0 : programmes de GME", t_gme), ("1.17.1 : déclarations propres à chaque version", t_own_declarations),
                ("aide", t_help), ("envoi vers V30_root", t_v30_send), ("dossier utilisateur", t_user_dir_recovery), ("compilation sans DOSBox", t_compile), ("éditeur PL/M (.P86)", t_p86),
                ("fichiers du projet", t_project_files), ("menu de l'exec", t_exec_menu), ("menus de l'exec (MTC358)", t_exec_menus_358), ("équations (recherche)", t_equations), ("opérateurs et flags", t_spaced_and_flags), ("bloc-notes", t_notes), ("R255 automatique", t_next_revision), ("grafcet : divergences", t_grafcet_divergence), ("grafcet : conditions lisibles", t_grafcet_receptivity), ("grafcet : alignement, transitions, coudes", t_grafcet_layout_rules), ("contrôles de logique", t_logic_checks), ("lot du 02/11", t_batch_0211), ("injection MTC90", t_inject), ("compilation ratée : .HEX remis", t_compile_restore), ("EPROM (barre d'état)", t_eprom), ("lot du 03/11", t_batch_0311),
                ("fichiers du dossier tests", t_user_files)]
@@ -1673,6 +1711,25 @@ def _filter_restore(win):
             raise AssertionError("lignes restées masquées après désactivation du filtre")
     win.toggle_original(False)
     ed.undo()
+
+
+def _original_declarations(win):
+    """1.17.1 : dans le volet Original, infobulle et « aller à la déclaration » utilisent les déclarations du
+    programme comparé, pas celles du programme affiché."""
+    from mtc_parser import split_sections
+    win.toggle_original(True)
+    other = list(split_sections(SAMPLE.replace("'Capteur 1", "'Capteur compare")))
+    win.set_baseline(other)
+    orig = win.original_editors[2]
+    if "Capteur compare" not in (win.find_variable_declaration("SQ1", orig) or "") \
+            or "Capteur compare" in (win.find_variable_declaration("SQ1") or ""):
+        raise AssertionError("volet Original : déclarations du programme comparé")
+    if "Capteur compare" not in win.declaration_line("SQ1", orig):
+        raise AssertionError("volet Original : ligne de déclaration du programme comparé")
+    if not win.goto_declaration("SQ1", orig) or win.original_tabs.currentIndex() != 1:
+        raise AssertionError("volet Original : aller à la déclaration dans le programme comparé")
+    win.set_baseline(list(win.disk_sections or win.program_texts()))
+    win.toggle_original(False)
 
 
 def _save_after_edit(win):
@@ -1994,6 +2051,7 @@ def gui_smoke():
         ("fenêtre Ouvrir (numéro)", lambda: __import__("open_dialog").OpenDialog("", win).close()),
         ("notification", lambda: __import__("toast").notify(win, "test")),
         ("filtre puis enregistrement", lambda: _filter_restore(win)),
+        ("1.17.1 : déclarations du volet Original", lambda: _original_declarations(win)),
         ("glisser-déposer : bulle Ouvrir / Comparer", lambda: _drop_hint(win, tmp)),
         ("bouton Comparer : bulle d'invitation", lambda: _compare_hint(win)),
         ("grafcet : commentaire d'étape", lambda: _step_comment(win)),
@@ -2061,7 +2119,7 @@ def gui_smoke():
     t2 = ["//\n", "DT8/LT8\t'tempo\nR450/LR450\t'reg\nR10\t'r\nDT1/LT1\t16/TM/00\t'tm\n", "//\nSQ1\tYV1\n"]
     types = {e["name"]: e["type"] for e in tools_view.mnemonic_entries(t2, _mt.variable_table(t2), {}, False)}
     if types != {"DT8/LT8": "DT/LT", "LR450/R450": "LR/R", "R10": "R", "DT1/LT1": "TM"} \
-            or tools_view.type_label("DT/LT") != "DT/LT" or tools_view.ADDR_TYPES != ("BI", "BO", "TM"):
+            or tools_view.type_label("DT/LT") != "DT/LT" or tools_view.ADDR_TYPES != ("BI", "BO", "TM", "GIO"):
         raise AssertionError(f"mnémoniques : types DT/LT, R/LR, R et TM séparés {types}")
     yv_line = next(i for i in range(win.editors_top[1].lines()) if win.editors_top[1].text(i).startswith("YV1"))
     if not win.edit_declaration_field(1, yv_line, "comment", "Vanne 1", "Vanne un") \

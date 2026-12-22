@@ -24,27 +24,51 @@ def _lines_html(start, lines, bg, changed=None):
     return "<br>".join(out)
 
 
-def _decl_table(block, decls):
-    """Tableau d'aide à la lecture : variables citées dans le bloc, avec leur déclaration."""
+def _decl_table(block, decls, old_decls=None):
+    """Tableau d'aide à la lecture : variables citées dans le bloc, avec leur déclaration.
+    1.17.1 : chaque programme a ses propres déclarations. Les variables des lignes actuelles sont décrites par les
+    déclarations actuelles (`decls`) ; celles qui ne figurent que dans les anciennes lignes, par les déclarations de
+    la version de référence (`old_decls`), sur le fond rose de la colonne « avant » ; une variable des deux versions
+    dont la déclaration a changé a ses deux lignes."""
     import re
-    seen, rows = set(), []
-    for line in block["new"] + block["old"]:
-        if line.lstrip().startswith("/"):
+    old_decls = decls if old_decls is None else old_decls
+
+    def words(lines):
+        out = []
+        for line in lines:
+            if line.lstrip().startswith("/"):
+                continue
+            for m in re.finditer(r"[A-Za-z0-9_$]+(?::\d+)?", line.split("'", 1)[0]):
+                word = m.group(0).upper()
+                if any(c.isalpha() for c in word) and word not in out:
+                    out.append(word)
+        return out
+
+    def key_of(word):
+        seq = re.fullmatch(r"(\d+)T\d+", word)
+        return f"{seq.group(1)}T" if seq else word
+
+    def row(word, d, bg=None):
+        addr = d["addr"] if d["type"] in ("BI", "BO") else ""
+        style = f" bgcolor='{bg}'" if bg else ""
+        return (f"<tr{style}><td style=\"{MONO}\">{html.escape(word)}</td><td style=\"{MONO}\">{html.escape(addr)}</td>"
+                f"<td>{html.escape(d['comment'])}</td></tr>")
+
+    rows = []
+    new_words = words(block["new"])
+    for word in new_words:
+        d = decls.get(key_of(word))
+        if d is not None:
+            rows.append(row(word, d))
+        o = old_decls.get(key_of(word)) if word in words(block["old"]) else None
+        if o is not None and (d is None or (o["addr"], o["comment"]) != (d["addr"], d["comment"])):
+            rows.append(row(word, o, OLD_BG))
+    for word in words(block["old"]):
+        if word in new_words:
             continue
-        code = line.split("'", 1)[0]
-        for m in re.finditer(r"[A-Za-z0-9_$]+(?::\d+)?", code):
-            word = m.group(0).upper()
-            if not any(c.isalpha() for c in word) or word in seen:
-                continue
-            seq = re.fullmatch(r"(\d+)T\d+", word)
-            key = f"{seq.group(1)}T" if seq else word
-            d = decls.get(key)
-            if d is None:
-                continue
-            seen.add(word)
-            addr = d["addr"] if d["type"] in ("BI", "BO") else ""
-            rows.append(f"<tr><td style=\"{MONO}\">{html.escape(word)}</td><td style=\"{MONO}\">{html.escape(addr)}</td>"
-                        f"<td>{html.escape(d['comment'])}</td></tr>")
+        o = old_decls.get(key_of(word))
+        if o is not None:
+            rows.append(row(word, o, OLD_BG))
     if not rows:
         return ""
     head = "".join(f"<th align='left' bgcolor='#EEEEEE'>{html.escape(tr(k))}</th>"
@@ -53,7 +77,7 @@ def _decl_table(block, decls):
             "<col width='12%'><col width='12%'><col width='76%'><tr>" + head + "</tr>" + "".join(rows) + "</table>")
 
 
-def _table(blocks, with_seq, decls=None):
+def _table(blocks, with_seq, decls=None, old_decls=None):
     if not blocks:
         return f"<p><i>{html.escape(tr('sheet.no_change'))}</i></p>"
     head = [tr("sheet.col_no")] + ([tr("sheet.col_seq")] if with_seq else []) + [
@@ -69,7 +93,7 @@ def _table(blocks, with_seq, decls=None):
         cells.append(f"<td align='center'>&#9744; {html.escape(tr('sheet.ok'))}<br>&#9744; {html.escape(tr('sheet.nok'))}</td>")
         rows.append("<tr>" + "".join(cells) + "</tr>")
         if decls:                                  # déclarations des variables du bloc, sous la ligne concernée
-            sub = _decl_table(b, decls)
+            sub = _decl_table(b, decls, old_decls)
             if sub:
                 rows.append("<tr><td>&nbsp;</td>" + ("<td>&nbsp;</td>" if with_seq else "")
                             + f"<td colspan='2'>{sub}</td><td colspan='2'>&nbsp;</td></tr>")
@@ -86,10 +110,10 @@ def build_sheet(old_texts, new_texts, info, ref_name):
     from mtc_tools import variable_table
     plc, rev, today = info
     program_blocks = equation_blocks(old_texts[2], new_texts[2]) if len(old_texts) > 2 else []
-    decls = {}
-    for texts in (new_texts, old_texts):           # déclaration actuelle d'abord, l'ancienne pour un nom supprimé
+    decls, old_decls = {}, {}                      # chaque programme a ses propres déclarations (1.17.1)
+    for texts, table in ((new_texts, decls), (old_texts, old_decls)):
         for r in variable_table(texts):
-            decls.setdefault(r["name"].upper(), r)
+            table.setdefault(r["name"].upper(), r)
     esc = html.escape
     head = (
         "<table border='1' cellspacing='0' cellpadding='5' width='100%'><tr>"
@@ -103,7 +127,7 @@ def build_sheet(old_texts, new_texts, info, ref_name):
         f"<h2 style='margin:6px 0'>{esc(tr('sheet.title'))}</h2>{head}"
         f"<h3 style='margin:10px 0 4px 0'>{esc(tr('sheet.program'))} ({len(program_blocks)})</h3>"
         f"<p style='margin:0 0 4px 0; color:#606060'><small>{esc(tr('sheet.eq_note'))}</small></p>"
-        + _table(program_blocks, True, decls) +
+        + _table(program_blocks, True, decls, old_decls) +
         f"<p style='margin-top:12px'><b>{esc(tr('sheet.remarks'))}</b></p>"
         "<table border='1' cellspacing='0' width='100%'><tr><td>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;</td></tr></table>")
     return f"<html><body style=\"font-family:'Segoe UI',Arial,sans-serif; font-size:9pt;\">{body}</body></html>", \

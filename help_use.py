@@ -551,6 +551,8 @@ fichiers ») ; il est alors vérifié comme une liste de déclarations, sans sé
 <code>ASSIGNMEASJOB('MJobA',0;L45)</code>. Le nombre et le type des arguments sont contrôlés ; la virgule est acceptée à
 la place du point-virgule, comme le fait le compilateur du GME.</li>
 <li><b>Calculs</b> : les fonctions <code>ABS</code> et <code>SIN</code> sont reconnues.</li>
+<li><b>Entrées / sorties</b> : leurs adresses sont de la forme <code>0/GIO/01</code>. La table des mnémoniques les
+affiche dans la colonne Adresse, avec le nom à côté, comme les <code>BI</code> / <code>BO</code>.</li>
 <li><b>Révision</b> : sur un GME, la révision n'est pas toujours dans R255. MTC Notepad prend le premier registre
 <code>Rnnn</code> déclaré dont le commentaire contient « date » et « compilation », « programme » ou « version »
 (<code>R199&nbsp;&nbsp;'date dernière compilation</code>, <code>R240&nbsp;&nbsp;'Date du programme</code>) ; R255 si
@@ -851,6 +853,9 @@ comparer » à droite.</p>
 <li>Des lignes grises de remplissage alignent les deux volets. Elles ne sont jamais écrites dans le fichier. Le défilement
 est synchronisé.</li>
 <li>Un clic sur une ligne surligne en jaune la ligne correspondante dans l'autre volet.</li>
+<li>Chaque programme utilise <b>ses propres déclarations</b> : dans le volet de droite, l'infobulle d'une variable, le
+<b>Ctrl+clic</b> et le clic droit (« Aller à la déclaration », « Copier la déclaration ») donnent la déclaration du
+programme comparé, et le Ctrl+clic y saute dans le volet de droite.</li>
 <li>À droite des onglets : compteur « n / N » ; bouton <b>≠</b> (seulement les lignes modifiées, avec 2 lignes de
 contexte) ; <b>▲ ▼</b> (modification précédente / suivante).</li>
 </ul>
@@ -1514,6 +1519,8 @@ it is then checked as a list of declarations, without separators or R255.</li>
 <code>ASSIGNMEASJOB('MJobA',0;L45)</code>. The number and type of the arguments are checked; a comma is accepted in place
 of the semicolon, as the GME compiler does.</li>
 <li><b>Calculations</b>: the functions <code>ABS</code> and <code>SIN</code> are recognised.</li>
+<li><b>Inputs / outputs</b>: their addresses look like <code>0/GIO/01</code>. The mnemonics table shows them in the
+Address column, with the name next to it, like <code>BI</code> / <code>BO</code>.</li>
 <li><b>Revision</b>: on a GME the revision is not always in R255. MTC Notepad takes the first declared
 <code>Rnnn</code> register whose comment contains "date" and "compilation", "programme" or "version"
 (<code>R199&nbsp;&nbsp;'date dernière compilation</code>, <code>R240&nbsp;&nbsp;'Date du programme</code>); R255 if
@@ -1802,6 +1809,9 @@ the right.</p>
 <li>Changed or deleted lines: pale red. A green line shows where lines were added.</li>
 <li>Grey filler lines align the two panes. They are never written to the file. Scrolling is synchronised.</li>
 <li>A click on a line highlights the matching line of the other pane in yellow.</li>
+<li>Each program uses <b>its own declarations</b>: in the right pane, a variable's tooltip, <b>Ctrl+click</b> and the
+right-click menu ("Go to declaration", "Copy declaration") give the declaration of the compared program, and Ctrl+click
+jumps to it in the right pane.</li>
 <li>Right of the tabs: “n / N” counter; <b>≠</b> button (only changed lines, with 2 lines of context); <b>▲ ▼</b>
 (previous / next change).</li>
 </ul>
