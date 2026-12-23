@@ -6,9 +6,8 @@ import csv
 import io
 import re
 
-from fnmatch import fnmatchcase
 
-from mtc_checker import (BUILTIN_NAMES, LINE_SPLIT, RE_VAR, RE_USER_DECL, RE_SYSTEM_FLAG, _problem,
+from mtc_checker import (exclusion_matcher, BUILTIN_NAMES, LINE_SPLIT, RE_VAR, RE_USER_DECL, RE_SYSTEM_FLAG, _problem,
                          parse_declaration, parse_statements)
 
 PROGRAM_TAB = 2
@@ -190,13 +189,15 @@ def flow_problems(texts, exclusions=()):
     (la temporisation chargée mais jamais testée est un avertissement permanent : voir logic_problems)."""
     patterns = {str(w).strip().upper() for w in exclusions if str(w).strip()} | set(BUILTIN_NAMES)
 
+    match = exclusion_matcher(patterns)
+
     def excluded(name):
-        return any(fnmatchcase(name.upper(), pat) for pat in patterns)
+        return match(name.upper())
 
     rows = [r for r in variable_table(texts) if r["tab"] is not None]
     if len(texts) <= PROGRAM_TAB:
         return []
-    usage = Usage(texts)
+    usage = usage_for(texts)
     counts = usage.counts()
     sets, resets = set(), set()
     for st in parse_statements(usage.lines[PROGRAM_TAB]):
@@ -274,9 +275,11 @@ def logic_problems(texts, exclusions=(), gem_names=()):
     patterns = {str(w).strip().upper() for w in exclusions if str(w).strip()} | set(BUILTIN_NAMES)
     gem = {str(n).upper() for n in gem_names}
 
+    match = exclusion_matcher(patterns)
+
     def excluded(name):
-        return name.upper() in gem or any(fnmatchcase(name.upper(), pat) for pat in patterns)
-    usage = Usage(texts)
+        return name.upper() in gem or match(name.upper())
+    usage = usage_for(texts)
     counts = usage.counts()
     lines = usage.lines[PROGRAM_TAB]
     out = []
@@ -321,9 +324,8 @@ def logic_problems(texts, exclusions=(), gem_names=()):
             out.append(_problem("warning", PROGRAM_TAB, line, max(col, 0), len(name), "chk.timer_never_loaded",
                                 name=name, timer=f"DT{m.group(1)}"))
     try:
-        from mtc_grafcet import extract_grafcets
         decl = texts[1] if len(texts) > 1 else ""
-        for seq, g in extract_grafcets(texts[PROGRAM_TAB], [decl]).items():
+        for seq, g in grafcets_for(texts[PROGRAM_TAB], [decl]).items():
             if g.forcings:
                 continue                               # un forçage peut relancer la séquence
             for n in sorted(g.dead_ends()):
@@ -341,6 +343,35 @@ def logic_problems(texts, exclusions=(), gem_names=()):
 # ----------------------------------------------------------------------
 # Références croisées
 # ----------------------------------------------------------------------
+RE_CALL_START = re.compile(r'(CALL|USER:)', re.I)
+
+
+# Calculs réutilisés par plusieurs contrôles d'une même vérification (1.17.5) : dernier résultat gardé, refait
+# dès que le texte change.
+_LAST = {}
+
+
+def _last(kind, key, make):
+    hit = _LAST.get(kind)
+    if hit is not None and hit[0] == key:
+        return hit[1]
+    value = make()
+    _LAST[kind] = (key, value)
+    return value
+
+
+def usage_for(texts):
+    """Usage(texts), partagé entre les contrôles d'une même vérification (texte inchangé)."""
+    return _last("usage", tuple(texts), lambda: Usage(texts))
+
+
+def grafcets_for(programme, declarations=()):
+    """extract_grafcets, partagé entre les contrôles et le plan d'une même vérification (texte inchangé).
+    Le résultat est lu, jamais modifié, par ses utilisateurs (la fenêtre des grafcets garde le sien)."""
+    from mtc_grafcet import extract_grafcets
+    return _last("grafcets", (programme, tuple(declarations)), lambda: extract_grafcets(programme, declarations))
+
+
 class Usage:
     """Type d'usage (déclaration, condition, action...) de chaque position du programme."""
 
@@ -369,13 +400,19 @@ class Usage:
                 if what == "cond":
                     return "read"
                 lead = RE_ACTION_TARGET.match(text, start).end()
-                if col == lead and not re.match(r'(CALL|USER:)', text[start:end], re.I):
+                if col == lead and not RE_CALL_START.match(text[start:end]):
                     return "write"
                 return "expr"
         return "comment"
 
     def counts(self):
-        """{NOM: [nb lectures, nb écritures]} sur le programme (une expression compte en lecture)."""
+        """{NOM: [nb lectures, nb écritures]} sur le programme (une expression compte en lecture).
+        Calculé une fois par Usage ; chaque appel reçoit sa copie."""
+        if getattr(self, "_counts", None) is None:
+            self._counts = self._count()
+        return {k: list(v) for k, v in self._counts.items()}
+
+    def _count(self):
         out = {}
         for (tab, n), spans in self.spans.items():
             text = self.lines[tab][n]

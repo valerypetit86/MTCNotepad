@@ -442,7 +442,7 @@ class CheckMixin:
         if not gme_args:                       # GME : pas de menu de l'exec MTC86
             try:                               # groupes /' du menu de l'exec (titres, fermeture, place)
                 import exec_menu
-                groups, outside, marks = exec_menu.analyse(texts)
+                groups, outside, marks = exec_menu.analyse_cached(texts)
                 self.problems += exec_menu.problem_list(groups, outside, marks)
                 rank = {"error": 0, "warning": 1, "info": 2}
                 self.problems.sort(key=lambda p: (rank[p["sev"]], p["tab"], p["line"], p["col"]))

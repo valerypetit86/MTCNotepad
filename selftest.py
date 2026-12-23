@@ -1596,9 +1596,41 @@ def t_search_steps():
     if regex.search("SA1:0") or not regex.search("SA1 & X"):
         raise AssertionError("recherche SA1 : SA1:0 exclu")
 
+
+def t_perf_caches():
+    """1.17.5 : exclusions compilées (même résultat que fnmatchcase) ; calculs partagés refaits dès que le texte
+    change ; chaque appel à Usage.counts reçoit sa copie."""
+    import random
+    from fnmatch import fnmatchcase
+    from mtc_checker import exclusion_matcher, BUILTIN_NAMES
+    from mtc_parser import split_sections
+    import mtc_tools
+    pats = {"R2*", "L1?", "SA[1-3]", "EN0*1", "*X", "[!A]T", "A.B", "(X)", "Q+"} | set(BUILTIN_NAMES)
+    match = exclusion_matcher(pats)
+    rnd = random.Random(0)
+    names = ["R2", "R21", "L12", "SA4", "AX", "BT", "AT", "A.B", "AXB", "(X)", "Q+", "QQ", ""]
+    names += ["".join(rnd.choice("RLSAENOX0125T?*.[]_") for _ in range(rnd.randint(1, 6))) for _ in range(3000)]
+    bad = [n for n in names if match(n) != any(fnmatchcase(n, p) for p in pats)]
+    if bad:
+        raise AssertionError(f"exclusions compilées : {bad[:5]}")
+    t1 = list(split_sections(SAMPLE))
+    t2 = list(t1)
+    t2[2] = t1[2].replace("SQ1", "SQ9")
+    u1, u2 = mtc_tools.usage_for(t1), mtc_tools.usage_for(t2)
+    if u1 is u2 or "SQ9" not in u2.counts() or "SQ9" in mtc_tools.usage_for(t1).counts():
+        raise AssertionError("usage_for : texte modifié non pris en compte")
+    c = mtc_tools.usage_for(t1).counts()
+    c["SQ1"][0] += 100
+    if mtc_tools.usage_for(t1).counts()["SQ1"][0] == c["SQ1"][0]:
+        raise AssertionError("Usage.counts : copie non protégée")
+    g1 = mtc_tools.grafcets_for(t1[2], [t1[1]])
+    g2 = mtc_tools.grafcets_for(t2[2], [t2[1]])
+    if g1 is g2 or mtc_tools.grafcets_for(t1[2], [t1[1]]) is not mtc_tools.grafcets_for(t1[2], [t1[1]]):
+        raise AssertionError("grafcets_for : partage ou rafraîchissement")
+
 LOGIC_TESTS = [("imports", t_imports), ("traductions", t_translations), ("lecture/écriture", t_parser_roundtrip),
                ("contrôles", t_checker), ("outils", t_tools), ("grafcets", t_grafcet), ("ouverture par numéro", t_locate), ("association .mtc", t_assoc),
-               ("rechercher/remplacer", t_replace_core), ("rapport de modifications", t_change_report), ("fiche de tests", t_line_map_sheet), ("alignement", t_alignment), ("placement des conditions", t_place_conditions), ("forçage en transition", t_forcing_bar), ("grafcet complet", t_grafcet_coverage), ("lot du 04/11", t_batch_0411), ("1.14.0 : MTC90, séries, EPROM", t_batch_1140), ("1.14.2 : historique des compilations", t_compile_history), ("1.15.0 : compilation d'une archive", t_archive_compile), ("1.15.0 : étape 0 de fin", t_step0_end), ("MTC90 : 24 sorties SIO", t_mtc90_sio24), ("1.15.1 : dossier au nom non DOS", t_dos_dirname), ("1.15.2 : forçage en branche", t_forcing_branch), ("1.15.3 : double espace", t_double_space), ("1.16.0 : adresses libres par carte, export des séparations", t_free_card), ("1.16.0 : plans de câblage BI / BO", t_io_plans), ("1.17.0 : programmes de GME", t_gme), ("1.17.1 : déclarations propres à chaque version", t_own_declarations), ("1.17.2 : recherche des étapes d'une séquence", t_search_steps),
+               ("rechercher/remplacer", t_replace_core), ("rapport de modifications", t_change_report), ("fiche de tests", t_line_map_sheet), ("alignement", t_alignment), ("placement des conditions", t_place_conditions), ("forçage en transition", t_forcing_bar), ("grafcet complet", t_grafcet_coverage), ("lot du 04/11", t_batch_0411), ("1.14.0 : MTC90, séries, EPROM", t_batch_1140), ("1.14.2 : historique des compilations", t_compile_history), ("1.15.0 : compilation d'une archive", t_archive_compile), ("1.15.0 : étape 0 de fin", t_step0_end), ("MTC90 : 24 sorties SIO", t_mtc90_sio24), ("1.15.1 : dossier au nom non DOS", t_dos_dirname), ("1.15.2 : forçage en branche", t_forcing_branch), ("1.15.3 : double espace", t_double_space), ("1.16.0 : adresses libres par carte, export des séparations", t_free_card), ("1.16.0 : plans de câblage BI / BO", t_io_plans), ("1.17.0 : programmes de GME", t_gme), ("1.17.1 : déclarations propres à chaque version", t_own_declarations), ("1.17.2 : recherche des étapes d'une séquence", t_search_steps), ("1.17.5 : calculs partagés et exclusions", t_perf_caches),
                ("aide", t_help), ("envoi vers V30_root", t_v30_send), ("dossier utilisateur", t_user_dir_recovery), ("compilation sans DOSBox", t_compile), ("éditeur PL/M (.P86)", t_p86),
                ("fichiers du projet", t_project_files), ("menu de l'exec", t_exec_menu), ("menus de l'exec (MTC358)", t_exec_menus_358), ("équations (recherche)", t_equations), ("opérateurs et flags", t_spaced_and_flags), ("bloc-notes", t_notes), ("R255 automatique", t_next_revision), ("grafcet : divergences", t_grafcet_divergence), ("grafcet : conditions lisibles", t_grafcet_receptivity), ("grafcet : alignement, transitions, coudes", t_grafcet_layout_rules), ("contrôles de logique", t_logic_checks), ("lot du 02/11", t_batch_0211), ("injection MTC90", t_inject), ("compilation ratée : .HEX remis", t_compile_restore), ("EPROM (barre d'état)", t_eprom), ("lot du 03/11", t_batch_0311),
                ("fichiers du dossier tests", t_user_files)]
@@ -1845,6 +1877,32 @@ def _grafcet_print(win, tmp):
         del w
         if os.path.getsize(path) < 1000:
             raise AssertionError("impression grafcet : document vide")
+    dlg.hide()
+
+
+def _grafcet_lazy(win):
+    """1.17.5 : la fenêtre des grafcets ne dessine que la séquence affichée ; les autres à leur ouverture, et
+    toutes pour le PDF."""
+    import tempfile
+    win.show_grafcets()
+    dlg = win._grafcet_dlg
+    dlg.var_edit.setText("")
+    dlg.refresh()
+    n = len(dlg._scenes)
+    if n == 0:
+        dlg.hide()
+        return
+    built = [i for i, sc in enumerate(dlg._scenes) if sc]
+    if built != [dlg.tabs.currentIndex()]:
+        raise AssertionError(f"grafcets : séquences dessinées {built} (attendu : la seule affichée)")
+    if n > 1:
+        other = (dlg.tabs.currentIndex() + 1) % n
+        dlg.tabs.setCurrentIndex(other)
+        if not dlg._scenes[other] or dlg.tabs.widget(other).scene() is not dlg._scenes[other]:
+            raise AssertionError("grafcets : séquence non dessinée à son ouverture")
+    path = os.path.join(tempfile.mkdtemp(), "g.pdf")
+    if dlg.write_pdf(path) != n or not all(dlg._scenes):
+        raise AssertionError("grafcets : PDF incomplet")
     dlg.hide()
 
 
@@ -2148,6 +2206,7 @@ def gui_smoke():
         ("bouton Comparer : bulle d'invitation", lambda: _compare_hint(win)),
         ("grafcet : commentaire d'étape", lambda: _step_comment(win)),
         ("grafcet : bouton Imprimer", lambda: _grafcet_print(win, tmp)),
+        ("1.17.5 : grafcets dessinés à la demande", lambda: _grafcet_lazy(win)),
         ("relevé SA / R : Ctrl+C", lambda: _readings_copy(win)),
         ("Enregistrer actif après sortie du mode Édition", lambda: _save_after_edit(win)),
         ("historique des compilations (fenêtre)", lambda: _compile_history_window(win)),

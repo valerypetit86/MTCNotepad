@@ -140,9 +140,20 @@ class P86Mixin:
         return exec_menu.open_dialog(self, select)
 
     # --- usage des variables MTC par les écrans et routines du dossier ---
+    P86_RECHECK_S = 5.0          # 1.17.5 : dossier relu (liste + dates des .P86) au plus toutes les 5 s
+
     def gem_usage(self):
-        """{variable : [(rôle, écran ou routine, fichier)]} pour les .P86 du dossier du programme (mis en cache)."""
+        """{variable : [(rôle, écran ou routine, fichier)]} pour les .P86 du dossier du programme (mis en cache).
+        1.17.5 : appelé à chaque vérification (3 fois) et à chaque survol d'une variable ; la liste du dossier et
+        les dates des fichiers ne sont relues qu'au plus toutes les P86_RECHECK_S secondes (dossier réseau, dossier
+        de projet chargé d'anciens fichiers : un listage par survol ralentissait l'éditeur)."""
+        import time
         folder = self.program_folder()
+        now = time.monotonic()
+        checked = getattr(self, "_p86_checked", (None, 0.0))
+        if self._p86_cache[0] == folder and checked[0] == folder and now - checked[1] < self.P86_RECHECK_S:
+            return self._p86_cache[2]
+        self._p86_checked = (folder, now)
         files = p86_files_in(folder)
         try:
             key = tuple((p, os.path.getmtime(p)) for p in files)

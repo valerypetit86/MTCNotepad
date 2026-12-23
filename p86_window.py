@@ -445,6 +445,8 @@ class P86Window(QMainWindow):
             return False
         self.editor.setModified(False)
         self.statusBar().showMessage(tr("p86.saved", path=self.path), 6000)
+        if self.main is not None:
+            self.main._p86_checked = (None, 0.0)    # 1.17.5 : le dossier des .P86 sera relu à la prochaine vérification
         self.analyse()
         return True
 

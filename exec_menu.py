@@ -321,6 +321,18 @@ def program_marks(text):
     return out
 
 
+_LAST = [None, None]
+
+
+def analyse_cached(texts):
+    """analyse(texts), partagé entre la vérification et le plan pour un même texte (1.17.5). Résultat lu, jamais
+    modifié par ses utilisateurs."""
+    key = tuple(texts)
+    if _LAST[0] != key:
+        _LAST[:] = [key, analyse(texts)]
+    return _LAST[1]
+
+
 def analyse(texts):
     """(groupes, registres hors groupe, marques /' du programme) d'après les textes [historique, déclarations,
     programme] des onglets."""

@@ -23,7 +23,7 @@ Les règles reprennent le manuel PL/MTC (v1.0) :
     sorties logiques, E-flags et étapes niés ; une condition doit contenir au moins une variable active.
 """
 import re
-from fnmatch import fnmatchcase
+from fnmatch import translate
 
 from mtc_parser import extract_revision, revision_register
 
@@ -655,6 +655,15 @@ def _include_declarations(text, declared, routines, types):
                 break
 
 
+def exclusion_matcher(patterns):
+    """Fonction nom -> True si le nom (en majuscules) correspond à l'un des motifs (jokers * ? [] de fnmatch).
+    1.17.5 : motifs compilés une fois en une seule expression (même résultat que fnmatchcase motif par motif)."""
+    plain = {p for p in patterns if not any(c in p for c in "*?[")}
+    wild = [p for p in patterns if p not in plain]
+    rx = re.compile("|".join(f"(?:{translate(p)})" for p in wild)) if wild else None
+    return lambda name: (name in plain) or (rx is not None and rx.match(name) is not None)
+
+
 def check_mtc(texts, exclusions=(), rev_pattern=None, check_unused=True, gme=False, include_texts=(),
               decl_only=False):
     """gme : programme de GME (mtc_gme) ; include_texts : [(nom, texte ou None)] des fichiers $include ;
@@ -663,11 +672,12 @@ def check_mtc(texts, exclusions=(), rev_pattern=None, check_unused=True, gme=Fal
     re_addr = RE_ADDR_GME if gme else RE_ADDR
     lines = [LINE_SPLIT.split(t) for t in texts]
     patterns = {str(w).strip().upper() for w in exclusions if str(w).strip()} | BUILTIN_NAMES
+    match = exclusion_matcher(patterns)
 
     def is_excluded(name):
         """Nom exclu par l'utilisateur ; les jokers * et ? sont acceptés (ex. R2*)."""
         up = name.upper()
-        return any(fnmatchcase(up, pat) for pat in patterns)
+        return match(up)
     problems = []
 
     # --- Séparateurs « // » : début, entre déclarations et programme, fin ---
