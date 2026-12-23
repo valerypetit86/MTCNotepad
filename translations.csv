@@ -6,6 +6,7 @@ menu.view;Affichage;View;Visa
 menu.about;À propos;About;Om
 act.open;Ouvrir...;Open...;Öppna...
 act.save;Enregistrer;Save;Spara
+act.save_as;Enregistrer sous…;Save as…;Spara som…
 act.quit;Quitter;Quit;Avsluta
 act.search;Rechercher des occurrences...;Find occurrences...;Sök förekomster...
 act.copy;Copier;Copy;Kopiera
@@ -68,9 +69,16 @@ decl.wrong_tab;Le repère DECLARATIONS doit se placer avant le second « // ».\
 dlg.unsaved_title;Modifications non enregistrées;Unsaved changes;Osparade ändringar
 dlg.unsaved_text;Des modifications n'ont pas été enregistrées.\nVoulez-vous les enregistrer ?;Some changes have not been saved.\nDo you want to save them?;Vissa ändringar har inte sparats.\nVill du spara dem?
 file.open_title;Ouvrir un programme MTC;Open an MTC program;Öppna ett MTC-program
+file.save_as_title;Enregistrer le programme sous;Save the program as;Spara programmet som
 file.filter;"Fichiers MTC (*.mtc *.txt);;Tous les fichiers (*.*)";"MTC files (*.mtc *.txt);;All files (*.*)";"MTC-filer (*.mtc *.txt);;Alla filer (*.*)"
 reopen.none;Aucun fichier ouvert.;No file is open.;Ingen fil är öppen.
 load.ok;Fichier chargé avec succès :\n{path};File loaded successfully:\n{path};Filen har lästs in:\n{path}
+load.step_read;Chargement : lecture du fichier…;Loading: reading the file…;Läser in: läser filen…
+load.step_history;Chargement : historique…;Loading: history…;Läser in: historik…
+load.step_decl;Chargement : déclarations…;Loading: declarations…;Läser in: deklarationer…
+load.step_prog;Chargement : programme…;Loading: program…;Läser in: program…
+load.step_compare;Chargement : version de référence…;Loading: reference version…;Läser in: referensversion…
+load.step_finish;Chargement : révision, explorateur…;Loading: revision, explorer…;Läser in: revision, utforskare…
 load.enc_note;\n\nEncodage : {enc} (il sera conservé à l'enregistrement).;\n\nEncoding: {enc} (it will be preserved when saving).;\n\nTeckenkodning: {enc} (den behålls när filen sparas).
 load.status;Fichier chargé : {path} ({enc});File loaded: {path} ({enc});Fil inläst: {path} ({enc})
 save.no_file;Aucun fichier d'origine ouvert à enregistrer.;No file is open to save.;Ingen öppen fil att spara.
@@ -79,6 +87,9 @@ save.ask;Voulez-vous archiver l'ancienne version sur le disque ?;Do you want to 
 save.ask_info;Ancienne version copiée sous : {archive}\nLe fichier en cours conservera son nom d'origine : {file};Old version copied as: {archive}\nThe current file keeps its original name: {file};Gammal version kopieras som: {archive}\nDen aktuella filen behåller sitt ursprungliga namn: {file}
 save.done_archive;Ancienne version archivée sous :\n{archive}\n\nFichier actuel enregistré sous :\n{file};Old version archived as:\n{archive}\n\nCurrent file saved as:\n{file};Gammal version arkiverad som:\n{archive}\n\nAktuell fil sparad som:\n{file}
 save.done_plain;Fichier enregistré sans archivage sous :\n{file};File saved without archiving as:\n{file};Filen sparades utan arkivering som:\n{file}
+tip.save_as;Enregistre le programme sous un autre nom ou dans un autre dossier, puis l'ouvre (l'original n'est pas modifié). Jamais sur un lecteur réseau.;Saves the program under another name or in another folder, then opens it (the original is not changed). Never on a network drive.;Sparar programmet med ett annat namn eller i en annan mapp och öppnar det sedan (originalet ändras inte). Aldrig på en nätverksenhet.
+save_as.network;« {file} » est sur un lecteur réseau : MTC Notepad n'y enregistre jamais. Choisissez un dossier de votre poste.;"""{file}"" is on a network drive: MTC Notepad never saves there. Choose a folder on your computer.";"""{file}"" ligger på en nätverksenhet: MTC Notepad sparar aldrig där. Välj en mapp på din dator."
+save_as.done;Programme enregistré sous :\n{file}\n\nC'est maintenant le fichier ouvert ({src} n'a pas été modifié).;Program saved as:\n{file}\n\nIt is now the open file ({src} was not changed).;Programmet sparat som:\n{file}\n\nDet är nu den öppna filen ({src} ändrades inte).
 save.error_title;Erreur d'enregistrement;Save error;Fel vid sparning
 about.version;"Version {version} &nbsp;(build du {build})";"Version {version} &nbsp;(build of {build})";"Version {version} &nbsp;(bygge från {build})"
 about.desc;Lecture et édition de programmes MTC.;Reading and editing MTC programs.;Läsning och redigering av MTC-program.

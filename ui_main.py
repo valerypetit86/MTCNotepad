@@ -261,6 +261,14 @@ class MTCNotepad(EditorMixin, DiffMixin, CheckMixin, FileMixin, ToolsMixin, Watc
         self.action_save.triggered.connect(self.save_file)
         file_menu.addAction(self.action_save)
 
+        # 1.17.6 : Enregistrer sous (copie de travail d'un programme du réseau, nouveau nom…)
+        self.action_save_as = QAction(tr("act.save_as"), self)
+        self.action_save_as.setShortcut(QKeySequence.StandardKey.SaveAs)
+        self.action_save_as.setToolTip(tr("tip.save_as"))
+        self.action_save_as.setEnabled(False)
+        self.action_save_as.triggered.connect(self.save_file_as)
+        file_menu.addAction(self.action_save_as)
+
         self.action_close_file = QAction(tr("act.close_file"), self)
         self.action_close_file.setShortcut("Ctrl+W")
         self.action_close_file.setToolTip(tr("tip.close_file"))
@@ -627,6 +635,13 @@ class MTCNotepad(EditorMixin, DiffMixin, CheckMixin, FileMixin, ToolsMixin, Watc
         
         self.lbl_cursor = QLabel(tr("status.cursor", line=1, total=1))
         self.status_bar.addWidget(self.lbl_cursor)
+        # 1.17.7 : barre de chargement d'un programme (étape en cours), cachée en dehors d'un chargement
+        from PyQt6.QtWidgets import QProgressBar
+        self.load_bar = QProgressBar()
+        self.load_bar.setFixedWidth(260)
+        self.load_bar.setTextVisible(True)
+        self.load_bar.setVisible(False)
+        self.status_bar.addWidget(self.load_bar)
         self.status_bar.addPermanentWidget(QLabel("|"))
         
         self.lbl_font = QLabel(tr("status.font", family=self.font_family, size=self.font_size))

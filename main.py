@@ -12,9 +12,8 @@ os.environ.setdefault("QT_LOGGING_RULES", "qt.qpa.fonts.warning=false")
 from PyQt6.QtWidgets import QApplication
 from PyQt6.QtGui import QPalette, QColor, QIcon
 from PyQt6.QtCore import Qt, QTimer
-from ui_main import MTCNotepad, get_settings
-from translations import set_language
 from version import APP_NAME, __version__, resource_path, user_dir
+# 1.17.7 : ui_main (et tout le reste de l'application) est importé après l'affichage de l'écran d'attente
 
 
 def apply_light_theme(app):
@@ -75,6 +74,71 @@ QMainWindow::separator:hover {{ background: #C5D5EA; }}
         pass
 
 
+def close_exe_splash():
+    """Ferme l'image affichée par le lanceur de l'exécutable (PyInstaller, splash.png) dès le démarrage."""
+    try:
+        import pyi_splash
+        pyi_splash.close()
+    except Exception:
+        pass
+
+
+def show_splash(app):
+    """1.17.7 : écran d'attente (logo du filigrane + version) pendant le chargement des modules et la construction
+    de la fenêtre. Il prend le relais de l'image du lanceur de l'exécutable. Retourne le QSplashScreen, ou None."""
+    try:
+        from PyQt6.QtGui import QPixmap, QPainter
+        from PyQt6.QtWidgets import QSplashScreen
+        from logo_paint import paint_splash, SPLASH_W, SPLASH_H
+        ratio = app.primaryScreen().devicePixelRatio() if app.primaryScreen() else 1.0
+        pm = QPixmap(int(SPLASH_W * ratio), int(SPLASH_H * ratio))
+        pm.setDevicePixelRatio(ratio)
+        p = QPainter(pm)
+        paint_splash(p, f"{APP_NAME} {__version__}")
+        p.end()
+        splash = QSplashScreen(pm)
+        splash.show()
+        close_exe_splash()
+        app.processEvents()
+        return splash
+    except Exception:
+        close_exe_splash()
+        return None
+
+
+def fade_in(app, window, ms=300, steps=15, splash=None):
+    """1.17.7 : apparition progressive de la fenêtre (opacité 0 -> 1) avant tout travail long ; l'écran d'attente
+    éventuel s'estompe en même temps (1 -> 0), puis se ferme."""
+    import time
+    try:
+        for i in range(1, steps + 1):
+            window.setWindowOpacity(i / steps)
+            if splash is not None:
+                splash.setWindowOpacity(1.0 - i / steps)
+            app.processEvents()
+            time.sleep(ms / 1000.0 / steps)
+    finally:
+        window.setWindowOpacity(1.0)
+        if splash is not None:
+            splash.finish(window)
+
+
+def show_painted(app, window, timeout=2.0):
+    """Attend que Windows ait réellement affiché la fenêtre (exposée), puis la dessine entièrement, avant de lancer
+    un travail long (chargement du programme). Au plus `timeout` secondes."""
+    import time
+    from PyQt6.QtCore import QEventLoop
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        app.processEvents(QEventLoop.ProcessEventsFlag.AllEvents, 50)
+        handle = window.windowHandle()
+        if handle is not None and handle.isExposed():
+            break
+        time.sleep(0.01)
+    app.processEvents()
+    window.repaint()
+
+
 if __name__ == "__main__":
     # Identifiant Windows propre à l'application (icône correcte dans la barre des tâches)
     try:
@@ -118,7 +182,10 @@ if __name__ == "__main__":
     app.setApplicationName(APP_NAME)
     app.setApplicationVersion(__version__)
     apply_light_theme(app)
+    splash = show_splash(app)            # le plus tôt possible : avant le chargement des modules de l'application
     install_grips(app)
+    from ui_main import MTCNotepad, get_settings
+    from translations import set_language
 
     # Langue de l'interface (choisie dans Édition > Paramètres, lue dans mtc_notepad.ini)
     set_language(str(get_settings().value("language", "fr")))
@@ -134,9 +201,14 @@ if __name__ == "__main__":
     if secondary:
         window.secondary = True          # sauvegarde de récupération propre, pas de proposition de restauration
         window.move(window.x() + 40, window.y() + 40)     # décalée pour qu'on la distingue de la première
+    # 1.17.7 : la fenêtre apparaît en fondu, entièrement dessinée, avant de charger le programme (plus d'écran
+    # blanc) ; l'écran d'attente se ferme ensuite et le chargement montre sa progression dans la barre d'état
+    window.setWindowOpacity(0.0)
     window.show()
+    show_painted(app, window)
+    fade_in(app, window, splash=splash)
 
     # Fichier passé en argument (« Ouvrir avec » / association de fichiers / nouvelle fenêtre)
     if args and os.path.isfile(args[0]):
-        QTimer.singleShot(0, lambda: window.load_file(args[0]))
+        QTimer.singleShot(50, lambda: window.load_file(args[0]))
     sys.exit(app.exec())
