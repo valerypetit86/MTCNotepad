@@ -1,3 +1,9 @@
+## 1.17.4 - 2026-12-23
+
+### Surveillance de variables
+- **Minimap** : les lignes où se trouve une variable surveillée sont repérées dans la couleur de la variable (bande légère et trait au bord gauche ; les lignes modifiées gardent leur trait vert à droite). Une ligne qui contient plusieurs variables surveillées prend la couleur de la dernière surveillée. Dans les 3 onglets, le volet bas et le volet Original ; effacé avec la surveillance.
+- Test d'interface « 1.17.4 : surveillance dans la minimap ».
+
 ## 1.17.3 - 2026-12-22
 
 ### Recherche d'occurrences

@@ -68,14 +68,18 @@ class WatchMixin:
         return [(self.watch_slot.get(w, i), w) for i, w in enumerate(self.watch_words)]
 
     def refresh_watch(self):
-        """Recolore tous les éditeurs (3 onglets du code en cours et volet Original)."""
+        """Recolore tous les éditeurs (3 onglets du code en cours et volet Original) ; 1.17.4 : repère aussi, dans
+        la minimap, les lignes où se trouve chaque variable surveillée (couleur de la plus récente si plusieurs)."""
         self.watch_timer.stop()
-        for editor in list(self.editors_top) + list(self.original_editors):
+        bottoms = list(getattr(self, "editors_bottom", []))
+        for n, editor in enumerate(list(self.editors_top) + list(self.original_editors)):
+            lines_color = {}
             size = editor.SendScintilla(QsciScintilla.SCI_GETLENGTH)
             for ind in IND_WATCH:
                 editor.SendScintilla(QsciScintilla.SCI_SETINDICATORCURRENT, ind)
                 editor.SendScintilla(QsciScintilla.SCI_INDICATORCLEARRANGE, 0, size)
             if not self.watch_words:
+                self._set_watch_minimap(editor, bottoms, n, lines_color)
                 continue
             text = editor.text()
             starts = line_starts(text)
@@ -88,7 +92,15 @@ class WatchMixin:
                     p1 = editor.positionFromLineIndex(l1, i1)
                     p2 = editor.positionFromLineIndex(l2, i2)
                     editor.SendScintilla(QsciScintilla.SCI_INDICATORFILLRANGE, p1, p2 - p1)
+                    lines_color[l1] = WATCH_COLORS[slot]     # du plus ancien au plus récent : le dernier l'emporte
+            self._set_watch_minimap(editor, bottoms, n, lines_color)
         self.update_watch_label()
+
+    def _set_watch_minimap(self, editor, bottoms, n, lines_color):
+        """Repères de surveillance dans la minimap de l'éditeur (et de son volet bas, même onglet)."""
+        for ed in (editor, bottoms[n] if n < len(self.editors_top) and n < len(bottoms) else None):
+            if ed is not None and getattr(ed, "minimap", None) is not None:
+                ed.minimap.set_watch_marks(lines_color)
 
     def update_watch_label(self):
         if hasattr(self, "action_clear_watch"):

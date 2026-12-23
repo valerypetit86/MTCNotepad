@@ -1740,6 +1740,30 @@ def _filter_restore(win):
     ed.undo()
 
 
+def _watch_minimap(win):
+    """1.17.4 : une variable surveillée repère ses lignes dans la minimap, dans sa couleur."""
+    import re
+    from ui_common import WATCH_COLORS
+    from PyQt6.QtGui import QColor
+    win.clear_watch()
+    win.toggle_watch("SQ1")
+    ed = win.editors_top[2]
+    lines = {i for i in range(ed.lines()) if re.search(r"(?<![A-Za-z0-9_])SQ1(?![A-Za-z0-9_])", ed.text(i))}
+    marks = ed.minimap._watch_marks
+    color = QColor(WATCH_COLORS[win.watch_slot["SQ1"]])
+    if not lines or set(marks) != lines or any(c != color for c in marks.values()):
+        raise AssertionError(f"surveillance : lignes de SQ1 dans la minimap {sorted(marks)} au lieu de {sorted(lines)}")
+    if win.editors_bottom and set(win.editors_bottom[2].minimap._watch_marks) != lines:
+        raise AssertionError("surveillance : minimap du volet bas")
+    win.toggle_watch("YV1")                         # ligne commune : couleur de la plus récente
+    both = [i for i in lines if "YV1" in ed.text(i)]
+    if both and ed.minimap._watch_marks[both[0]] != QColor(WATCH_COLORS[win.watch_slot["YV1"]]):
+        raise AssertionError("surveillance : couleur de la variable la plus récente")
+    win.clear_watch()
+    if ed.minimap._watch_marks:
+        raise AssertionError("surveillance effacée : minimap non effacée")
+
+
 def _original_declarations(win):
     """1.17.1 : dans le volet Original, infobulle et « aller à la déclaration » utilisent les déclarations du
     programme comparé, pas celles du programme affiché."""
@@ -2119,6 +2143,7 @@ def gui_smoke():
         ("notification", lambda: __import__("toast").notify(win, "test")),
         ("filtre puis enregistrement", lambda: _filter_restore(win)),
         ("1.17.1 : déclarations du volet Original", lambda: _original_declarations(win)),
+        ("1.17.4 : surveillance dans la minimap", lambda: _watch_minimap(win)),
         ("glisser-déposer : bulle Ouvrir / Comparer", lambda: _drop_hint(win, tmp)),
         ("bouton Comparer : bulle d'invitation", lambda: _compare_hint(win)),
         ("grafcet : commentaire d'étape", lambda: _step_comment(win)),
