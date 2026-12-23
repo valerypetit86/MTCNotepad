@@ -1,4 +1,5 @@
 import os
+import sys
 from PyQt6.QtCore import Qt, QPointF, QRectF
 from PyQt6.QtGui import QImage, QPainter, QColor, QPen, QPolygonF
 
@@ -80,7 +81,16 @@ def make_splash():
     from PyQt6.QtGui import QGuiApplication
     from logo_paint import paint_splash, SPLASH_W, SPLASH_H
     global _QT_APP                     # application Qt nécessaire aux polices ; gardée jusqu'à la fin du script
-    _QT_APP = QGuiApplication.instance() or QGuiApplication(["make_assets", "-platform", "offscreen"])
+    # Plateforme normale sous Windows : la plateforme « offscreen » n'y trouve aucune police (lettres remplacées
+    # par des carrés dans splash.png). « offscreen » seulement sur un système sans affichage (Linux sans écran).
+    args = ["make_assets"]
+    if sys.platform != "win32" and not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
+        args += ["-platform", "offscreen"]
+    _QT_APP = QGuiApplication.instance() or QGuiApplication(args)
+    from PyQt6.QtGui import QFontDatabase
+    if not QFontDatabase.families():
+        print("*** splash.png : aucune police disponible, image du lanceur non créée")
+        return False
     img = QImage(SPLASH_W, SPLASH_H, QImage.Format.Format_RGB32)
     p = QPainter(img)
     paint_splash(p, f"{version.APP_NAME} {version.__version__}")

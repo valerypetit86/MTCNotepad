@@ -106,7 +106,7 @@ def show_splash(app):
         return None
 
 
-def fade_in(app, window, ms=300, steps=15, splash=None):
+def fade_in(app, window, ms=150, steps=10, splash=None):
     """1.17.7 : apparition progressive de la fenêtre (opacité 0 -> 1) avant tout travail long ; l'écran d'attente
     éventuel s'estompe en même temps (1 -> 0), puis se ferme."""
     import time
