@@ -422,6 +422,16 @@ class NavPane(QWidget):
         width = widest + 2 * 6 + 6 + 8 + self.style().pixelMetric(QStyle.PixelMetric.PM_ScrollBarExtent)
         self._scroll.setFixedWidth(width)
 
+    def setTabText(self, i, title):
+        """Change le titre d'un onglet (bouton, infobulle, couleur du cadre si « ● »)."""
+        if 0 <= i < len(self._buttons):
+            self._titles[i] = title
+            btn = self._buttons[i]
+            btn.setText(self._elided(title))
+            btn.setToolTip(title)
+            btn.setStyleSheet(self._style("●" in title))
+            self._fit_width()
+
     def count(self):
         return self._stack.count()
 
@@ -1289,41 +1299,28 @@ class GrafcetDialog(QDialog):
             label.setAlignment(Qt.AlignmentFlag.AlignCenter)
             self.tabs.addTab(label, "—")
             return
+        # 1.17.5 : seul l'onglet affiché est dessiné ; les autres le sont à leur première ouverture (un programme
+        # de 60 séquences : 1,2 s de redessin à chaque vérification automatique, fenêtre ouverte). Avec une
+        # variable mise en évidence, tout est dessiné, pour compter ses occurrences dans chaque séquence.
         highlight = highlight_regex(self.var_edit.text())
-        total_hits = total_seq = 0
+        self._highlight = highlight
+        self._pending = {}
         for seq, g in self._graphs.items():
             title = f"{seq}T" + (f" – {g.name}" if g.name else "")
-            try:
-                scene = build_scene(g, self._jump, self.chk_renvois.isChecked(), self.chk_actions.isChecked(),
-                                    highlight, self.request_pick, self.show_item_menu,
-                                    self.chk_conditions.isChecked(), self.chk_oneline.isChecked(),
-                                    self._describe_variable, self._flag("grafcet_colors", False),
-                                    self._declaration_text, goto_seq=lambda k: QTimer.singleShot(
-                                        0, lambda: self.select_sequence(k)))
-            except Exception:                  # une séquence en erreur ne doit pas faire planter l'application
-                import traceback
-                box = QLabel(traceback.format_exc())
-                box.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-                box.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
-                box.setStyleSheet("color: #B00020; font-family: Consolas, monospace;")
-                self.tabs.addTab(box, (title + " !")[:40])
-                continue
-            self._scenes.append(scene)
-            self._scene_seqs.append(seq)
-            view = GrafcetView(scene)
+            view = GrafcetView(None)
             view.background_menu = self.show_background_menu
-            if highlight and scene.hits:
-                total_hits += scene.hits
-                total_seq += 1
-                title += f"   ● {scene.hits}"
             idx = self.tabs.addTab(view, title)
-            if f"{seq}T" in saved:
-                tf, hv, vv = saved[f"{seq}T"]
-                view.setTransform(tf)
-                view.horizontalScrollBar().setValue(hv)
-                view.verticalScrollBar().setValue(vv)
-                self._fitted.add(idx)
+            self._scenes.append(None)
+            self._scene_seqs.append(seq)
+            self._pending[idx] = (g, title, saved.get(f"{seq}T"))
         if highlight:
+            total_hits = total_seq = 0
+            self.materialize_all()
+            for i, scene in enumerate(self._scenes):
+                if scene and scene.hits:
+                    total_hits += scene.hits
+                    total_seq += 1
+                    self.tabs.setTabText(i, self.tabs.tabText(i) + f"   ● {scene.hits}")
             self.var_info.setText(tr("graf.var_hits", n=total_hits, seq=total_seq) if total_hits
                                   else tr("graf.var_none"))
         else:
@@ -1333,11 +1330,55 @@ class GrafcetDialog(QDialog):
             self.tabs.setCurrentIndex(current)
         self._fit_once(self.tabs.currentIndex())
 
+    def materialize(self, index):
+        """Dessine la séquence de l'onglet `index` si ce n'est pas encore fait. Retourne sa scène, ou None si elle
+        est en erreur (le texte de l'erreur s'affiche alors dans l'onglet)."""
+        pending = getattr(self, "_pending", {})
+        if index not in pending:
+            scene = self._scenes[index] if 0 <= index < len(self._scenes) else None
+            return scene or None
+        g, title, saved = pending.pop(index)
+        view = self.tabs.widget(index)
+        try:
+            scene = build_scene(g, self._jump, self.chk_renvois.isChecked(), self.chk_actions.isChecked(),
+                                self._highlight, self.request_pick, self.show_item_menu,
+                                self.chk_conditions.isChecked(), self.chk_oneline.isChecked(),
+                                self._describe_variable, self._flag("grafcet_colors", False),
+                                self._declaration_text, goto_seq=lambda k: QTimer.singleShot(
+                                    0, lambda: self.select_sequence(k)))
+            self._scenes[index] = scene
+        except Exception:                      # une séquence en erreur ne doit pas faire planter l'application
+            import traceback
+            scene = QGraphicsScene()
+            err = scene.addText(traceback.format_exc(), QFont("Consolas", 9))
+            err.setDefaultTextColor(QColor("#B00020"))
+            err.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+            self._scenes[index] = False        # pas de page à l'impression
+            self.tabs.setTabText(index, (title + " !")[:40])
+        view.setScene(scene)
+        view.overview._pm = None
+        if saved is not None:
+            tf, hv, vv = saved
+            view.setTransform(tf)
+            view.horizontalScrollBar().setValue(hv)
+            view.verticalScrollBar().setValue(vv)
+            self._fitted.add(index)
+        QTimer.singleShot(0, view.overview.refresh)
+        return self._scenes[index] or None
+
+    def materialize_all(self):
+        """Dessine toutes les séquences pas encore dessinées (impression, PDF, mise en évidence)."""
+        for index in sorted(getattr(self, "_pending", {})):
+            self.materialize(index)
+
     def _fit_once(self, index):
         """Ajuste chaque onglet à la largeur de la fenêtre la première fois qu'il est affiché (après la mise en
         place des volets : sinon la largeur utilisée est fausse et le bord gauche se retrouve masqué)."""
+        if 0 <= index < len(getattr(self, "_scenes", [])):
+            self.materialize(index)                # première ouverture de l'onglet : la séquence est dessinée
         view = self.tabs.widget(index)
-        if isinstance(view, GrafcetView) and index not in getattr(self, "_fitted", set()):
+        if isinstance(view, GrafcetView) and view.scene() is not None and self._scenes[index] \
+                and index not in getattr(self, "_fitted", set()):
             self._fitted.add(index)
             view.fit_width()
             QTimer.singleShot(0, lambda v=view: v.fit_width() if not v.isHidden() else None)
@@ -1349,16 +1390,17 @@ class GrafcetDialog(QDialog):
 
     def _current_scene_index(self):
         """Index dans _scenes de la séquence affichée, None si l'onglet courant n'est pas un grafcet."""
-        view = self.tabs.currentWidget()
-        if isinstance(view, GrafcetView) and view.scene() in self._scenes:
-            return self._scenes.index(view.scene())
-        return None
+        index = self.tabs.currentIndex()
+        if not (0 <= index < len(self._scenes)):
+            return None
+        return index if self.materialize(index) is not None else None
 
     def print_grafcets(self):
         """Imprime la séquence affichée ou tous les grafcets (choix dans le dialogue d'impression), mise en page
         du PDF : une séquence par page A4, avec cartouche."""
         if not self._scenes:
             return
+        self.materialize_all()
         from PyQt6.QtPrintSupport import QPrinter, QPrintDialog
         plc, _rev, _today = self._title_block_info()
         printer = QPrinter(QPrinter.PrinterMode.HighResolution)
@@ -1376,7 +1418,7 @@ class GrafcetDialog(QDialog):
         if printer.printRange() == QPrinter.PrintRange.CurrentPage and cur is not None:
             pages = [cur]
         else:
-            pages = list(range(len(self._scenes)))
+            pages = [i for i, sc in enumerate(self._scenes) if sc]
         if not self._paint_pages(printer, pages):
             QMessageBox.warning(self, tr("common.warning"), tr("graf.print_error"))
 
@@ -1426,11 +1468,15 @@ class GrafcetDialog(QDialog):
         """Écrit tous les grafcets dans un PDF (sans dialogue). Retourne le nombre de pages."""
         if not self._scenes:
             return 0
+        self.materialize_all()
+        pages = [i for i, sc in enumerate(self._scenes) if sc]
+        if not pages:
+            return 0
         writer = QPdfWriter(path)
         writer.setResolution(150)
         writer.setPageSize(QPageSize(QPageSize.PageSizeId.A4))
-        self._paint_pages(writer, range(len(self._scenes)))
-        return len(self._scenes)
+        self._paint_pages(writer, pages)
+        return len(pages)
 
     def _paint_pages(self, writer, pages):
         """Dessine les grafcets d'index « pages » (une séquence par page A4, cartouche) sur un PDF ou une
@@ -1441,7 +1487,9 @@ class GrafcetDialog(QDialog):
         seqs = getattr(self, "_scene_seqs", [])
         try:
             for i in pages:
-                scene = self._scenes[i]
+                scene = self.materialize(i)        # séquence pas encore affichée : dessinée ici
+                if scene is None:
+                    continue                       # séquence en erreur : pas de page
                 rect = self._bounds(scene)
                 # orientation et place du cartouche (bandeau en bas ou colonne à droite) : le grafcet le plus grand
                 landscape, place, _k = best_page_layout(rect.width(), rect.height(), 210.0, 297.0)

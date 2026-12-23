@@ -857,11 +857,12 @@ class ToolsMixin:
             return
         try:
             texts = self.program_texts()
-            grafcets = extract_grafcets(texts[2], [texts[1]] if texts[1].strip() else [texts[0]])
+            from mtc_tools import grafcets_for          # 1.17.5 : partagé avec la vérification
+            grafcets = grafcets_for(texts[2], [texts[1]] if texts[1].strip() else [texts[0]])
             data = build_outline(texts, grafcets)
             try:                                           # toutes les lignes /' (groupes du menu de l'exec)
                 import exec_menu
-                groups, _o, marks = exec_menu.analyse(texts)
+                groups, _o, marks = exec_menu.analyse_cached(texts)
                 rows = [("/' " + (g["title"].strip() or "…"),
                          tr("outline.exec_detail", r=len(g["regs"]), n=sum(g["kinds"].values())), g["tab"], g["line"])
                         for g in groups]

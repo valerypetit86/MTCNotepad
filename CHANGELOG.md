@@ -1,3 +1,12 @@
+## 1.17.5 - 2026-12-23
+
+### Performances (ralentissements pendant la saisie)
+Mesures sur un programme de 10 300 lignes (60 séquences de 30 étapes, 3 000 déclarations). La vérification automatique part 1 s après la dernière frappe et bloque l'éditeur pendant son calcul.
+- **Fenêtre des grafcets ouverte** : elle redessinait les 60 séquences à chaque vérification (1,2 s). Seule la séquence affichée est dessinée, les autres à leur ouverture ; l'impression, le PDF et la mise en évidence d'une variable les dessinent toutes comme avant. Vérification avec la fenêtre ouverte : 1,65 s → 0,31 s.
+- **Vérification** : l'analyse des usages, l'extraction des grafcets et le menu de l'exec étaient calculés deux fois (contrôles de logique et de flux, plan du programme) ; ils le sont une fois par vérification. Les exclusions (jokers `R2*`) sont compilées une fois au lieu d'être essayées motif par motif sur chaque nom. Vérification : 0,37 s → 0,18 s ; plan : 0,08 s → 0,005 s.
+- **Écrans PL/M (.P86) du dossier du programme** : le dossier était relisté, avec la date de chaque .P86, 3 fois par vérification et à chaque survol d'une variable (infobulle). Il l'est au plus toutes les 5 s, et aussitôt après l'enregistrement d'un .P86 dans MTC Notepad. Dossier local de 3 000 fichiers : survol 2,2 ms → 0,13 ms, vérification 0,47 s → 0,21 s ; l'écart est bien plus grand sur un lecteur réseau.
+- Résultats des contrôles inchangés (mêmes messages) ; tests « 1.17.5 : calculs partagés et exclusions » et « 1.17.5 : grafcets dessinés à la demande » (interface).
+
 ## 1.17.4 - 2026-12-23
 
 ### Surveillance de variables
