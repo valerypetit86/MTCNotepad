@@ -635,6 +635,13 @@ class MTCNotepad(EditorMixin, DiffMixin, CheckMixin, FileMixin, ToolsMixin, Watc
         
         self.lbl_cursor = QLabel(tr("status.cursor", line=1, total=1))
         self.status_bar.addWidget(self.lbl_cursor)
+        # 1.17.7 : barre de chargement d'un programme (étape en cours), cachée en dehors d'un chargement
+        from PyQt6.QtWidgets import QProgressBar
+        self.load_bar = QProgressBar()
+        self.load_bar.setFixedWidth(260)
+        self.load_bar.setTextVisible(True)
+        self.load_bar.setVisible(False)
+        self.status_bar.addWidget(self.load_bar)
         self.status_bar.addPermanentWidget(QLabel("|"))
         
         self.lbl_font = QLabel(tr("status.font", family=self.font_family, size=self.font_size))

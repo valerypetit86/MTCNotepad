@@ -1948,6 +1948,29 @@ def _save_as(win, tmp):
     win.load_file(src, quiet=True)
 
 
+def _load_bar(win):
+    """1.17.7 : barre de chargement : visible à chaque étape (texte de l'étape), cachée à la fin ; aucune minuterie
+    exécutée pendant le chargement."""
+    from PyQt6.QtCore import QTimer
+    seen, fired = [], []
+    real = win.load_progress
+
+    def spy(step, key=None):
+        real(step, key)
+        if step is not None:
+            seen.append((step, not win.load_bar.isHidden(), win.load_bar.text()))
+    win.load_progress = spy
+    QTimer.singleShot(0, lambda: fired.append(1))
+    try:
+        win.load_file(win.current_file_path, quiet=True)
+    finally:
+        del win.load_progress
+    if [st for st, _v, _t in seen] != list(range(win.LOAD_STEPS)) or not all(v and t for _s, v, t in seen):
+        raise AssertionError(f"barre de chargement : étapes {seen}")
+    if not win.load_bar.isHidden() or fired:
+        raise AssertionError("barre de chargement : visible après, ou minuterie exécutée pendant le chargement")
+
+
 def _readings_copy(win):
     """1.16.0 : relevé SA / R, Ctrl+A puis Ctrl+C copie tout le tableau (avec titres) ; une sélection partielle,
     ses seules cellules."""
@@ -2250,6 +2273,7 @@ def gui_smoke():
         ("grafcet : bouton Imprimer", lambda: _grafcet_print(win, tmp)),
         ("1.17.5 : grafcets dessinés à la demande", lambda: _grafcet_lazy(win)),
         ("1.17.6 : enregistrer sous", lambda: _save_as(win, tmp)),
+        ("1.17.7 : barre de chargement", lambda: _load_bar(win)),
         ("relevé SA / R : Ctrl+C", lambda: _readings_copy(win)),
         ("Enregistrer actif après sortie du mode Édition", lambda: _save_after_edit(win)),
         ("historique des compilations (fenêtre)", lambda: _compile_history_window(win)),

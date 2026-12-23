@@ -79,6 +79,8 @@ les icônes</b> (<a href="#settings">Paramètres &gt; Affichage</a>) ajoute un l
     ("open", "Ouvrir un fichier", r"""
 <h3>1) Ouvrir par numéro de projet</h3>
 <p><b>Fichier &gt; Ouvrir…</b> (Ctrl+O) demande d'abord un <b>numéro de projet</b>.</p>
+<p>Pendant le chargement d'un programme, une <b>barre de chargement</b> en bas à gauche indique l'étape en cours
+(lecture, onglets, version de référence).</p>
 <p><b>Exemple :</b> saisie <code>415</code> → recherche du dossier <code>MTC415</code> dans les dossiers réseau définis dans
 <a href="#settings">Paramètres &gt; Fichiers</a> (par défaut <code>MTC80</code>, <code>MTC86</code> et <code>MTC90</code>),
 puis ouverture de <code>MTC415.mtc</code>.</p>
@@ -1091,6 +1093,8 @@ file, read back before it replaces the original.</p>
     ("open", "Opening a file", r"""
 <h3>1) Opening by project number</h3>
 <p><b>File &gt; Open…</b> (Ctrl+O) first asks for a <b>project number</b>.</p>
+<p>While a program loads, a <b>progress bar</b> at the bottom left shows the current step (reading, tabs, reference
+version).</p>
 <p><b>Example:</b> entering <code>415</code> → the <code>MTC415</code> folder is searched for in the network folders set in
 <a href="#settings">Settings &gt; Files</a> (by default <code>MTC80</code>, <code>MTC86</code> and <code>MTC90</code>),
 then <code>MTC415.mtc</code> is opened.</p>

@@ -1,3 +1,10 @@
+## 1.17.7 - 2026-12-23
+
+### Ouverture
+- **Plus d'écran blanc au lancement** : avec un programme passé au lancement (double-clic sur un .MTC, « Ouvrir avec »), la fenêtre est entièrement dessinée avant le chargement du programme ; auparavant le chargement commençait avant le premier affichage.
+- **Barre de chargement** dans la barre d'état, à chaque ouverture d'un programme : lecture du fichier, historique, déclarations, programme, version de référence, révision / explorateur. Seule la barre d'état est redessinée entre les étapes : aucune minuterie (vérification, récupération…) ne s'exécute au milieu du chargement. Elle disparaît à la fin, même en cas d'erreur.
+- Test d'interface « 1.17.7 : barre de chargement ».
+
 ## 1.17.6 - 2026-12-23
 
 ### Enregistrer sous

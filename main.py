@@ -135,8 +135,11 @@ if __name__ == "__main__":
         window.secondary = True          # sauvegarde de récupération propre, pas de proposition de restauration
         window.move(window.x() + 40, window.y() + 40)     # décalée pour qu'on la distingue de la première
     window.show()
+    # 1.17.7 : la fenêtre est entièrement dessinée avant de charger le programme (plus d'écran blanc) ; le
+    # chargement montre ensuite sa progression dans la barre d'état
+    app.processEvents()
 
     # Fichier passé en argument (« Ouvrir avec » / association de fichiers / nouvelle fenêtre)
     if args and os.path.isfile(args[0]):
-        QTimer.singleShot(0, lambda: window.load_file(args[0]))
+        QTimer.singleShot(50, lambda: window.load_file(args[0]))
     sys.exit(app.exec())

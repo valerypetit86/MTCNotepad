@@ -680,10 +680,37 @@ class FileMixin:
             return
         self.load_file(self.current_file_path, encoding)
 
+    LOAD_STEPS = 6
+
+    def load_progress(self, step, key=None):
+        """1.17.7 : barre de chargement (barre d'état) : étape `step` sur LOAD_STEPS, texte `key` ; None : cachée.
+        Seule la barre d'état est redessinée entre les étapes : aucun événement n'est traité pendant le chargement
+        (minuteries de vérification, de récupération… : pas d'exécution au milieu du chargement)."""
+        bar = getattr(self, "load_bar", None)
+        if bar is None:
+            return
+        if step is None:
+            bar.setVisible(False)
+            return
+        bar.setRange(0, self.LOAD_STEPS)
+        bar.setValue(step)
+        bar.setFormat(tr(key) if key else "%p %")
+        bar.setVisible(True)
+        from PyQt6.QtCore import QCoreApplication, QEvent
+        QCoreApplication.sendPostedEvents(None, QEvent.Type.LayoutRequest.value)   # place la barre, rien d'autre
+        self.status_bar.repaint()
+
     def load_file(self, file_path, forced_encoding=None, quiet=False):
+        try:
+            self._load_file(file_path, forced_encoding, quiet)
+        finally:
+            self.load_progress(None)
+
+    def _load_file(self, file_path, forced_encoding=None, quiet=False):
         try:
             # La lecture est faite AVANT de toucher à l'état courant :
             # en cas d'erreur, le fichier précédemment ouvert reste intact.
+            self.load_progress(0, "load.step_read")
             parsed_data = parse_mtc_file(file_path, forced_encoding)
         except Exception as e:
             QMessageBox.critical(self, tr("common.error"), str(e))
@@ -716,6 +743,7 @@ class FileMixin:
             contents = [parsed_data['history'], parsed_data['declarations'], parsed_data['programme']]
             if len(self.editors_top) >= 3:
                 for i, content in enumerate(contents):
+                    self.load_progress(1 + i, ("load.step_history", "load.step_decl", "load.step_prog")[i])
                     self.editors_top[i].setText(content)
                     self.editors_top[i].setEolMode(eol_mode)
                     self.editors_bottom[i].setEolMode(eol_mode)
@@ -726,7 +754,9 @@ class FileMixin:
 
             # Version de référence = contenu lu sur le disque (volet Original + zones vertes)
             self.compare_path = None           # un nouveau fichier : retour à la comparaison avec le disque
+            self.load_progress(4, "load.step_compare")
             self.set_disk_baseline(contents)
+            self.load_progress(5, "load.step_finish")
 
             self.invalidate_declaration_index()
             self.check_and_update_revision()
