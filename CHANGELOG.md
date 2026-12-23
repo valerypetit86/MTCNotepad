@@ -1,3 +1,11 @@
+## 1.17.6 - 2026-12-23
+
+### Enregistrer sous
+- **Fichier > Enregistrer sous…** (Ctrl+Shift+S) : écrit le programme sous un autre nom ou dans un autre dossier (même encodage, mêmes fins de ligne), puis l'ouvre à la place de l'original, qui n'est pas modifié ; le mode Édition est conservé. Permet de faire une copie de travail d'un fichier du réseau (le dossier proposé est alors le dossier par défaut).
+- Avertissements « révision inchangée » et « problèmes » comme pour Enregistrer (selon les paramètres) ; ni archive, ni incrément automatique de la révision.
+- Jamais sur un lecteur réseau (message). Choisir le fichier ouvert lui-même revient à Enregistrer.
+- Aide (Modifier et enregistrer, raccourcis) ; test d'interface « 1.17.6 : enregistrer sous ».
+
 ## 1.17.5 - 2026-12-23
 
 ### Performances (ralentissements pendant la saisie)

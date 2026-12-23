@@ -411,6 +411,10 @@ modifications ne sont pas enregistrées.</p>
 <li>la <a href="#check">vérification du code</a> signale encore des <b>problèmes</b> (option, désactivée par
 défaut).</li>
 </ul>
+<p><b>Enregistrer sous…</b> (Ctrl+Shift+S, menu Fichier) : écrit le programme sous un autre nom ou dans un autre
+dossier (même encodage), puis l'ouvre à la place de l'original, qui n'est pas modifié. C'est la façon de faire une
+copie de travail d'un fichier du réseau. Les messages « R255 inchangée » et « problèmes » s'affichent comme pour
+Enregistrer ; pas d'archive ni d'incrément de R255. MTC Notepad refuse d'enregistrer sur un lecteur réseau.</p>
 <h3>3) Archive de l'ancienne version</h3>
 <p>Selon <a href="#settings">Paramètres &gt; Fichiers</a> (demander, toujours ou jamais), l'ancienne version est copiée
 avant l'enregistrement. Le nom de l'archive reprend la valeur R255 de l'<b>ancienne</b> version.</p>
@@ -998,6 +1002,7 @@ l'adresse indiqués dans <a href="#settings">Paramètres &gt; Mises à jour</a>.
 <h3>1) Fichier et édition</h3>
 """ + _T + r"""
 <tr><td><b>Ctrl+O</b></td><td>Ouvrir</td><td><b>Ctrl+S</b></td><td>Enregistrer</td></tr>
+<tr><td><b>Ctrl+Shift+S</b></td><td>Enregistrer sous</td><td></td><td></td></tr>
 <tr><td><b>Ctrl+W</b></td><td>Fermer le fichier</td><td><b>Ctrl+P</b></td><td>Imprimer</td></tr>
 <tr><td><b>Ctrl+E</b></td><td>Mode Édition</td><td><b>Ctrl+Z / Ctrl+Y</b></td><td>Annuler / Rétablir</td></tr>
 <tr><td><b>Ctrl+F</b></td><td>Rechercher des occurrences</td><td><b>Ctrl+H</b></td><td>Rechercher / Remplacer</td></tr>
@@ -1395,6 +1400,10 @@ changes.</p>
 <li><b>R255 has not changed</b> although the file was edited (option);</li>
 <li>the <a href="#check">code check</a> still reports <b>problems</b> (option, off by default).</li>
 </ul>
+<p><b>Save as…</b> (Ctrl+Shift+S, File menu): writes the program under another name or in another folder (same
+encoding), then opens it instead of the original, which is not changed. This is how to make a working copy of a network
+file. The "R255 unchanged" and "problems" messages are shown as for Save; no archive and no R255 increment. MTC Notepad
+refuses to save on a network drive.</p>
 <h3>3) Archive of the old version</h3>
 <p>Depending on <a href="#settings">Settings &gt; Files</a> (ask, always or never), the old version is copied before
 saving. The archive name uses the R255 value of the <b>old</b> version.</p>
@@ -1959,6 +1968,7 @@ set in <a href="#settings">Settings &gt; Updates</a>.</p>
 <h3>1) File and editing</h3>
 """ + _T + r"""
 <tr><td><b>Ctrl+O</b></td><td>Open</td><td><b>Ctrl+S</b></td><td>Save</td></tr>
+<tr><td><b>Ctrl+Shift+S</b></td><td>Save as</td><td></td><td></td></tr>
 <tr><td><b>Ctrl+W</b></td><td>Close the file</td><td><b>Ctrl+P</b></td><td>Print</td></tr>
 <tr><td><b>Ctrl+E</b></td><td>Edit mode</td><td><b>Ctrl+Z / Ctrl+Y</b></td><td>Undo / Redo</td></tr>
 <tr><td><b>Ctrl+F</b></td><td>Find occurrences</td><td><b>Ctrl+H</b></td><td>Find / Replace</td></tr>

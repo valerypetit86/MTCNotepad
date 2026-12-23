@@ -127,6 +127,8 @@ class FileMixin:
         enregistrées (on peut quitter le mode Édition puis enregistrer)."""
         if hasattr(self, "action_save"):
             self.action_save.setEnabled(bool(self.is_edit_mode or self.has_unsaved_changes()))
+        if hasattr(self, "action_save_as"):
+            self.action_save_as.setEnabled(bool(self.current_file_path))
 
     def confirm_discard_changes(self):
         """Retourne True si on peut continuer (rien à perdre, enregistré ou abandonné)."""
@@ -984,6 +986,60 @@ class FileMixin:
         except Exception as e:
             QMessageBox.critical(self, tr("save.error_title"), str(e))
             return False
+
+    def save_file_as(self):
+        """1.17.6 : Enregistrer sous : écrit le programme (même encodage, mêmes fins de ligne) sous un autre nom
+        puis l'ouvre à la place de l'original, qui n'est pas modifié. Comme Enregistrer : avertissements « révision
+        inchangée » et « anomalies » (selon les paramètres). Ni archive, ni incrément automatique de la révision.
+        Jamais sur un lecteur réseau. Retourne True si la copie a été écrite."""
+        if not self.current_file_path or len(self.editors_top) < 3:
+            QMessageBox.warning(self, tr("common.warning"), tr("save.no_file"))
+            return False
+        src = self.current_file_path
+        start = os.path.dirname(os.path.abspath(src))
+        if is_network_path(src):                         # copie de travail : proposée dans le dossier local
+            start = self.default_folder if self.default_folder and os.path.isdir(self.default_folder) else ""
+        target, _f = QFileDialog.getSaveFileName(self, tr("file.save_as_title"),
+                                                 os.path.join(start, os.path.basename(src)), tr("file.filter"))
+        if not target:
+            return False
+        if os.path.normcase(os.path.abspath(target)) == os.path.normcase(os.path.abspath(src)):
+            return self.save_file()                      # même fichier : enregistrement ordinaire (archive…)
+        if is_network_path(target):
+            QMessageBox.warning(self, tr("common.warning"), tr("save_as.network", file=target))
+            return False
+
+        texts = [ed.text() for ed in self.editors_top[:3]]
+        changed = "".join(texts) != self.baseline_full
+        if (self.warn_rev_unchanged and self.loaded_rev_value and changed
+                and self.current_rev_value == self.loaded_rev_value):
+            if not ask_yes_no(self, tr("save.rev_title", reg=self.revision_reg()),
+                              tr("save.rev_unchanged", rev=self.current_revision), default_yes=False):
+                return False
+        if self.warn_problems_on_save and self.check_enabled:
+            self.run_check()
+            serious = [p for p in self.problems if p["sev"] != "info"]
+            if serious:
+                errors = sum(1 for p in serious if p["sev"] == "error")
+                if not ask_yes_no(self, tr("save.problems_title"),
+                                  tr("save.problems", errors=errors, warnings=len(serious) - errors),
+                                  default_yes=False):
+                    self.show_problems_panel()
+                    return False
+        try:
+            save_mtc_file(target, texts[0], texts[1], texts[2], self.parse_meta)
+        except Exception as e:
+            QMessageBox.critical(self, tr("save.error_title"), str(e))
+            return False
+        self.clear_recovery()
+        # la copie devient le fichier ouvert (mode Édition conservé ; encodage d'origine imposé à la relecture)
+        self.load_file(target, forced_encoding=self.parse_meta.get("encoding"), quiet=True)
+        text = tr("save_as.done", file=target, src=os.path.basename(src))
+        if self.show_save_message:
+            notify(self, text, target, ms=8000)
+        else:
+            self.status_bar.showMessage(" ".join(text.split()), 8000)
+        return True
 
     # ------------------------------------------------------------------
     # Récupération après un arrêt brutal

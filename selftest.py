@@ -1906,6 +1906,48 @@ def _grafcet_lazy(win):
     dlg.hide()
 
 
+def _save_as(win, tmp):
+    """1.17.6 : Enregistrer sous : copie écrite (même encodage), original intact, la copie devient le fichier
+    ouvert (mode Édition conservé) ; refus d'un lecteur réseau ; Ctrl+Maj+S."""
+    from PyQt6.QtWidgets import QFileDialog
+    from PyQt6.QtGui import QKeySequence
+    import ui_files
+    src = win.current_file_path
+    with open(src, "rb") as f:
+        before = f.read()
+    flags = (win.warn_rev_unchanged, win.warn_problems_on_save, win.show_save_message)
+    win.warn_rev_unchanged = win.warn_problems_on_save = win.show_save_message = False
+    real_dialog, real_net = QFileDialog.getSaveFileName, ui_files.is_network_path
+    copy = os.path.join(tmp, "COPIE_SAVE_AS.MTC")
+    try:
+        if win.action_save_as.shortcut() != QKeySequence(QKeySequence.StandardKey.SaveAs) \
+                or not win.action_save_as.isEnabled():
+            raise AssertionError("Enregistrer sous : raccourci ou état")
+        edit_mode = win.is_edit_mode
+        win.editors_top[2].setReadOnly(False)
+        win.editors_top[2].append("\r\n/ ajout save as")
+        QFileDialog.getSaveFileName = staticmethod(lambda *a, **k: (copy, ""))
+        ui_files.is_network_path = lambda p: os.path.normcase(os.path.abspath(p or "")) == os.path.normcase(copy)
+        if win.save_file_as() or os.path.exists(copy):
+            raise AssertionError("Enregistrer sous : lecteur réseau non refusé")
+        ui_files.is_network_path = real_net
+        if not win.save_file_as() or not os.path.exists(copy):
+            raise AssertionError("Enregistrer sous : copie non écrite")
+        with open(src, "rb") as f:
+            if f.read() != before:
+                raise AssertionError("Enregistrer sous : l'original a été modifié")
+        with open(copy, "rb") as f:
+            data = f.read().decode(win.parse_meta["encoding"])
+        if "/ ajout save as" not in data or os.path.normcase(win.current_file_path) != os.path.normcase(copy):
+            raise AssertionError("Enregistrer sous : contenu ou fichier ouvert")
+        if win.has_unsaved_changes() or win.is_edit_mode != edit_mode:
+            raise AssertionError("Enregistrer sous : état après la copie")
+    finally:
+        QFileDialog.getSaveFileName, ui_files.is_network_path = real_dialog, real_net
+        win.warn_rev_unchanged, win.warn_problems_on_save, win.show_save_message = flags
+    win.load_file(src, quiet=True)
+
+
 def _readings_copy(win):
     """1.16.0 : relevé SA / R, Ctrl+A puis Ctrl+C copie tout le tableau (avec titres) ; une sélection partielle,
     ses seules cellules."""
@@ -2207,6 +2249,7 @@ def gui_smoke():
         ("grafcet : commentaire d'étape", lambda: _step_comment(win)),
         ("grafcet : bouton Imprimer", lambda: _grafcet_print(win, tmp)),
         ("1.17.5 : grafcets dessinés à la demande", lambda: _grafcet_lazy(win)),
+        ("1.17.6 : enregistrer sous", lambda: _save_as(win, tmp)),
         ("relevé SA / R : Ctrl+C", lambda: _readings_copy(win)),
         ("Enregistrer actif après sortie du mode Édition", lambda: _save_after_edit(win)),
         ("historique des compilations (fenêtre)", lambda: _compile_history_window(win)),

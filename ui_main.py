@@ -261,6 +261,14 @@ class MTCNotepad(EditorMixin, DiffMixin, CheckMixin, FileMixin, ToolsMixin, Watc
         self.action_save.triggered.connect(self.save_file)
         file_menu.addAction(self.action_save)
 
+        # 1.17.6 : Enregistrer sous (copie de travail d'un programme du réseau, nouveau nom…)
+        self.action_save_as = QAction(tr("act.save_as"), self)
+        self.action_save_as.setShortcut(QKeySequence.StandardKey.SaveAs)
+        self.action_save_as.setToolTip(tr("tip.save_as"))
+        self.action_save_as.setEnabled(False)
+        self.action_save_as.triggered.connect(self.save_file_as)
+        file_menu.addAction(self.action_save_as)
+
         self.action_close_file = QAction(tr("act.close_file"), self)
         self.action_close_file.setShortcut("Ctrl+W")
         self.action_close_file.setToolTip(tr("tip.close_file"))
