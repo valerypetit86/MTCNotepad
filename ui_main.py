@@ -216,6 +216,9 @@ class MTCNotepad(EditorMixin, DiffMixin, CheckMixin, FileMixin, ToolsMixin, Watc
                 lambda v, target=right: self.sync_scroll_to(target, v))
             right.verticalScrollBar().valueChanged.connect(
                 lambda v, target=left: self.sync_scroll_to(target, v))
+            # 1.17.8 : touches, occurrence suivante, aller à la ligne… (pas de valueChanged pour ces défilements)
+            left.SCN_UPDATEUI.connect(lambda u, src=left, target=right: self.sync_scroll_from(src, target, u))
+            right.SCN_UPDATEUI.connect(lambda u, src=right, target=left: self.sync_scroll_from(src, target, u))
 
         self.create_menus()
         self.create_toolbar()

@@ -601,6 +601,8 @@ class GrafcetView(QGraphicsView):
 
     def reset_zoom(self):
         self.resetTransform()
+        if hasattr(self, "overview"):
+            self.overview.refresh()           # 1.17.8 : cadre de la zone visible recalculé
 
     def fit_width(self):
         """Toute la largeur du grafcet dans la fenêtre, bord gauche visible (le volet des séquences et la barre de

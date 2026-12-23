@@ -264,6 +264,17 @@ class DiffMixin:
         except Exception:
             pass                                  # accessoire : ne jamais gêner la saisie
 
+    def sync_scroll_from(self, source, target, updated):
+        """1.17.8 : défilement de l'éditeur actif sans valueChanged (touches, sauts du logiciel) : reporté sur
+        l'autre volet. Seul l'éditeur qui a le focus entraîne l'autre (pas d'aller-retour entre les deux volets)."""
+        if not updated & 0x4:                     # SC_UPDATE_V_SCROLL
+            return
+        if not (source.hasFocus() or source.viewport().hasFocus()):
+            return
+        value = source.verticalScrollBar().value()
+        if target.verticalScrollBar().value() != value:
+            self.sync_scroll_to(target, value)
+
     def sync_scroll_to(self, target, value):
         """Reporte le défilement d'un volet sur l'autre (si activé)."""
         if (self._syncing_scroll or not self.sync_scroll_enabled

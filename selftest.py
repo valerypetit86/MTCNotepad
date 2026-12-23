@@ -2050,6 +2050,69 @@ def _splash_fade(win):
         raise AssertionError("ui_main")
 
 
+def _scroll_refresh(win):
+    """1.17.8 : le cadre de la minimap suit les défilements sans valueChanged (occurrence suivante, touches,
+    zoom) ; le volet comparé suit l'éditeur actif ; l'aperçu du grafcet suit le zoom normal."""
+    from PyQt6.QtWidgets import QApplication, QWidget, QHBoxLayout
+    from PyQt6.Qsci import QsciScintilla
+    from ui_widgets import MiniMap
+    from ui_diff import DiffMixin
+    app = QApplication.instance()
+    host = QWidget()
+    lay = QHBoxLayout(host)
+    ed, other = QsciScintilla(), QsciScintilla()
+    text = "\n".join(f"L{i} SQ1" for i in range(1500))
+    ed.setText(text)
+    other.setText(text)
+    mm = MiniMap(ed, "#FF0000")
+    for w in (ed, mm, other):
+        lay.addWidget(w)
+    host.resize(900, 400)
+    host.show()
+    try:
+        app.processEvents()
+        mm.rebuild()
+        app.processEvents()
+        for line in (700, 1300, 20):
+            ed.setSelection(line, 0, line, 3)                  # comme « occurrence suivante »
+            ed.ensureLineVisible(line)
+            for _ in range(3):
+                app.processEvents()
+            first = ed.SendScintilla(QsciScintilla.SCI_GETFIRSTVISIBLELINE)
+            if mm._view_key is None or mm._view_key[0] != first:
+                raise AssertionError(f"minimap : cadre non déplacé (ligne {line}, {mm._view_key} / {first})")
+        ed.zoomIn(4)
+        for _ in range(3):
+            app.processEvents()
+        if mm._view_key[1] != ed.SendScintilla(QsciScintilla.SCI_LINESONSCREEN):
+            raise AssertionError("minimap : cadre non redimensionné au zoom")
+
+        class Fake:
+            _syncing_scroll = False
+            sync_scroll_enabled = True
+            original_tabs = host
+            sync_scroll_to = DiffMixin.sync_scroll_to
+            sync_scroll_from = DiffMixin.sync_scroll_from
+        fake = Fake()
+        host.activateWindow()
+        ed.setFocus()
+        app.processEvents()
+        ed.ensureLineVisible(1000)
+        app.processEvents()
+        if ed.hasFocus() or ed.viewport().hasFocus():     # le focus peut être refusé sans affichage réel
+            fake.sync_scroll_from(ed, other, 0x4)
+            if other.verticalScrollBar().value() != ed.verticalScrollBar().value():
+                raise AssertionError("comparaison : le volet comparé ne suit pas")
+        other.verticalScrollBar().setValue(50)
+        before = ed.verticalScrollBar().value()
+        fake.sync_scroll_from(other, ed, 0x4)                  # volet sans focus : n'entraîne rien
+        if ed.verticalScrollBar().value() != before:
+            raise AssertionError("comparaison : aller-retour entre les volets")
+    finally:
+        host.close()
+        host.deleteLater()
+
+
 def _readings_copy(win):
     """1.16.0 : relevé SA / R, Ctrl+A puis Ctrl+C copie tout le tableau (avec titres) ; une sélection partielle,
     ses seules cellules."""
@@ -2355,6 +2418,7 @@ def gui_smoke():
         ("1.17.7 : barre de chargement", lambda: _load_bar(win)),
         ("1.17.7 : pas de fenêtre blanche à l'ouverture", lambda: _no_early_show(win)),
         ("1.17.7 : écran d'attente et fondu", lambda: _splash_fade(win)),
+        ("1.17.8 : actualisation après défilement", lambda: _scroll_refresh(win)),
         ("relevé SA / R : Ctrl+C", lambda: _readings_copy(win)),
         ("Enregistrer actif après sortie du mode Édition", lambda: _save_after_edit(win)),
         ("historique des compilations (fenêtre)", lambda: _compile_history_window(win)),
