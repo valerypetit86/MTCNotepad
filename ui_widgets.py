@@ -109,6 +109,7 @@ class MiniMap(QWidget):
     Aperçu réduit du document, placé à droite d'un éditeur :
     - une barre par ligne (longueur proportionnelle), commentaires en vert ;
     - les lignes modifiées en couleur ;
+    - 1.17.4 : les lignes où se trouve une variable surveillée, dans la couleur de la variable (bord gauche) ;
     - le rectangle de la zone visible ; clic / glisser pour naviguer.
     """
     def __init__(self, editor, mark_color, parent=None):
@@ -119,6 +120,7 @@ class MiniMap(QWidget):
         self._rows = {}
         self._scale = 1.0
         self._marks = set()
+        self._watch_marks = {}                 # ligne -> couleur de la variable surveillée (la plus récente)
         self._dragging = False
 
         self.setFixedWidth(MINIMAP_WIDTH)
@@ -137,6 +139,11 @@ class MiniMap(QWidget):
 
     def set_marks(self, marks):
         self._marks = set(marks)
+        self.update()
+
+    def set_watch_marks(self, marks):
+        """{ligne: couleur} des lignes qui contiennent une variable surveillée."""
+        self._watch_marks = {ln: QColor(c) for ln, c in marks.items()}
         self.update()
 
     def schedule_rebuild(self):
@@ -190,6 +197,14 @@ class MiniMap(QWidget):
             y = int(ln * scale)
             p.fillRect(0, y, w, mark_h, band)
             p.fillRect(w - 4, y, 4, mark_h, self._mark_color)
+
+        # Variables surveillées : bande légère et repère plein à gauche, dans la couleur de la variable
+        for ln, color in self._watch_marks.items():
+            y = int(ln * scale)
+            light = QColor(color)
+            light.setAlpha(60)
+            p.fillRect(0, y, w, mark_h, light)
+            p.fillRect(0, y, 4, mark_h, color)
 
         # Barres du texte
         bar_h = max(1, int(scale) - 1) if scale >= 2 else 1

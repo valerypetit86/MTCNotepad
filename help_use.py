@@ -236,6 +236,8 @@ plan du programme reprend à l'ouverture l'état (affiché ou masqué) qu'il ava
 d'une tabulation change le sens de la ligne.</li>
 <li><b>Minimap</b> (à droite de l'éditeur) : aperçu de tout l'onglet, lignes modifiées en vert. Un clic s'y déplace. Les
 flèches ▲ ▼ au-dessus passent à l'occurrence précédente / suivante de la variable recherchée.</li>
+<li>Les lignes où se trouve une <b>variable surveillée</b> (double-clic) y sont repérées dans la couleur de la variable,
+par un trait au bord gauche ; si une ligne en contient plusieurs, la couleur est celle de la dernière surveillée.</li>
 <li>Retour à la ligne automatique, ligne courante en rose, minimap : réglables dans
 <a href="#settings">Paramètres &gt; Affichage</a>.</li>
 </ul>
@@ -1230,6 +1232,8 @@ statement, the <b>tab</b> separates the condition from the actions. A space inst
 line.</li>
 <li><b>Minimap</b> (right of the editor): overview of the whole tab, changed lines in green. A click moves there. The
 ▲ ▼ arrows above it go to the previous / next occurrence of the searched variable.</li>
+<li>The lines holding a <b>watched variable</b> (double-click) are marked there in the variable's colour, by a stroke on
+the left edge; when a line holds several, the colour is that of the last one watched.</li>
 <li>Word wrap, current line in pink, minimap: set in <a href="#settings">Settings &gt; Display</a>.</li>
 </ul>
 """),
