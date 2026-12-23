@@ -74,9 +74,25 @@ def make_version_info():
         f.write(content)
 
 
+def make_splash():
+    """1.17.7 : splash.png, image affichée par le lanceur de l'exécutable dès son démarrage (avant Python) ;
+    même dessin que l'écran d'attente de main.py (logo_paint), qui prend ensuite le relais."""
+    from PyQt6.QtGui import QGuiApplication
+    from logo_paint import paint_splash, SPLASH_W, SPLASH_H
+    global _QT_APP                     # application Qt nécessaire aux polices ; gardée jusqu'à la fin du script
+    _QT_APP = QGuiApplication.instance() or QGuiApplication(["make_assets", "-platform", "offscreen"])
+    img = QImage(SPLASH_W, SPLASH_H, QImage.Format.Format_RGB32)
+    p = QPainter(img)
+    paint_splash(p, f"{version.APP_NAME} {version.__version__}")
+    p.end()
+    return img.save(os.path.join(HERE, "splash.png"))
+
+
 if __name__ == "__main__":
     icon = make_icon(256)
     ok_png = icon.save(os.path.join(HERE, "icon.png"))
     ok_ico = icon.save(os.path.join(HERE, "icon.ico"))
     make_version_info()
-    print(f"icon.png : {'OK' if ok_png else 'ECHEC'} | icon.ico : {'OK' if ok_ico else 'ECHEC'} | version_info.txt : OK")
+    ok_splash = make_splash()
+    print(f"icon.png : {'OK' if ok_png else 'ECHEC'} | icon.ico : {'OK' if ok_ico else 'ECHEC'} | version_info.txt : OK"
+          f" | splash.png : {'OK' if ok_splash else 'ECHEC'}")

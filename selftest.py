@@ -2001,6 +2001,55 @@ def _no_early_show(win):
         win.settings.setValue("window/maximized", False)
 
 
+def _splash_fade(win):
+    """1.17.7 : écran d'attente (logo du filigrane + version) et apparition en fondu de la fenêtre ; le filigrane
+    (même dessin, logo_paint) est toujours dessiné au centre quand aucun programme n'est ouvert."""
+    import main as main_mod
+    import ui_main
+    from PyQt6.QtWidgets import QApplication, QWidget
+    from PyQt6.QtGui import QImage, QPainter, QColor
+    from logo_paint import paint_logo, paint_splash, SPLASH_W, SPLASH_H, SPLASH_BG
+    app = QApplication.instance()
+
+    def drawn(img, bg):
+        bgc = QColor(bg).rgb()
+        return sum(1 for x in range(0, img.width(), 4) for y in range(0, img.height(), 4)
+                   if img.pixel(x, y) != bgc)
+
+    img = QImage(SPLASH_W, SPLASH_H, QImage.Format.Format_RGB32)
+    p = QPainter(img)
+    paint_splash(p, "MTC Notepad 0.0.0")
+    p.end()
+    if drawn(img, SPLASH_BG) < 200:
+        raise AssertionError("écran d'attente vide")
+    img2 = QImage(470, 300, QImage.Format.Format_RGB32)
+    img2.fill(QColor("#ffffff"))
+    p = QPainter(img2)
+    paint_logo(p, 470, 300)
+    p.end()
+    if drawn(img2, "#ffffff") < 100:
+        raise AssertionError("filigrane non dessiné")
+    splash = main_mod.show_splash(app)
+    if splash is None or not splash.isVisible():
+        raise AssertionError("écran d'attente non affiché")
+    w = QWidget()
+    try:
+        w.setWindowOpacity(0.0)
+        w.show()
+        main_mod.fade_in(app, w, ms=60, steps=4, splash=splash)
+        if abs(w.windowOpacity() - 1.0) > 0.01:
+            raise AssertionError(f"opacité finale {w.windowOpacity()}")
+        app.processEvents()
+        if splash.isVisible():
+            raise AssertionError("écran d'attente non fermé")
+    finally:
+        splash.close()
+        w.close()
+        w.deleteLater()
+    if not hasattr(ui_main, "MTCNotepad"):
+        raise AssertionError("ui_main")
+
+
 def _readings_copy(win):
     """1.16.0 : relevé SA / R, Ctrl+A puis Ctrl+C copie tout le tableau (avec titres) ; une sélection partielle,
     ses seules cellules."""
@@ -2305,6 +2354,7 @@ def gui_smoke():
         ("1.17.6 : enregistrer sous", lambda: _save_as(win, tmp)),
         ("1.17.7 : barre de chargement", lambda: _load_bar(win)),
         ("1.17.7 : pas de fenêtre blanche à l'ouverture", lambda: _no_early_show(win)),
+        ("1.17.7 : écran d'attente et fondu", lambda: _splash_fade(win)),
         ("relevé SA / R : Ctrl+C", lambda: _readings_copy(win)),
         ("Enregistrer actif après sortie du mode Édition", lambda: _save_after_edit(win)),
         ("historique des compilations (fenêtre)", lambda: _compile_history_window(win)),

@@ -40,6 +40,7 @@ hiddenimports = ["unicorn", "unicorn.x86_const", "ui_compile", "compile_dialog",
 hiddenimports += ["mtc_series", "mtc_menus", "help_mtc90", "help_mtc8086"]     # 1.13.0 / 1.14.0
 hiddenimports += ["compile_history"]                                           # 1.14.2
 hiddenimports += ["mtc_gme"]                                                   # 1.17.0
+hiddenimports += ["logo_paint"]                                                # 1.17.7 (import différé)
 hiddenimports += collect_submodules("unicorn")
 
 icon_file = os.path.join(SPECPATH, "icon.ico")
@@ -58,11 +59,26 @@ a = Analysis(
 )
 pyz = PYZ(a.pure)
 
+# 1.17.7 : image affichée par le lanceur dès le démarrage de l'exécutable (avant Python), créée par make_assets.py ;
+# l'écran d'attente de main.py prend le relais. Nécessite Tcl/Tk dans le Python de compilation : sinon l'exécutable
+# est construit sans cette image.
+splash = None
+_splash_png = os.path.join(SPECPATH, "splash.png")
+if os.path.exists(_splash_png):
+    try:
+        splash = Splash(_splash_png, binaries=a.binaries, datas=a.datas, text_pos=None, always_on_top=False)
+    except (Exception, SystemExit) as _e:
+        print(f"*** Image de demarrage ignoree : {_e}")
+splash_exe = [splash, splash.binaries] if splash is not None else []
+splash_dir = [splash] if splash is not None else []
+splash_bin = splash.binaries if splash is not None else []
+
 if ONEFILE:
     # Un seul .exe : binaires et données embarqués (décompression au lancement)
     exe = EXE(
         pyz,
         a.scripts,
+        *splash_exe,
         a.binaries,
         a.datas,
         [],
@@ -76,6 +92,7 @@ else:
     exe = EXE(
         pyz,
         a.scripts,
+        *splash_dir,
         [],
         exclude_binaries=True,
         name="MTCNotepad",
@@ -89,6 +106,7 @@ else:
         exe,
         a.binaries,
         a.datas,
+        splash_bin,
         strip=False,
         upx=False,
         name="MTCNotepad",

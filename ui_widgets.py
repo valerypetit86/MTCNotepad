@@ -1,7 +1,7 @@
 """Widgets de la fenêtre principale : mise à jour en arrière-plan, mini-carte, éditeur de code."""
 from ui_common import *
 from PyQt6.QtCore import QEvent
-from PyQt6.QtGui import QPainterPath, QPalette
+from PyQt6.QtGui import QPalette
 
 
 class Watermark(QWidget):
@@ -20,66 +20,16 @@ class Watermark(QWidget):
             self.setGeometry(self._host.rect())
         return False
 
-    @staticmethod
-    def _text(text, px, weight, italic=False, spacing=0.0):
-        font = QFont("Segoe UI")
-        font.setPixelSize(max(6, int(px)))
-        font.setWeight(weight)
-        font.setItalic(italic)
-        font.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, spacing)
-        path = QPainterPath()
-        path.addText(0, 0, font, text)
-        return path
-
     def paintEvent(self, _event):
-        """Motif de grafcet (deux étapes et une transition) + « notepad / FOR MTC » en relief léger."""
+        """Motif de grafcet (deux étapes et une transition) + « notepad / FOR MTC » en relief léger (logo_paint,
+        partagé avec l'écran d'attente du démarrage)."""
+        from logo_paint import paint_logo
         w, h = self.width(), self.height()
         p = QPainter(self)
         p.fillRect(self.rect(), self.palette().color(QPalette.ColorRole.Window))   # gris d'origine de la fenêtre
         if w < 120 or h < 80:
             return
-        p.setRenderHint(QPainter.RenderHint.Antialiasing)
-        DW, DH = 470.0, 170.0                                 # dessin en 470 x 170, mis à l'échelle
-        sc = min(w * 0.58 / DW, h * 0.46 / DH)
-        p.translate(w / 2 - DW / 2 * sc, h / 2 - DH / 2 * sc)
-        p.scale(sc, sc)
-        shapes = []                                           # (chemin, rempli ?, épaisseur du trait)
-        for y in (0, 124):                                    # étapes 1 et 2
-            r = QPainterPath()
-            r.addRect(0, y, 46, 46)
-            shapes.append((r, False, 4))
-        liaison = QPainterPath()
-        liaison.moveTo(23, 46)
-        liaison.lineTo(23, 124)
-        shapes.append((liaison, False, 4))
-        barre = QPainterPath()                                # barre de transition
-        barre.moveTo(6, 85)
-        barre.lineTo(40, 85)
-        shapes.append((barre, False, 7))
-        for txt, cy in (("1", 23), ("2", 147)):
-            chiffre = self._text(txt, 24, QFont.Weight.DemiBold)
-            box = chiffre.boundingRect()
-            chiffre.translate(23 - box.center().x(), cy - box.center().y())
-            shapes.append((chiffre, True, 0))
-        note = self._text("notepad", 74, QFont.Weight.Light, True, -1)
-        note.translate(76, 80)
-        fortil = self._text("FOR MTC", 28, QFont.Weight.Black, False, 8)
-        fortil.translate(80, 132)
-        for path in (note, fortil):
-            shapes.append((path, True, 0))
-        for dx, dy, color in ((-1.1, -1.1, QColor(255, 255, 255, 230)),      # lumière en haut à gauche
-                              (1.1, 1.1, QColor(0, 0, 0, 55)),               # ombre en bas à droite
-                              (0, 0, QColor(120, 130, 140, 40))):            # face
-            p.save()
-            p.translate(dx, dy)
-            for path, filled, lw in shapes:
-                if filled:
-                    p.fillPath(path, color)
-                else:
-                    p.setPen(QPen(color, lw))
-                    p.setBrush(Qt.BrushStyle.NoBrush)
-                    p.drawPath(path)
-            p.restore()
+        paint_logo(p, w, h)
 
 
 class ClickLabel(QLabel):
