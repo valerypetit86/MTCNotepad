@@ -1,3 +1,11 @@
+## 1.17.8 - 2026-12-23
+
+### Actualisation de l'affichage
+- **Minimap** : le cadre de la zone visible suit maintenant tous les défilements. Il ne suivait que la molette et la barre de défilement ; il restait en place après « occurrence suivante / précédente », les touches (flèches, Page suivante…), « aller à la déclaration », la recherche, et ne changeait pas de taille au zoom (Ctrl + molette). Cause : QScintilla n'émet pas `valueChanged` de la barre de défilement pour ces défilements ; la minimap écoute aussi `SCN_UPDATEUI` (redessin seulement si la zone visible a changé), `SCN_ZOOM` et le redimensionnement de l'éditeur.
+- **Comparaison, défilement synchronisé** : le volet comparé suit aussi ces défilements de l'éditeur actif (celui qui a le focus, pour éviter un aller-retour entre les deux volets) ; un clic dans la minimap fait également suivre l'autre volet.
+- **Grafcet** : le cadre de l'aperçu est recalculé après le zoom « 100 % ».
+- Test d'interface « 1.17.8 : actualisation après défilement ».
+
 ## 1.17.7 - 2026-12-23
 
 ### Ouverture

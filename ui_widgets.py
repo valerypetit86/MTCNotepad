@@ -81,7 +81,30 @@ class MiniMap(QWidget):
         self._timer.timeout.connect(self.rebuild)
 
         editor.textChanged.connect(self.schedule_rebuild)
+        # 1.17.8 : le cadre de la zone visible suit TOUS les défilements. valueChanged de la barre n'est émis
+        # que pour la molette et la barre elle-même : les touches (Page suivante, flèches), les sauts du logiciel
+        # (occurrence suivante, aller à la ligne, recherche…) et le zoom passent par SCN_UPDATEUI / SCN_ZOOM.
+        self._view_key = None
         editor.verticalScrollBar().valueChanged.connect(lambda _v: self.update())
+        editor.SCN_UPDATEUI.connect(lambda _u: self.refresh_view())
+        editor.SCN_ZOOM.connect(self.update)       # hauteur des lignes recalculée après le signal : redessin direct
+        editor.installEventFilter(self)
+
+    def view_key(self):
+        ed = self.editor
+        return (ed.SendScintilla(QsciScintilla.SCI_GETFIRSTVISIBLELINE),
+                ed.SendScintilla(QsciScintilla.SCI_LINESONSCREEN),
+                ed.SendScintilla(QsciScintilla.SCI_GETLINECOUNT))
+
+    def refresh_view(self):
+        """Redessine seulement si la zone visible de l'éditeur a changé (premier affichage, hauteur, lignes)."""
+        if self.view_key() != self._view_key:
+            self.update()
+
+    def eventFilter(self, obj, event):
+        if obj is self.editor and event.type() == QEvent.Type.Resize:
+            self.refresh_view()
+        return False
 
     def set_background(self, color):
         self._bg = QColor(color)
@@ -166,6 +189,7 @@ class MiniMap(QWidget):
             p.fillRect(3 + offset, py, bw, bar_h, comment_color if is_comment else text_color)
 
         # Zone visible
+        self._view_key = self.view_key()
         first, last = self.visible_range()
         y1 = int(first * scale)
         y2 = int((last + 1) * scale)
@@ -184,7 +208,12 @@ class MiniMap(QWidget):
         target = max(0, line - (last - first) // 2)
         ed = self.editor
         visible = ed.SendScintilla(QsciScintilla.SCI_VISIBLEFROMDOCLINE, target)
-        ed.SendScintilla(QsciScintilla.SCI_SETFIRSTVISIBLELINE, visible)
+        # 1.17.8 : par la barre de défilement (et non SCI_SETFIRSTVISIBLELINE) pour que le volet comparé suive
+        # aussi (défilement synchronisé), comme avec la molette
+        sb = ed.verticalScrollBar()
+        sb.setValue(max(sb.minimum(), min(visible, sb.maximum())))
+        if ed.SendScintilla(QsciScintilla.SCI_GETFIRSTVISIBLELINE) != visible:
+            ed.SendScintilla(QsciScintilla.SCI_SETFIRSTVISIBLELINE, visible)
         self.update()
 
     def mousePressEvent(self, event):
