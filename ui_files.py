@@ -175,7 +175,9 @@ class FileMixin:
                     self.resize(1200, 800)
                     self.move(QGuiApplication.primaryScreen().availableGeometry().topLeft())
             if str(self.settings.value("window/maximized", "false")).lower() == "true":
-                self.showMaximized()
+                # 1.17.7 : état mémorisé sans afficher la fenêtre (showMaximized l'affichait, encore vide et
+                # blanche, au début de sa construction) ; elle s'ouvre agrandie au window.show() de main.py
+                self.setWindowState(self.windowState() | Qt.WindowState.WindowMaximized)
         except Exception:
             pass
 

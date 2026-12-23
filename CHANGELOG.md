@@ -1,9 +1,10 @@
 ## 1.17.7 - 2026-12-23
 
 ### Ouverture
-- **Plus d'écran blanc au lancement** : avec un programme passé au lancement (double-clic sur un .MTC, « Ouvrir avec »), la fenêtre est entièrement dessinée avant le chargement du programme ; auparavant le chargement commençait avant le premier affichage.
+- **Plus de fenêtre blanche au lancement** : une fenêtre mémorisée agrandie était affichée (`showMaximized`) au tout début de sa construction, puis restait blanche pendant la création des menus, onglets, éditeurs et panneaux. L'état agrandi est maintenant mémorisé sans affichage ; la fenêtre n'apparaît qu'une fois complète.
+- Avec un programme passé au lancement (double-clic sur un .MTC, « Ouvrir avec »), le chargement attend que Windows ait réellement affiché la fenêtre et qu'elle soit entièrement dessinée (au plus 2 s) ; auparavant il commençait avant le premier affichage.
 - **Barre de chargement** dans la barre d'état, à chaque ouverture d'un programme : lecture du fichier, historique, déclarations, programme, version de référence, révision / explorateur. Seule la barre d'état est redessinée entre les étapes : aucune minuterie (vérification, récupération…) ne s'exécute au milieu du chargement. Elle disparaît à la fin, même en cas d'erreur.
-- Test d'interface « 1.17.7 : barre de chargement ».
+- Tests d'interface « 1.17.7 : barre de chargement » et « 1.17.7 : pas de fenêtre blanche à l'ouverture ».
 
 ## 1.17.6 - 2026-12-23
 

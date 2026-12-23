@@ -75,6 +75,22 @@ QMainWindow::separator:hover {{ background: #C5D5EA; }}
         pass
 
 
+def show_painted(app, window, timeout=2.0):
+    """Attend que Windows ait réellement affiché la fenêtre (exposée), puis la dessine entièrement, avant de lancer
+    un travail long (chargement du programme). Au plus `timeout` secondes."""
+    import time
+    from PyQt6.QtCore import QEventLoop
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        app.processEvents(QEventLoop.ProcessEventsFlag.AllEvents, 50)
+        handle = window.windowHandle()
+        if handle is not None and handle.isExposed():
+            break
+        time.sleep(0.01)
+    app.processEvents()
+    window.repaint()
+
+
 if __name__ == "__main__":
     # Identifiant Windows propre à l'application (icône correcte dans la barre des tâches)
     try:
@@ -137,7 +153,7 @@ if __name__ == "__main__":
     window.show()
     # 1.17.7 : la fenêtre est entièrement dessinée avant de charger le programme (plus d'écran blanc) ; le
     # chargement montre ensuite sa progression dans la barre d'état
-    app.processEvents()
+    show_painted(app, window)
 
     # Fichier passé en argument (« Ouvrir avec » / association de fichiers / nouvelle fenêtre)
     if args and os.path.isfile(args[0]):

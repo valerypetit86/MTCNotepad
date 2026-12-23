@@ -1971,6 +1971,36 @@ def _load_bar(win):
         raise AssertionError("barre de chargement : visible après, ou minuterie exécutée pendant le chargement")
 
 
+def _no_early_show(win):
+    """1.17.7 : fenêtre mémorisée agrandie : elle n'est plus affichée (vide, blanche) pendant sa construction ;
+    elle s'ouvre agrandie au show() de main.py, dessinée avant le chargement (show_painted)."""
+    import time
+    import ui_main
+    import main as main_mod
+    from PyQt6.QtWidgets import QApplication
+    from PyQt6.QtCore import Qt
+    win.settings.setValue("window/maximized", True)
+    try:
+        other = ui_main.MTCNotepad()
+        try:
+            if other.isVisible():
+                raise AssertionError("fenêtre affichée pendant sa construction (écran blanc)")
+            if not other.windowState() & Qt.WindowState.WindowMaximized:
+                raise AssertionError("état agrandi non mémorisé")
+            other.secondary = True
+            other.show()
+            t0 = time.monotonic()
+            main_mod.show_painted(QApplication.instance(), other, timeout=2.0)
+            if time.monotonic() - t0 > 2.5 or not other.isVisible():
+                raise AssertionError("show_painted")
+        finally:
+            other.secondary = True
+            other.close()
+            other.deleteLater()
+    finally:
+        win.settings.setValue("window/maximized", False)
+
+
 def _readings_copy(win):
     """1.16.0 : relevé SA / R, Ctrl+A puis Ctrl+C copie tout le tableau (avec titres) ; une sélection partielle,
     ses seules cellules."""
@@ -2274,6 +2304,7 @@ def gui_smoke():
         ("1.17.5 : grafcets dessinés à la demande", lambda: _grafcet_lazy(win)),
         ("1.17.6 : enregistrer sous", lambda: _save_as(win, tmp)),
         ("1.17.7 : barre de chargement", lambda: _load_bar(win)),
+        ("1.17.7 : pas de fenêtre blanche à l'ouverture", lambda: _no_early_show(win)),
         ("relevé SA / R : Ctrl+C", lambda: _readings_copy(win)),
         ("Enregistrer actif après sortie du mode Édition", lambda: _save_after_edit(win)),
         ("historique des compilations (fenêtre)", lambda: _compile_history_window(win)),
